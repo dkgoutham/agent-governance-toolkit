@@ -889,3 +889,11 @@ spanid
 parentspanid
 agtsignature
 agtsignaturealg
+
+# --- Zero-knowledge proof terms ---
+Groth16
+riscv
+timeboxed
+trustlessness
+unhashed
+zkTLS
