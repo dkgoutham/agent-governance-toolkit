@@ -583,6 +583,68 @@ entry hashes for efficient proof generation:
 - Internal nodes are computed as `SHA-256(left_child_hash || right_child_hash)`.
 - The tree MUST be built incrementally as entries are added.
 
+#### 9.3.1 Hash Input Encoding [Pure Specification]
+
+`||` denotes concatenation of the two child hashes **in their lowercase hex string
+form**, hashed as ASCII text. Each child contributes 64 ASCII characters, so every
+internal node hashes a 128-byte input. Implementations MUST NOT decode the hex to 32
+raw bytes before hashing. Node hashes are lowercase hex SHA-256 digests.
+
+#### 9.3.2 Padding Rule [Pure Specification]
+
+The tree is a perfect binary tree. When the entry count `n` is not a power of two,
+the leaf level MUST be padded to the next power of two.
+
+- An absent leaf has the value `EMPTY`, defined as the 64-character string `"0" * 64`.
+- The value of an all-empty subtree at height `k` above the leaves, written `Z(k)`, is
+  defined recursively: `Z(0) = EMPTY`, and `Z(k+1) = SHA-256(Z(k) || Z(k))`.
+- Padding at height `k` MUST use `Z(k)`. `EMPTY` is the correct padding value **only at
+  the leaf level**.
+- When `n == 1`, the root is the sole leaf hash; no hashing is performed.
+
+`Z(k)` is not a special case layered on top of the tree — it is what the rules above
+already produce for a subtree whose leaves are all `EMPTY`. An implementation that pads
+the leaf level and then applies the internal-node rule uniformly obtains `Z(k)` without
+computing it explicitly. Incremental implementations, which do not materialize empty
+subtrees, MUST compute `Z(k)` to obtain the same root.
+
+Using `EMPTY` at a height above the leaves contradicts §9.3: such a node is not the
+SHA-256 of its children. It also diverges from the padded-leaf construction at every `n`
+that is neither a power of two nor one less than a power of two — that is, at 52 of the
+first 64 entry counts.
+
+#### 9.3.3 Root Stability [Pure Specification]
+
+The root is a function of the ordered entry hashes alone. Implementations MUST produce
+identical roots for identical entries regardless of whether the tree was built
+incrementally or in a single batch. Reference vectors for `n = 1..64` are published at
+`agent-governance-python/agent-mesh/tests/snapshots/merkle_golden_vectors.json`, keyed by
+entry count over a documented synthetic leaf derivation, and are the normative
+cross-implementation contract for this section.
+
+> The root commits to the ordered entry hashes, not to `n`. Because padding is
+> indistinguishable from absent data, a verifier that needs to constrain the entry count
+> MUST carry `n` alongside the root rather than infer it. This specification does not
+> domain-separate leaf hashes from internal-node hashes.
+
+A root corresponds to a whole chain, never to a subset of it. A consumer that recomputes a root
+MUST do so over every entry in the chain, in insertion order.
+
+An export payload is not self-verifying, and MUST NOT be assumed to be. An export carries the
+root of the full chain alongside whatever entries its window holds, and that window may be
+narrower than the chain for more than one reason. In the default implementation
+`AuditLog.export()` bounds its result both by the optional `start_time`/`end_time` filter and by
+an unconditional cap of 10000 entries, so even an unfiltered export of a longer chain carries the
+full-chain root beside a truncated entry set. `entry_count` reports the number of entries
+exported, not the length of the chain the root commits to, so the payload does not carry the `n`
+that §9.3.2 requires for reasoning about a root.
+
+A verifier that recomputes a root from an export's own entries and finds a mismatch has learned
+nothing about tampering — it has compared a whole-chain commitment against a subset, which is a
+category error rather than evidence. Such a verifier MUST NOT report tampering on that basis, and
+MUST instead obtain the complete ordered entry set and the chain length before recomputing. This
+is a property of the export shape, not of the construction in this section.
+
 ### 9.4 Merkle Node Schema [Pure Specification]
 
 | Field | Type | Required | Description |
