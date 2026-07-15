@@ -45,7 +45,7 @@ Extend the canonical hash before building the proof. A proof over root R can onl
 
 Rust never serializes JSON. Python emits the exact canonical bytes per entry; the guest hashes them and parses to read predicate fields. The real canonical form is `json.dumps(data, sort_keys=True)` with default separators (spaces), non-ASCII escaping, and variable-length `isoformat()`. serde_json differs on all three. Parsing is safe; re-serializing is the landmine.
 
-Rust replicates `add_entry` exactly. The live Merkle construction is not a textbook tree, and `_rebuild_tree` disagrees with it at n=5, 6 and 9. A clean-room Merkle produces wrong roots.
+Rust implements spec §9.3 and is tested against the golden vectors. An earlier draft said Rust must replicate `add_entry` quirks and all; the quirk was removed instead, while nothing depended on the root yet. A clean-room Merkle from §9.3 is now correct, provided it matches `merkle_golden_vectors.json` and hashes child hashes as hex text, not raw bytes (§9.3.1).
 
 Offline, batched, opt-in. Neither feature touches the action path, which protects the sub-millisecond policy-evaluation number ([docs/LIMITATIONS.md:68-87](../../docs/LIMITATIONS.md#L68-L87)).
 
@@ -61,7 +61,7 @@ Then one docs-only PR: ADR 0033 for the compliance proof (stating the hash-exten
 
 These are bug fixes that stand on their own, close real audit-integrity gaps, and are prerequisites for Feature 1. Ship them regardless of what happens to the ZK work. Each is its own PR because each touches a crypto path.
 
-The Merkle divergence. Commit the failing regression test first (incremental root equals rebuilt root for n=1..64, which fails today at 5, 6 and 9), then remove the unreachable `_rebuild_tree`, then document the padding rule so a second implementation has something to target.
+The Merkle divergence. Commit the independently-authored test first (it pins the spec §9.3 construction for n=1..64 and is red at 52 of them), then fix `add_entry` to pad each level with that level's empty subtree hash, then pin the padding rule and the hex-text hash encoding in the spec so a second implementation has something to target. `_rebuild_tree` stays as the batch reference.
 
 The canonicalization text. Pin the byte form in a test (default separators with spaces, `ensure_ascii` escaping, `isoformat` microsecond behavior), correct the spec's "no whitespace" claim, and add `policy_decision` and `matched_rule` to the section 4.3.1 list of unhashed fields.
 
