@@ -29,7 +29,10 @@ node_modules/
 .idea/
 *.swp
 *.swo
-.claude/
+.claude/*
+!.claude/agents/
+!.claude/skills/
+!.claude/zk/
 .opencode/
 
 ## Ignore Visual Studio temporary files, build results, and
