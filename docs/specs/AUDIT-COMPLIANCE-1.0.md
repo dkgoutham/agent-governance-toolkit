@@ -242,7 +242,9 @@ The Agent Mesh audit entry extends the base schema with mesh-specific fields:
 
 The fields `arguments_hash`, `approver_did`, `policy_version`, `issued_at`, and
 `completed_at` are OPTIONAL in spec v1.0 and serve verifiability purposes that
-are not yet covered by the canonical entry hash defined in §4.4. In spec v1.0:
+are not yet covered by the canonical entry hash defined in §4.4. The audit-entry
+fields `policy_decision` and `matched_rule` are likewise outside that canonical
+hash. In spec v1.0, for every field named above:
 
 - Implementations MAY populate these fields. Verifiers MUST NOT treat their
   presence or absence as a conformance signal.
