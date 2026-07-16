@@ -260,11 +260,31 @@ preserving v1.0 verification semantics for legacy chains.
 
 Implementations MUST compute entry hashes using the following algorithm:
 
-1. Construct a dictionary containing exactly: `entry_id`, `timestamp` (ISO format string),
-   `event_type`, `agent_did`, `action`, `resource`, `data`, `outcome`, `previous_hash`.
-2. Serialize to JSON with keys sorted alphabetically and no extra whitespace.
-3. Compute SHA-256 hash of the UTF-8 encoded JSON bytes.
+1. Construct a dictionary containing exactly: `entry_id`, `timestamp`, `event_type`,
+   `agent_did`, `action`, `resource`, `data`, `outcome`, `previous_hash`. The `timestamp`
+   value is the string returned by `datetime.isoformat()`, which omits the microsecond
+   component when it is zero and emits six digits when it is not.
+2. Serialize that dictionary with `json.dumps(data, sort_keys=True)`. The canonical bytes
+   are, by definition, the exact output of that call; the properties below are the ones a
+   reimplementation most often gets wrong, not an exhaustive list.
+   - Keys are sorted alphabetically at every level. `sort_keys` recurses, so keys nested
+     inside `data` are sorted too, not only the nine top-level keys.
+   - The default separators put a space after every `:` and every `,` (the separator pair
+     `(", ", ": ")`). Compact separators (`(",", ":")`) MUST NOT be used.
+   - `ensure_ascii` (the default) escapes non-ASCII code points to `\uXXXX`, so `café`
+     serializes to the ASCII bytes `caf\u00e9`.
+   - Numbers use Python's `json` formatting: integers without a decimal point, floats in
+     their `repr` form.
+3. Compute the SHA-256 hash of the UTF-8 encoded JSON bytes.
 4. Encode the hash as a lowercase hexadecimal string.
+
+These bytes are the normative cross-implementation contract. The zkVM design hashes the bytes
+CPython emits rather than re-serializing them, but any implementation that reconstructs the
+canonical form from field values MUST reproduce it byte for byte, and other JSON encoders
+differ by default: Rust's `serde_json`, for example, uses compact separators and does not
+escape non-ASCII. The byte form is pinned by
+`agent-governance-python/agent-mesh/tests/test_canonical_json_byte_form.py`; where this prose
+and those hand-written byte literals disagree, the literals govern.
 
 Hash verification MUST use timing-safe comparison (e.g., `hmac.compare_digest`) to prevent
 timing side-channel attacks.
@@ -1841,7 +1861,7 @@ real events.
 
 - All hash computations MUST use SHA-256.
 - All hash comparisons MUST be timing-safe.
-- JSON canonicalization for hashing MUST use sorted keys with no extra whitespace.
+- JSON canonicalization for hashing MUST follow §4.4 (recursively sorted keys, `json.dumps` default separators with spaces, `ensure_ascii` escaping, UTF-8).
 - Implementations MUST NOT use MD5, SHA-1, or other deprecated hash algorithms
   for audit integrity purposes.
 
