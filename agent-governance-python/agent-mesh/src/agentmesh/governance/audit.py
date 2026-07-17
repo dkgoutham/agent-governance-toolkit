@@ -72,8 +72,8 @@ class AuditEntry(BaseModel):
             "issued for execution (e.g., approval granted, tool call decided). "
             "When paired with ``completed_at``, enables third-party verifiers to "
             "compute action latency and distinguish decision time from outcome "
-            "time. NOT part of the canonical entry hash in spec v1.0; v1.1 will "
-            "extend MerkleAuditChain coverage. See spec §4.3.1."
+            "time. Bound by the canonical entry hash as of spec v1.1. "
+            "See spec §4.3.1."
         ),
     )
     completed_at: datetime | None = Field(
@@ -83,8 +83,8 @@ class AuditEntry(BaseModel):
             "recorded. When ``issued_at`` and ``completed_at`` are both set, "
             "their difference is the verifiable execution latency. The existing "
             "``timestamp`` field continues to mark entry creation time and is "
-            "unaffected. NOT part of the canonical entry hash in spec v1.0; "
-            "v1.1 will extend MerkleAuditChain coverage. See spec §4.3.1."
+            "unaffected. Bound by the canonical entry hash as of spec v1.1. "
+            "See spec §4.3.1."
         ),
     )
 
@@ -97,9 +97,8 @@ class AuditEntry(BaseModel):
         description=(
             "SHA-256 hash (hex, lowercase) of the canonical-JSON serialization of "
             "the action arguments. Defends downstream verifiers against silent "
-            "mutation of recorded arguments. NOT part of the canonical entry hash "
-            "in spec v1.0; v1.1 will extend MerkleAuditChain coverage. "
-            "See spec §4.3.1."
+            "mutation of recorded arguments. Bound by the canonical entry hash "
+            "as of spec v1.1. See spec §4.3.1."
         ),
     )
 
@@ -111,9 +110,8 @@ class AuditEntry(BaseModel):
         description=(
             "DID of the principal whose approval authorized this action. Surfaces "
             "approval-chain identity in the audit row itself (independent of the "
-            "workflow approval subsystem). NOT part of the canonical entry hash "
-            "in spec v1.0; v1.1 will extend MerkleAuditChain coverage. "
-            "See spec §4.3.1."
+            "workflow approval subsystem). Bound by the canonical entry hash "
+            "as of spec v1.1. See spec §4.3.1."
         ),
     )
 
@@ -131,8 +129,8 @@ class AuditEntry(BaseModel):
         description=(
             "Version identifier of the policy bundle that produced this decision. "
             "Defends against silent policy downgrade (replaying old decisions under "
-            "a newer policy version). NOT part of the canonical entry hash in spec "
-            "v1.0; v1.1 will extend MerkleAuditChain coverage. See spec §4.3.1."
+            "a newer policy version). Bound by the canonical entry hash as of "
+            "spec v1.1. See spec §4.3.1."
         ),
     )
 
@@ -172,6 +170,20 @@ class AuditEntry(BaseModel):
     def compute_hash(self) -> str:
         """Compute the SHA-256 hash of this entry's canonical fields.
 
+        Spec AUDIT-COMPLIANCE-1.1 §4.3.1: the canonical hash binds the decision
+        and approval fields (``policy_decision``, ``matched_rule``,
+        ``arguments_hash``, ``approver_did``, ``policy_version``, ``issued_at``,
+        ``completed_at``) in addition to the original nine. A proof over the
+        Merkle root can only constrain fields this hash binds, so covering them
+        is a prerequisite for attesting policy decisions or approvals.
+
+        This is a breaking change to the byte form: an ``entry_hash`` computed
+        under the v1.0 nine-field schema no longer verifies here, and there is
+        no version selector to fall back on. That is deliberate — an old-schema
+        entry is detected by verification *failure*, never by a version marker
+        an attacker could downgrade to unbind the extra fields. See the v1.0 →
+        v1.1 migration note in the spec.
+
         Returns:
             Hex-encoded SHA-256 digest.
         """
@@ -185,6 +197,16 @@ class AuditEntry(BaseModel):
             "data": self.data,
             "outcome": self.outcome,
             "previous_hash": self.previous_hash,
+            # v1.1: bind decision and approval fields (spec §4.3.1). Datetimes
+            # follow the same isoformat convention as ``timestamp``; ``None``
+            # serializes to JSON null.
+            "policy_decision": self.policy_decision,
+            "matched_rule": self.matched_rule,
+            "arguments_hash": self.arguments_hash,
+            "approver_did": self.approver_did,
+            "policy_version": self.policy_version,
+            "issued_at": self.issued_at.isoformat() if self.issued_at else None,
+            "completed_at": self.completed_at.isoformat() if self.completed_at else None,
         }
         canonical = json.dumps(data, sort_keys=True)
         return hashlib.sha256(canonical.encode()).hexdigest()

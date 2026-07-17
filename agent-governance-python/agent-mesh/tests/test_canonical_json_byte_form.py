@@ -2,15 +2,20 @@
 # Licensed under the MIT License.
 """Pin the canonical-JSON byte form that ``AuditEntry.compute_hash`` hashes.
 
-``compute_hash`` (audit.py) builds a nine-field dict and serializes it with
+``compute_hash`` (audit.py) builds a sixteen-field dict and serializes it with
 ``json.dumps(data, sort_keys=True)`` using the default separators, then hashes
-the UTF-8 bytes. Four properties of those bytes are easy to break by "tidying
-up" the serializer, and each one changes every hash:
+the UTF-8 bytes. As of spec AUDIT-COMPLIANCE-1.1 the dict binds seven
+decision/approval fields (``policy_decision``, ``matched_rule``,
+``arguments_hash``, ``approver_did``, ``policy_version``, ``issued_at``,
+``completed_at``) on top of the original nine; the vectors here leave those
+seven at their default and so pin each as a JSON ``null`` in sorted position.
+Four properties of those bytes are easy to break by "tidying up" the
+serializer, and each one changes every hash:
 
 * Default separators put a space after every ``:`` and every ``,``. Compact
   ``separators=(",", ":")`` would drop them.
 * ``sort_keys`` sorts recursively: keys inside a nested ``data`` object are
-  ordered too, not just the nine top-level keys.
+  ordered too, not just the top-level keys.
 * ``ensure_ascii`` (json.dumps' default) escapes non-ASCII to a backslash-u
   escape, so "café" is hashed as ASCII bytes, never as its UTF-8 encoding.
 * ``datetime.isoformat()`` omits the microsecond component when it is zero and
@@ -69,16 +74,25 @@ class TestCanonicalJsonByteForm:
             previous_hash="",
         )
 
-        # Nine fields sorted alphabetically -- 'action' leads even though
+        # Sixteen fields sorted alphabetically -- 'action' leads even though
         # compute_hash inserts 'entry_id' first, so this literal also pins that
-        # sort_keys is active. A space follows every ':' and every ','.
+        # sort_keys is active. The seven v1.1 decision/approval fields are unset
+        # here and appear as 'null' in sorted position. A space follows every
+        # ':' and every ','.
         expected_canonical = (
             b'{"action": "read", '
             b'"agent_did": "did:agentmesh:alice", '
+            b'"approver_did": null, '
+            b'"arguments_hash": null, '
+            b'"completed_at": null, '
             b'"data": {"count": 7}, '
             b'"entry_id": "audit_0000000000000001", '
             b'"event_type": "tool_invocation", '
+            b'"issued_at": null, '
+            b'"matched_rule": null, '
             b'"outcome": "success", '
+            b'"policy_decision": null, '
+            b'"policy_version": null, '
             b'"previous_hash": "", '
             b'"resource": "db://records/42", '
             b'"timestamp": "2026-01-02T03:04:05+00:00"}'
@@ -91,10 +105,17 @@ class TestCanonicalJsonByteForm:
         compact = (
             b'{"action":"read",'
             b'"agent_did":"did:agentmesh:alice",'
+            b'"approver_did":null,'
+            b'"arguments_hash":null,'
+            b'"completed_at":null,'
             b'"data":{"count":7},'
             b'"entry_id":"audit_0000000000000001",'
             b'"event_type":"tool_invocation",'
+            b'"issued_at":null,'
+            b'"matched_rule":null,'
             b'"outcome":"success",'
+            b'"policy_decision":null,'
+            b'"policy_version":null,'
             b'"previous_hash":"",'
             b'"resource":"db://records/42",'
             b'"timestamp":"2026-01-02T03:04:05+00:00"}'
@@ -122,10 +143,17 @@ class TestCanonicalJsonByteForm:
         expected_canonical = (
             b'{"action": "read", '
             b'"agent_did": "did:agentmesh:Jos\\u00e9", '
+            b'"approver_did": null, '
+            b'"arguments_hash": null, '
+            b'"completed_at": null, '
             b'"data": {"city": "M\\u00fcnchen"}, '
             b'"entry_id": "audit_000000000000cafe", '
             b'"event_type": "tool_invocation", '
+            b'"issued_at": null, '
+            b'"matched_rule": null, '
             b'"outcome": "success", '
+            b'"policy_decision": null, '
+            b'"policy_version": null, '
             b'"previous_hash": "", '
             b'"resource": "caf\\u00e9", '
             b'"timestamp": "2026-03-04T05:06:07+00:00"}'
@@ -154,10 +182,17 @@ class TestCanonicalJsonByteForm:
         expected_canonical = (
             b'{"action": "write", '
             b'"agent_did": "did:agentmesh:bob", '
+            b'"approver_did": null, '
+            b'"arguments_hash": null, '
+            b'"completed_at": null, '
             b'"data": {}, '
             b'"entry_id": "audit_0000000000000002", '
             b'"event_type": "policy_evaluation", '
+            b'"issued_at": null, '
+            b'"matched_rule": null, '
             b'"outcome": "success", '
+            b'"policy_decision": null, '
+            b'"policy_version": null, '
             b'"previous_hash": "", '
             b'"resource": "db://records/7", '
             b'"timestamp": "2026-07-16T12:00:00+00:00"}'
@@ -182,10 +217,17 @@ class TestCanonicalJsonByteForm:
         expected_canonical = (
             b'{"action": "write", '
             b'"agent_did": "did:agentmesh:bob", '
+            b'"approver_did": null, '
+            b'"arguments_hash": null, '
+            b'"completed_at": null, '
             b'"data": {}, '
             b'"entry_id": "audit_0000000000000003", '
             b'"event_type": "policy_evaluation", '
+            b'"issued_at": null, '
+            b'"matched_rule": null, '
             b'"outcome": "success", '
+            b'"policy_decision": null, '
+            b'"policy_version": null, '
             b'"previous_hash": "", '
             b'"resource": "db://records/7", '
             b'"timestamp": "2026-07-16T12:00:00.123456+00:00"}'
@@ -219,10 +261,17 @@ class TestCanonicalJsonByteForm:
         expected_canonical = (
             b'{"action": "write", '
             b'"agent_did": "did:agentmesh:carol", '
+            b'"approver_did": null, '
+            b'"arguments_hash": null, '
+            b'"completed_at": null, '
             b'"data": {"alpha": {"beta": 3, "delta": 4}, "count": 42, "ratio": 1.5, "zeta": 1}, '
             b'"entry_id": "audit_0000000000000004", '
             b'"event_type": "tool_invocation", '
+            b'"issued_at": null, '
+            b'"matched_rule": null, '
             b'"outcome": "success", '
+            b'"policy_decision": null, '
+            b'"policy_version": null, '
             b'"previous_hash": "", '
             b'"resource": "db://records/9", '
             b'"timestamp": "2026-05-01T00:00:00+00:00"}'
