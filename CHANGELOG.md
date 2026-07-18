@@ -11,6 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **BREAKING: Canonical audit entry hash now covers decision and approval fields.** `AuditEntry.compute_hash()` bound nine fields; `policy_decision`, `matched_rule`, `arguments_hash`, `approver_did`, `policy_version`, `issued_at`, and `completed_at` sat outside it, so a proof over the Merkle root — or any verifier trusting `entry_hash` — could not constrain them, and a party could mutate them without invalidating the hash. The hash now binds all sixteen fields (spec AUDIT-COMPLIANCE v1.1 §4.3.1/§4.4). This is a prerequisite for zero-knowledge compliance proofs, which can only constrain fields the root binds.
+
+  **Impact.** The canonical byte form changed, so `entry_hash` values differ from v1.0 for every entry. An `entry_hash` computed under the v1.0 schema no longer passes `verify_hash()`/`verify_chain()` under this version; a legacy entry is detected by verification *failure*, not by a version marker. Consumers holding v1.0 logs that must stay verifiable pin the v1.0 revision of the spec and verify against the nine-field form; do not feed a v1.0 log to a v1.1 verifier and read the failure as tampering. AGT is public preview and nothing in the toolkit re-derives a stored hash, so no live verification path regresses. The env-context fields (`sandbox_id`, `environment`, `compute_driver`, `trace_id`, `session_id`, `target_did`) remain outside the hash. PR A's Merkle golden vectors use synthetic leaves and are unaffected.
+
+  **No downgrade surface.** The hash schema version is deliberately *not* a per-entry field: there is no schema-version selector and no dual verification path, so an attacker cannot set a version marker back to v1.0 to unbind the extra fields. A downstream artifact that must record which schema a proof was produced under (e.g. a ZK proof bundle) carries that version itself.
+
 ### Fixed
 
 - **BREAKING: Merkle audit chain root values change for most entry counts.** `MerkleAuditChain.add_entry()` padded every level of the tree with the raw `"0" * 64` node. That value is the correct padding only at the leaf level; at height `k` the empty subtree is `Z(k)`, where `Z(0) = "0" * 64` and `Z(k+1) = SHA-256(Z(k) || Z(k))`. A raw zero node above the leaf level is not the SHA-256 of its children, which spec §9.3 has always required, so the incremental tree was already non-conforming. `add_entry` now pads each level with that level's empty subtree hash and agrees with `_rebuild_tree` for every `n`.
