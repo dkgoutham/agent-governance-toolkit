@@ -2,7 +2,7 @@
 # Licensed under the MIT License.
 """Coverage for the seven fields newly bound into the v1.1 audit entry hash.
 
-Spec AUDIT-COMPLIANCE-1.1 S4.3.1/S4.4 widens the canonical entry hash from the
+Spec v1.1 (AUDIT-COMPLIANCE-1.0.md) S4.3.1/S4.4 widens the canonical entry hash from the
 original nine fields to sixteen. ``AuditEntry.compute_hash`` builds a dict of
 those sixteen fields and returns the lowercase-hex SHA-256 of
 ``json.dumps(dict, sort_keys=True)`` (default separators, ``ensure_ascii`` on).
@@ -31,7 +31,7 @@ does not satisfy the sixteen-field verifier.
 # A non-ASCII fixture (café in a matched_rule value) exercises ensure_ascii
 # escaping; its escaped byte literal tokenizes into fragments the spell checker
 # cannot know.
-# cspell:ignore café caf
+# cspell:ignore café caf feedface prevhash
 
 from __future__ import annotations
 

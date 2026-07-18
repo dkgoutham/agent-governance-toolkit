@@ -4,7 +4,7 @@
 
 ``compute_hash`` (audit.py) builds a sixteen-field dict and serializes it with
 ``json.dumps(data, sort_keys=True)`` using the default separators, then hashes
-the UTF-8 bytes. As of spec AUDIT-COMPLIANCE-1.1 the dict binds seven
+the UTF-8 bytes. As of spec v1.1 (AUDIT-COMPLIANCE-1.0.md) the dict binds seven
 decision/approval fields (``policy_decision``, ``matched_rule``,
 ``arguments_hash``, ``approver_did``, ``policy_version``, ``issued_at``,
 ``completed_at``) on top of the original nine; the vectors here leave those

@@ -1,5 +1,5 @@
 <!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
-<!-- Status: DRAFT | Version: 1.0 | Last updated: 2025-05-17 -->
+<!-- Status: DRAFT | Version: 1.1 | Last updated: 2026-07-18 -->
 
 # AGT Audit and Compliance Specification
 
@@ -11,7 +11,14 @@ Agent Governance Toolkit -- Audit and Compliance System Specification
 
 ### 1.2 Version
 
-1.0-DRAFT
+1.1-DRAFT
+
+The canonical entry hash (§4.4) is versioned by content, not by a per-entry
+field. Version 1.1 widens the hashed field set from nine fields to sixteen; see
+§4.3.1 for the migration and the version-binding rule. The document filename is
+retained at `AUDIT-COMPLIANCE-1.0.md` to preserve historical cross-references
+(ADRs, nav, golden vectors); the normative version is the one in the header and
+in §25.
 
 ### 1.3 Abstract
 
@@ -238,39 +245,64 @@ The Agent Mesh audit entry extends the base schema with mesh-specific fields:
 | `environment` | string | OPTIONAL | Deployment environment name. |
 | `compute_driver` | string | OPTIONAL | Compute driver identifier. |
 
-### 4.3.1 Additive Tamper-Evidence Fields [Pure Specification]
+### 4.3.1 Decision and Approval Fields in the Canonical Hash [Pure Specification]
 
-The fields `arguments_hash`, `approver_did`, `policy_version`, `issued_at`, and
-`completed_at` are OPTIONAL in spec v1.0 and serve verifiability purposes that
-are not yet covered by the canonical entry hash defined in §4.4. The audit-entry
-fields `policy_decision` and `matched_rule` are likewise outside that canonical
-hash. In spec v1.0, for every field named above:
+Spec v1.1 binds seven fields into the canonical entry hash (§4.4) that spec v1.0
+left outside it: `policy_decision`, `matched_rule`, `arguments_hash`,
+`approver_did`, `policy_version`, `issued_at`, and `completed_at`. A proof over
+the Merkle root can only constrain fields the hash binds, so binding these is a
+prerequisite for attesting a recorded policy decision, approval identity, policy
+version, argument digest, or execution latency.
 
-- Implementations MAY populate these fields. Verifiers MUST NOT treat their
-  presence or absence as a conformance signal.
-- The canonical hash field set in §4.4 is intentionally unchanged from spec
-  v1.0.0 to preserve chain verification of previously-persisted entries.
-- Because these fields are not in the canonical hash, a tampering party can
-  mutate them without invalidating `entry_hash`. Implementations and verifiers
-  MUST NOT rely on these fields for tamper detection in v1.0.
+- Implementations MUST include all seven fields in the §4.4 field set, using the
+  serialization each field's type dictates (a `null` for an unset field, so an
+  entry that populates none of them is still well-defined).
+- Because these fields are now in the canonical hash, mutating any of them after
+  the fact invalidates `entry_hash`. Verifiers MAY rely on them for tamper
+  detection under v1.1.
 
-Spec v1.1 will extend the §4.4 canonical field set to include these fields under
-an explicit schema-version selector, providing tamper-evident coverage while
-preserving v1.0 verification semantics for legacy chains.
+#### Migration from v1.0 (breaking)
+
+This is a breaking change to the canonical byte form. An `entry_hash` computed
+under the v1.0 nine-field schema does not verify under v1.1: recomputation over
+the sixteen-field set yields a different digest, so a legacy entry is detected by
+verification *failure*. AGT is Public Preview and no durable corpus of v1.0 logs
+is guaranteed to remain verifiable across this change; the same class of breaking
+change was already made to the Merkle root construction. A consumer that must
+still read v1.0 logs pins the v1.0 revision of this section and verifies against
+the nine-field form; it MUST NOT feed a v1.0 log to a v1.1 verifier and interpret
+the resulting failure as tampering.
+
+#### Version-binding rule (no downgrade)
+
+The hash schema version is **not** a per-entry field. There is deliberately no
+schema-version selector inside the entry and no dual verification path. This
+removes the downgrade surface a per-entry version would create: an attacker
+cannot take a v1.1 entry, set a version marker back to v1.0, and recompute a hash
+over only the nine fields to unbind the extra seven, because there is no marker
+to set and no weaker path to select. The expected coverage is fixed by the
+verifier's own version, never read from the entry. Downstream artifacts that must
+record which schema a proof was produced under (e.g. a ZK proof bundle) MUST
+carry that version themselves; it does not belong in the audit entry.
 
 ### 4.4 Entry Hash Computation [Pure Specification]
 
 Implementations MUST compute entry hashes using the following algorithm:
 
-1. Construct a dictionary containing exactly: `entry_id`, `timestamp`, `event_type`,
-   `agent_did`, `action`, `resource`, `data`, `outcome`, `previous_hash`. The `timestamp`
-   value is the string returned by `datetime.isoformat()`, which omits the microsecond
-   component when it is zero and emits six digits when it is not.
+1. Construct a dictionary containing exactly these sixteen keys (spec v1.1): `entry_id`,
+   `timestamp`, `event_type`, `agent_did`, `action`, `resource`, `data`, `outcome`,
+   `previous_hash`, and the seven fields bound by v1.1 (§4.3.1) — `policy_decision`,
+   `matched_rule`, `arguments_hash`, `approver_did`, `policy_version`, `issued_at`,
+   `completed_at`. The `timestamp`, `issued_at`, and `completed_at` values are the strings
+   returned by `datetime.isoformat()`, which omits the microsecond component when it is zero
+   and emits six digits when it is not; an unset `issued_at`/`completed_at` (and any unset
+   string field) is `None`, serialized as JSON `null`. (Spec v1.0 constructed only the first
+   nine keys; see the §4.3.1 migration note.)
 2. Serialize that dictionary with `json.dumps(data, sort_keys=True)`. The canonical bytes
    are, by definition, the exact output of that call; the properties below are the ones a
    reimplementation most often gets wrong, not an exhaustive list.
    - Keys are sorted alphabetically at every level. `sort_keys` recurses, so keys nested
-     inside `data` are sorted too, not only the nine top-level keys.
+     inside `data` are sorted too, not only the sixteen top-level keys.
    - The default separators put a space after every `:` and every `,` (the separator pair
      `(", ", ": ")`). Compact separators (`(",", ":")`) MUST NOT be used.
    - `ensure_ascii` (the default) escapes non-ASCII code points to `\uXXXX`, so `café`
@@ -2364,6 +2396,7 @@ the other -- they serve different consumption patterns.
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0-DRAFT | 2025-05-17 | AGT Team | Initial specification draft. |
+| 1.1-DRAFT | 2026-07-18 | AGT Team | Bind seven decision/approval fields (`policy_decision`, `matched_rule`, `arguments_hash`, `approver_did`, `policy_version`, `issued_at`, `completed_at`) into the §4.4 canonical entry hash. Breaking change to the byte form; no per-entry schema-version selector; legacy v1.0 hashes are detected by verification failure. See §4.3.1 for the migration and the version-binding rule. |
 
 ---
 

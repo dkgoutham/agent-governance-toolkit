@@ -260,9 +260,8 @@ class TestAuditEntryExtensions:
     """Tests for audit fields: arguments_hash, approver_did, policy_version.
 
     As of spec v1.1 these fields ARE part of the canonical hash computed by
-    ``AuditEntry.compute_hash()`` (spec AUDIT-COMPLIANCE-1.1 §4.3.1), so a proof
-    over the Merkle root can constrain them. See
-    ``docs/specs/AUDIT-COMPLIANCE-1.1.md`` §4.3.1.
+    ``AuditEntry.compute_hash()`` (§4.3.1), so a proof over the Merkle root can
+    constrain them. See ``docs/specs/AUDIT-COMPLIANCE-1.0.md`` §4.3.1 (v1.1).
     """
 
     def test_audit_entry_accepts_arguments_hash(self):
@@ -337,7 +336,7 @@ class TestAuditEntryExtensions:
         the canonical hash, so a proof over the Merkle root could not constrain
         them. Spec v1.1 (§4.3.1) binds them: setting any one changes the digest.
         This is the breaking change; there is no version selector to fall back
-        to a v1.0 form. See ``docs/specs/AUDIT-COMPLIANCE-1.1.md``.
+        to a v1.0 form. See ``docs/specs/AUDIT-COMPLIANCE-1.0.md`` §4.3.1 (v1.1).
         """
         from agentmesh.governance.audit import AuditEntry
 
@@ -432,7 +431,7 @@ class TestAuditEntryTemporalExtensions:
     (``issued_at``) and outcome-time (``completed_at``), enabling third-party
     verifiers to compute execution latency. As of spec v1.1 they ARE part of the
     canonical hash computed by ``AuditEntry.compute_hash()``. See
-    ``docs/specs/AUDIT-COMPLIANCE-1.1.md`` §4.3.1.
+    ``docs/specs/AUDIT-COMPLIANCE-1.0.md`` §4.3.1 (v1.1).
     """
 
     def test_audit_entry_accepts_issued_at(self):
@@ -508,7 +507,7 @@ class TestAuditEntryTemporalExtensions:
         The v1.0 form left issued_at and completed_at out of the canonical hash.
         Spec v1.1 (§4.3.1) binds them: setting either changes the digest, so a
         proof over the Merkle root can constrain recorded execution latency.
-        See ``docs/specs/AUDIT-COMPLIANCE-1.1.md``.
+        See ``docs/specs/AUDIT-COMPLIANCE-1.0.md`` §4.3.1 (v1.1).
         """
         from agentmesh.governance.audit import AuditEntry
 

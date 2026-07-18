@@ -170,7 +170,7 @@ class AuditEntry(BaseModel):
     def compute_hash(self) -> str:
         """Compute the SHA-256 hash of this entry's canonical fields.
 
-        Spec AUDIT-COMPLIANCE-1.1 §4.3.1: the canonical hash binds the decision
+        Spec v1.1 (AUDIT-COMPLIANCE-1.0.md §4.3.1): the canonical hash binds the decision
         and approval fields (``policy_decision``, ``matched_rule``,
         ``arguments_hash``, ``approver_did``, ``policy_version``, ``issued_at``,
         ``completed_at``) in addition to the original nine. A proof over the
