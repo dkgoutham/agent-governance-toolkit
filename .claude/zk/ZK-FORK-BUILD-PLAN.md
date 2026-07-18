@@ -103,10 +103,36 @@ What is actually true: deleting it was the original plan's answer to it being *w
 
 Prerequisite for Feature 1. Security-sensitive, isolated branch, heightened review.
 
-1. `feat(mesh): add hash schema version selector to audit entry`. Defaults to the current schema so existing logs and verifiers are unaffected.
-2. `feat(mesh): add v1.1 canonical hash covering decision and approval fields`. Adds `policy_decision`, `matched_rule`, `arguments_hash`, `approver_did`, `policy_version`, `issued_at`, `completed_at`.
-3. `test(mesh): add v1.0 and v1.1 compatibility tests`. Old entries verify under old rules; v1.1 entries detect mutation of the newly covered fields.
-4. `docs(specs): raise the audit compliance spec to 1.1`. Documents both schemas and the migration.
+**Diverges from this plan's original design: Option 2, not Option 1.** The plan
+assumed a per-entry hash-schema-version selector with a dual `compute_hash` path
+defaulting to the current bytes (Option 1). Pressure-testing that against the
+minimal alternative — just extend the single canonical hash, breaking, and let
+the proof bundle carry the schema id — retired the selector:
+
+- No durable corpus of v1.0 logs must stay verifiable. AGT is Public Preview;
+  PR A already made the same class of breaking crypto change (the Merkle root)
+  and it was accepted; no agent-mesh path re-verifies a persisted v1.0 entry
+  across a version upgrade; and PR 4 step 7 already *rejects* old-schema logs for
+  policy claims rather than dual-verifying them.
+- The real versioning need (Feature 1 knowing what a proof covers) lives in the
+  proof bundle (PR 2 step 2), not in every audit entry.
+- Decisively: a per-entry version field is a downgrade surface. Option 1 must
+  then bind the version into the hash or make it a verifier-side parameter, plus
+  a dedicated downgrade test — speculative complexity to protect a corpus Public
+  Preview does not protect. Option 2 has no version field, so the downgrade
+  vector cannot exist.
+
+Cost of Option 2, paid: it is breaking, so the just-added
+`test_canonical_json_byte_form` moves to the sixteen-field form and the changelog
+is a Breaking entry. PR A's Merkle golden vectors use synthetic leaves and stay
+green untouched.
+
+Commits (collapsed — no selector):
+
+1. `feat(mesh): extend the canonical hash to cover decision and approval fields`. Binds `policy_decision`, `matched_rule`, `arguments_hash`, `approver_did`, `policy_version`, `issued_at`, `completed_at`. Existing byte-form and additive-field tests move with the change.
+2. `test(mesh): black-box coverage + downgrade + golden vectors`. Independently authored (CONTRIBUTING.md:245-246): per-field mutation detection, old-nine-field-hash rejection (the anti-downgrade property that replaces version binding), added golden vectors, compatibility both directions.
+3. `docs(specs): raise the audit compliance spec to 1.1`. Documents the widened field set, the migration (legacy hashes detected by failure), and the version-binding rule. Filename retained at `AUDIT-COMPLIANCE-1.0.md`.
+4. `docs: changelog entry (Breaking)`.
 
 ## PR 1: feat/zk-workspace-core
 
