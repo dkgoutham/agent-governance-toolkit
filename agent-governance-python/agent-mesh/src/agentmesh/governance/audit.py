@@ -205,8 +205,8 @@ class AuditEntry(BaseModel):
             "arguments_hash": self.arguments_hash,
             "approver_did": self.approver_did,
             "policy_version": self.policy_version,
-            "issued_at": self.issued_at.isoformat() if self.issued_at else None,
-            "completed_at": self.completed_at.isoformat() if self.completed_at else None,
+            "issued_at": self.issued_at.isoformat() if self.issued_at is not None else None,
+            "completed_at": self.completed_at.isoformat() if self.completed_at is not None else None,
         }
         canonical = json.dumps(data, sort_keys=True)
         return hashlib.sha256(canonical.encode()).hexdigest()
