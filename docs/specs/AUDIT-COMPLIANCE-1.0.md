@@ -261,6 +261,18 @@ version, argument digest, or execution latency.
   the fact invalidates `entry_hash`. Verifiers MAY rely on them for tamper
   detection under v1.1.
 
+The v1.1 field set is deliberately bounded to the decision and approval fields.
+`target_did`, `trace_id`, `session_id`, `sandbox_id`, `environment`, and
+`compute_driver` are **intentionally left outside** the canonical hash: they are
+routing, correlation, and environment-context fields, not inputs to a compliance
+predicate, so a prover MAY vary them without invalidating `entry_hash`. In
+particular a proof does not bind the action's target principal (`target_did`);
+target integrity is not a v1.1 claim. This is a boundary decision, not an
+omission. Binding any of these later is a further breaking change to the byte
+form — acceptable under the same Public-Preview reasoning as this one (see the
+migration note), but note that the window to add a field "for free" closes once a
+proof is issued over the Merkle root, after which the hashed field set is fixed.
+
 #### Migration from v1.0 (breaking)
 
 This is a breaking change to the canonical byte form. An `entry_hash` computed
