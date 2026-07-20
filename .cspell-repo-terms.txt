@@ -892,8 +892,16 @@ agtsignaturealg
 
 # --- Zero-knowledge proof terms ---
 Groth16
+MSRV
+ordinalize
+papercut
 riscv
+ruint
+rzup
+superlinear
 timeboxed
 trustlessness
 unhashed
+zkspike
 zkTLS
+zkvm
