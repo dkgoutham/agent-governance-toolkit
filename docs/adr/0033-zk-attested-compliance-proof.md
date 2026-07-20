@@ -128,6 +128,49 @@ The prover lives outside the `agent-governance-rust` workspace, whose
 `build-rust` job runs `--workspace` while a zkVM guest needs its own toolchain.
 The verifier stays on stable Rust so verification never inherits that toolchain.
 
+## Backend decision (spike outcome)
+
+The timeboxed spike (`.claude/zk/SPIKE-FINDINGS.md`) resolves the backend and the
+witness format that this ADR left open. Headline results, measured over **real**
+audit exports (100 / 1k / 10k entries) from `AuditLog` / `MerkleAuditChain` on the
+v1.1 16-field canonical hash, with a minimal RISC Zero guest doing the predicate
+core (SHA-256 each entry's canonical bytes, rebuild the §9.3 root, assert
+equality, plus predicate checks):
+
+- **GO** against the kill criterion. 10k entries execute in **94.9M zkVM cycles**
+  (91 segments, RISC Zero rv32im, cycle count via the executor). That is inside
+  "minutes on a commodity GPU" at published throughput, with no recursion tricks.
+  Cycle counts are hardware-independent; proving was CPU-only on an Apple M3 Pro
+  (Metal GPU backend could not be built without full Xcode), so GPU proving times
+  are estimates — at ~250k cycles/s (RTX 4090-class, single GPU) ≈ ~6 min; at
+  ~1M cycles/s ≈ ~1.6 min. Re-measure on the target GPU before quoting a benchmark.
+
+- **Witness format: fixed-layout binary emitted by Python (format b), not
+  canonical JSON parsed in-guest (format a).** In-guest `serde_json` parsing costs
+  **~26.8k cycles/entry — ~4× the entire cryptographic predicate and ~80% of
+  format (a)'s cycles**; the fixed-record read adds ~58 cycles/entry (~0.8%). This
+  settles the risk this ADR/plan flagged: JSON parsing *does* dominate. The
+  `zk-core` witness type in PR 1 is the fixed binary layout. It still carries the
+  canonical bytes per entry (the root binds `sha256(canonical_bytes)`, so the
+  guest hashes them regardless — (b) removes the parse, not the hash), plus a
+  fixed record of predicate fields; a byte-fidelity test must pin that those
+  fields equal the values inside the hashed bytes.
+
+- **Backend: RISC Zero** (`risc0-zkvm` 3.0.6) — chosen for its executor (cheap,
+  exact cycle counting) and in-guest hardware SHA-256, which this SHA-heavy
+  predicate leans on. We use the poseidon2 succinct receipt, so no Groth16/BN254
+  wrap is on the off-chain verification path and the patent-adjacent SNARK-wrap
+  concern does not arise.
+
+- **License — one open decision for maintainers.** All RISC Zero crates are
+  **Apache-2.0**, which conflicts with the repo's stated *MIT-only* dependency
+  rule. Apache-2.0 is permissive and patent-protective but not MIT. If that rule
+  is hard, the backend switches to **SP1** (dual MIT/Apache-2.0); it is also a
+  RISC-V STARK zkVM with SHA precompiles, so the (b)≫(a) conclusion and the
+  order-of-magnitude cycle counts transfer, but the cycle numbers must be
+  re-measured on SP1 before pinning. Recommendation: RISC Zero if the license rule
+  can flex, SP1 if not.
+
 ## References
 
 - ADR-0017 (Merkle chain for audit tamper evidence): the chain this proof reads.
