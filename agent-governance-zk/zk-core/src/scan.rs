@@ -191,7 +191,10 @@ struct Cursor<'a> {
 
 impl<'a> Cursor<'a> {
     fn err(&self, kind: ParseErrorKind) -> ParseError {
-        ParseError { pos: self.pos, kind }
+        ParseError {
+            pos: self.pos,
+            kind,
+        }
     }
 
     fn peek(&self) -> Option<u8> {
@@ -220,7 +223,9 @@ impl<'a> Cursor<'a> {
         }
         let start = self.pos;
         loop {
-            let b = self.peek().ok_or_else(|| self.err(ParseErrorKind::UnexpectedEnd))?;
+            let b = self
+                .peek()
+                .ok_or_else(|| self.err(ParseErrorKind::UnexpectedEnd))?;
             match b {
                 b'"' => {
                     let body = &self.bytes[start..self.pos];
@@ -303,7 +308,9 @@ impl<'a> Cursor<'a> {
         }
         let mut depth: usize = 1;
         while depth > 0 {
-            let b = self.peek().ok_or_else(|| self.err(ParseErrorKind::UnexpectedEnd))?;
+            let b = self
+                .peek()
+                .ok_or_else(|| self.err(ParseErrorKind::UnexpectedEnd))?;
             match b {
                 b'{' => {
                     depth += 1;
@@ -388,7 +395,9 @@ impl fmt::Display for ParseErrorKind {
             Self::ExpectedTemplate(t) => write!(f, "expected the canonical template {t:?}"),
             Self::ExpectedString => f.write_str("expected a string value"),
             Self::InvalidByte(b) => write!(f, "byte {b:#04x} is outside the canonical alphabet"),
-            Self::InvalidEscape => f.write_str("escape sequence the canonical serializer never emits"),
+            Self::InvalidEscape => {
+                f.write_str("escape sequence the canonical serializer never emits")
+            }
             Self::InvalidPreviousHash => {
                 f.write_str("previous_hash is neither empty nor 64 lowercase hex characters")
             }

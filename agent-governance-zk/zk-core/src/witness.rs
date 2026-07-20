@@ -59,14 +59,16 @@ impl<'a> Witness<'a> {
         if take(blob, &mut pos, MAGIC.len()).ok_or(WitnessError::Truncated)? != MAGIC {
             return Err(WitnessError::BadMagic);
         }
-        let version = u16::from_le_bytes(take_array(blob, &mut pos).ok_or(WitnessError::Truncated)?);
+        let version =
+            u16::from_le_bytes(take_array(blob, &mut pos).ok_or(WitnessError::Truncated)?);
         if version != VERSION {
             return Err(WitnessError::UnsupportedVersion(version));
         }
         let count = u32::from_le_bytes(take_array(blob, &mut pos).ok_or(WitnessError::Truncated)?);
         let mut entries = Vec::new();
         for _ in 0..count {
-            let len = u32::from_le_bytes(take_array(blob, &mut pos).ok_or(WitnessError::Truncated)?);
+            let len =
+                u32::from_le_bytes(take_array(blob, &mut pos).ok_or(WitnessError::Truncated)?);
             let bytes = take(blob, &mut pos, len as usize).ok_or(WitnessError::Truncated)?;
             entries.push(bytes);
         }

@@ -34,5 +34,6 @@
 
 pub mod hash;
 pub mod merkle;
+pub mod predicate;
 pub mod scan;
 pub mod witness;
