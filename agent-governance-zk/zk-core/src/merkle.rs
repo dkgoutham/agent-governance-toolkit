@@ -15,7 +15,8 @@
 //!   the spec's `Z(k)` empty-subtree values without computing them
 //!   specially; padding a higher level with the raw zero string instead of
 //!   `Z(k)` is the historical bug PR A fixed.
-//! - §9.3.2: with a single leaf the root is that leaf, unhashed.
+//! - §9.3.2: with a single leaf the root is that leaf itself; nothing is
+//!   hashed.
 //!
 //! §9.3.3 publishes golden vectors for n = 1..64 (synthetic leaves) as the
 //! normative cross-implementation contract; the fixture tests replay them

@@ -21,6 +21,7 @@ AgentMesh
 AgentOS
 agentveil
 AGTS
+AGZW
 aiohttp
 aioredis
 AKIA
@@ -221,6 +222,7 @@ healthz
 héllo
 helpdesk
 hexdigest
+Hinnant
 HKDF
 hkdf
 HMAC
@@ -377,6 +379,7 @@ pmcrepo
 popen
 popleft
 Portkey
+preimages
 prependpath
 Printf
 Println
