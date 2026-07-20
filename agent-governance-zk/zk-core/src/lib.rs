@@ -33,4 +33,5 @@
 #![warn(clippy::suspicious, clippy::complexity, clippy::perf, missing_docs)]
 
 pub mod hash;
+pub mod merkle;
 pub mod witness;
