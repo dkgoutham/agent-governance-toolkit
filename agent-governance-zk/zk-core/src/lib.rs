@@ -32,4 +32,5 @@
 #![deny(clippy::correctness)]
 #![warn(clippy::suspicious, clippy::complexity, clippy::perf, missing_docs)]
 
+pub mod hash;
 pub mod witness;
