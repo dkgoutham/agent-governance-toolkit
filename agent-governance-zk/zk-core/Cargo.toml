@@ -1,0 +1,11 @@
+[package]
+name = "zk-core"
+description = "Deterministic core of the AGT zk-attested compliance proof: witness framing, canonical audit-entry scanning, entry hashing, Merkle root, and the compliance predicate"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+sha2 = { workspace = true }

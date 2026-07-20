@@ -1,0 +1,17 @@
+[workspace]
+members = ["zk-core"]
+resolver = "2"
+
+[workspace.package]
+version = "5.0.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/microsoft/agent-governance-toolkit"
+# Guest-toolchain ceiling, not the repo default: the PR 2 zkVM guest builds
+# with RISC Zero's pinned Rust 1.88 toolchain (see .claude/zk/SPIKE-FINDINGS.md)
+# and compiles zk-core into the guest image, so every crate in this workspace
+# must stay buildable at 1.88. agent-governance-rust pins 1.89 independently.
+rust-version = "1.88"
+
+[workspace.dependencies]
+sha2 = "=0.10.9"
