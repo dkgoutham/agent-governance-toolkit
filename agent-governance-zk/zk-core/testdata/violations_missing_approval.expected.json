@@ -1,0 +1,85 @@
+{
+  "description": "Entry 1 records escalate with a null approver_did: the predicate must fail there. Version-mismatch, window and count violations need no fixtures of their own \u2014 vary the public inputs against a passing witness instead.",
+  "entries": [
+    {
+      "entry_hash": "fda5ed2e2e0cc86054d25b4b331429c27d265314697b53c7aca8b3c80012502c",
+      "fields": {
+        "action": "tool.exec",
+        "agent_did": "did:agent:sloppy",
+        "approver_did": null,
+        "arguments_hash": null,
+        "completed_at": null,
+        "data": "{}",
+        "entry_id": "audit_1123d41371684863",
+        "event_type": "policy_evaluation",
+        "issued_at": null,
+        "matched_rule": null,
+        "outcome": "success",
+        "policy_decision": "allow",
+        "policy_version": "2.1.0",
+        "previous_hash": "",
+        "resource": null,
+        "timestamp": "2026-07-20T10:40:00+00:00"
+      },
+      "len": 408,
+      "timestamp_micros": 1784544000000000
+    },
+    {
+      "entry_hash": "b9031d72e12fc4029d5c65cfa22347a7dc86ee72f1f70e23b696973e180e6b8d",
+      "fields": {
+        "action": "funds.transfer",
+        "agent_did": "did:agent:sloppy",
+        "approver_did": null,
+        "arguments_hash": null,
+        "completed_at": null,
+        "data": "{}",
+        "entry_id": "audit_4c3f6ab85b354b06",
+        "event_type": "policy_evaluation",
+        "issued_at": null,
+        "matched_rule": null,
+        "outcome": "success",
+        "policy_decision": "escalate",
+        "policy_version": "2.1.0",
+        "previous_hash": "fda5ed2e2e0cc86054d25b4b331429c27d265314697b53c7aca8b3c80012502c",
+        "resource": null,
+        "timestamp": "2026-07-20T10:41:00+00:00"
+      },
+      "len": 480,
+      "timestamp_micros": 1784544060000000
+    },
+    {
+      "entry_hash": "e10d122e98edc17fdddc8273dc869dd379196583da7718527ad568a3f3dc4519",
+      "fields": {
+        "action": "files.read",
+        "agent_did": "did:agent:sloppy",
+        "approver_did": null,
+        "arguments_hash": null,
+        "completed_at": null,
+        "data": "{}",
+        "entry_id": "audit_a658922a8d7849e4",
+        "event_type": "tool_invocation",
+        "issued_at": null,
+        "matched_rule": null,
+        "outcome": "success",
+        "policy_decision": null,
+        "policy_version": null,
+        "previous_hash": "b9031d72e12fc4029d5c65cfa22347a7dc86ee72f1f70e23b696973e180e6b8d",
+        "resource": null,
+        "timestamp": "2026-07-20T10:42:00+00:00"
+      },
+      "len": 465,
+      "timestamp_micros": 1784544120000000
+    }
+  ],
+  "entry_count": 3,
+  "policy_version": "2.1.0",
+  "predicate": {
+    "entry_index": 1,
+    "violation": "missing_approval"
+  },
+  "root": "e6550f4187de466ea967b116673f7fad5b4efcca7a5d87bbf9f0972d862f18af",
+  "window": {
+    "end_micros": 1784544120000000,
+    "start_micros": 1784544000000000
+  }
+}

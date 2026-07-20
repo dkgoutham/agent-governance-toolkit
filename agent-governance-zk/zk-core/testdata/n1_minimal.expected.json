@@ -1,0 +1,36 @@
+{
+  "description": "One entry via AuditLog.log with defaults: genesis previous_hash, empty data, no policy fields.",
+  "entries": [
+    {
+      "entry_hash": "72b6a237da22c2b608964ad6b055b84804939154dc0600cd37fcc4fd75d1bd4f",
+      "fields": {
+        "action": "register",
+        "agent_did": "did:agent:solo",
+        "approver_did": null,
+        "arguments_hash": null,
+        "completed_at": null,
+        "data": "{}",
+        "entry_id": "audit_7e1734b5f62a44b3",
+        "event_type": "agent_registered",
+        "issued_at": null,
+        "matched_rule": null,
+        "outcome": "success",
+        "policy_decision": null,
+        "policy_version": null,
+        "previous_hash": "",
+        "resource": null,
+        "timestamp": "2026-07-20T11:41:20.782418+00:00"
+      },
+      "len": 405,
+      "timestamp_micros": 1784547680782418
+    }
+  ],
+  "entry_count": 1,
+  "policy_version": "2.1.0",
+  "predicate": "pass",
+  "root": "72b6a237da22c2b608964ad6b055b84804939154dc0600cd37fcc4fd75d1bd4f",
+  "window": {
+    "end_micros": 1784547680782418,
+    "start_micros": 1784547680782418
+  }
+}
