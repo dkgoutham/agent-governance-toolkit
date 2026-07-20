@@ -134,3 +134,36 @@ dotnet pack src/AgentControlSpecification.AutoGen/AgentControlSpecification.Auto
 dotnet pack src/AgentControlSpecification.SemanticKernel/AgentControlSpecification.SemanticKernel.csproj --configuration Release --no-build --output "$RUNNER_TEMP/acs-dotnet-pack"
 ls -la "$RUNNER_TEMP/acs-dotnet-pack"
 """
+
+[[workflow]]
+id = "zk-ci"
+name = "zk-ci"
+output = ".github/workflows/zk-ci.yml"
+pull_request_paths = [
+  "agent-governance-zk/**",
+  ".github/ci/**",
+  ".github/workflows/zk-ci.yml",
+  "scripts/ci/generate_workflows.py",
+]
+push_branches = ["main", "zk"]
+
+[[workflow.job]]
+id = "stable"
+name = "Stable build and test"
+toolchains = ["rust"]
+working_directory = "agent-governance-zk"
+[[workflow.job.step]]
+name = "Format"
+run = "cargo fmt --all -- --check"
+[[workflow.job.step]]
+name = "Clippy"
+run = "cargo clippy --workspace --all-targets -- -D warnings"
+[[workflow.job.step]]
+name = "Test"
+run = "cargo test --workspace"
+[[workflow.job.step]]
+name = "Check the rust 1.88 guest-toolchain ceiling"
+run = """
+rustup toolchain install 1.88.0 --profile minimal --no-self-update
+cargo +1.88.0 check --workspace
+"""
