@@ -159,6 +159,7 @@ class AgentMeshClient:
             data=ctx,
             outcome=outcome,
             policy_decision=decision.action,
+            policy_version=decision.policy_version,
         )
 
         # 3. Update trust score
