@@ -670,8 +670,10 @@ fn unknown_decision_is_rejected() {
     }
 }
 
-/// S4.3.1: escalate without a recorded approver is the missing-approval
-/// violation; with an approver it is compliant.
+/// S4.3.1 (strengthened by adversarial review): escalate requires recorded
+/// approval evidence — approver_did must be non-null AND non-empty. A
+/// whitespace-only body is still non-empty evidence: deeper DID syntax
+/// validation is deliberately the spec layer's job, not the guest's.
 #[test]
 fn escalate_requires_a_recorded_approver() {
     let unapproved = hand_entry(Some("escalate"), Some(PUBLIC_VERSION), None, T0, "");
@@ -680,7 +682,27 @@ fn escalate_requires_a_recorded_approver() {
         Err(Violation::Entry {
             index: 0,
             kind: EntryViolation::MissingApproval,
-        })
+        }),
+        "null approver_did carries no evidence"
+    );
+
+    // Present in the byte image, but an empty body is still no evidence.
+    let empty_approver = hand_entry(Some("escalate"), Some(PUBLIC_VERSION), Some(""), T0, "");
+    assert_eq!(
+        eval_one(&empty_approver, PUBLIC_VERSION, T0_MICROS, T0_MICROS),
+        Err(Violation::Entry {
+            index: 0,
+            kind: EntryViolation::MissingApproval,
+        }),
+        "empty-string approver_did carries no evidence"
+    );
+
+    // One space is non-empty: identity syntax is out of the guest's scope.
+    let space_approver = hand_entry(Some("escalate"), Some(PUBLIC_VERSION), Some(" "), T0, "");
+    assert_eq!(
+        eval_one(&space_approver, PUBLIC_VERSION, T0_MICROS, T0_MICROS),
+        Ok(()),
+        "whitespace-only approver_did is non-empty evidence"
     );
 
     let approved = hand_entry(

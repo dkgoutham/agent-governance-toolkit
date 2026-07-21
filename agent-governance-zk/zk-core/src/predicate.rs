@@ -21,6 +21,15 @@
 //!   The predicate never requires the absence of denials.
 //! - Entries with no `policy_decision` make no decision or version claim;
 //!   they still count, chain, hash, and must sit inside the window.
+//!
+//! Vocabulary note: decision values are the spec §2.4 schema set
+//! (`allow`/`deny`/`warn`/`escalate`). The production policy engine
+//! currently emits the writer vocabulary `require_approval`/`log` for two
+//! of these meanings and records no `policy_version`; such entries fail
+//! closed here (`UnknownDecision`/`MissingPolicyVersion`). That is
+//! deliberate: the proof layer reads a schema, never a writer convention
+//! (ADR 0033), and normalizing the writers onto §2.4 is the tracked
+//! prerequisite for the PR 2 prover to be useful against production logs.
 
 use core::fmt;
 
@@ -43,9 +52,16 @@ pub struct PublicInputs {
     /// Window end, inclusive. A window with start after end matches no
     /// timestamp, so evaluation fails closed.
     pub window_end_micros: i64,
-    /// Expected policy version for every decision-bearing entry. Compared
-    /// byte-wise against the canonical escaped body; plain-ASCII versions
-    /// (the norm) are identical to their escaped form.
+    /// Expected policy version for every decision-bearing entry.
+    ///
+    /// Compared byte-wise against the *escaped body* of the recorded value —
+    /// the comparison space is the canonical bytes, never decoded text. For
+    /// backslash-free ASCII (every sane version string) the two spaces are
+    /// identical. Verifiers MUST NOT put backslashes or quotes here: a
+    /// backslash-containing input can byte-collide with the escaped spelling
+    /// of a different logical value (a recorded backspace control spells
+    /// `\b`, colliding with a literal backslash-b input). The PR 3 verifier
+    /// CLI rejects such inputs before they reach this comparison.
     pub policy_version: String,
 }
 
@@ -118,9 +134,13 @@ fn check_entry(
             b"allow" | b"deny" | b"warn" => {}
             b"escalate" => {
                 // Spec §2.4: escalate means the action required human
-                // approval; §4.3.1's approver_did is the evidence.
-                if view.approver_did.is_none() {
-                    return Err(EntryViolation::MissingApproval);
+                // approval; §4.3.1's approver_did is the evidence. An empty
+                // string is no evidence, so the body must be non-empty.
+                // Deeper identity validation (DID syntax) is the spec
+                // layer's job, not the guest's.
+                match view.approver_did {
+                    Some(approver) if !approver.is_empty() => {}
+                    _ => return Err(EntryViolation::MissingApproval),
                 }
             }
             _ => return Err(EntryViolation::UnknownDecision),
@@ -136,15 +156,22 @@ fn check_entry(
     Ok(())
 }
 
-/// Parse a CPython `datetime.isoformat()` string to UTC epoch microseconds.
+/// Parse a CPython `datetime.isoformat()` timestamp to UTC epoch
+/// microseconds.
 ///
-/// Accepted forms are exactly what `isoformat()` emits at seconds precision
-/// or finer: `YYYY-MM-DDTHH:MM:SS`, optionally `.ffffff` (six digits — the
-/// microsecond field is omitted entirely when zero, never truncated), and
-/// optionally a `+HH:MM`/`-HH:MM` offset. Aware UTC datetimes — the
-/// `AuditLog` default — carry `+00:00`; a naive datetime carries no offset
-/// and is taken as UTC. `Z` suffixes, seconds-less forms, other fraction
-/// widths, and offsets with seconds are rejected.
+/// The accepted grammar is `YYYY-MM-DDTHH:MM:SS`, an optional `.ffffff`
+/// six-digit fraction, and an optional `+HH:MM`/`-HH:MM` offset. Aware UTC
+/// datetimes — the `AuditLog` default — carry `+00:00`; a naive datetime
+/// carries no offset and is taken as UTC.
+///
+/// The grammar is slightly wider than the `isoformat()` image: it also
+/// admits `.000000`, `-00:00`, and year `0000`, spellings `isoformat()`
+/// never emits. Those alternates are harmless — they are different bytes,
+/// so they can only appear under a root that committed them and can never
+/// alias an entry of a genuine log. In the other direction it is narrower:
+/// `Z` suffixes, seconds-less forms, other fraction widths, and offsets
+/// with a seconds component (`+HH:MM:SS`, which exotic tzinfo values can
+/// emit) are rejected and fail closed as [`TimestampError`].
 ///
 /// # Errors
 ///
@@ -299,7 +326,7 @@ pub enum EntryViolation {
     OutsideWindow,
     /// `policy_decision` outside the spec §2.4 vocabulary.
     UnknownDecision,
-    /// `policy_decision` is `escalate` but `approver_did` is null.
+    /// `policy_decision` is `escalate` but `approver_did` is null or empty.
     MissingApproval,
     /// A decision is recorded but `policy_version` is null.
     MissingPolicyVersion,
