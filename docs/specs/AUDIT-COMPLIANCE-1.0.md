@@ -104,8 +104,22 @@ and only when, they appear in ALL CAPITALS, as shown here.
 |---------|-------------|
 | **allow** | The requested action is permitted by all evaluated policies. |
 | **deny** | The requested action is blocked by one or more policies. |
-| **escalate** | The action requires human approval before proceeding. |
 | **warn** | The action is permitted but flagged for review. |
+| **require_approval** | The action requires human approval before proceeding. |
+| **log** | The action is permitted and recorded without a review flag. |
+
+These five values are the Agent Mesh policy engine's decision vocabulary
+(`PolicyDecision.action`) and the closed value domain of the audit entry's
+`policy_decision` field (§4.3). Earlier revisions of this table listed
+`escalate` for the approval-gated outcome, a value the engine has never
+emitted; the table now records the implemented vocabulary, and writers MUST
+carry it into the audit record verbatim — translating or aliasing engine
+decisions at the audit boundary is prohibited, because a verifier reading
+the record must be able to cross-reference the policy bundle that produced
+it. Agent OS advisory verdicts and the event-kind severity mappings (§17)
+retain `escalate`/`ESCALATION_REQUESTED` as that layer's terms for the same
+concept; those schemas are distinct from this field. (The event-kind
+severity mappings live in Appendix B.1.)
 
 ---
 
@@ -234,7 +248,7 @@ The Agent Mesh audit entry extends the base schema with mesh-specific fields:
 | `approver_did` | string | OPTIONAL | DID of the principal whose approval authorized this action. Surfaces approval-chain identity in the audit row itself. See §4.3.1. |
 | `data` | dict | OPTIONAL | Additional structured data. |
 | `outcome` | string | OPTIONAL | Result of the action. Default: "success". |
-| `policy_decision` | string | OPTIONAL | Policy engine decision. |
+| `policy_decision` | string | OPTIONAL | Policy engine decision. When present MUST be one of the §2.4 values: `allow`, `deny`, `warn`, `require_approval`, `log`. |
 | `matched_rule` | string | OPTIONAL | Rule that matched. |
 | `policy_version` | string | OPTIONAL | Version identifier of the policy bundle that produced this decision. Defends against silent policy downgrade. See §4.3.1. |
 | `previous_hash` | string | OPTIONAL | Hash of the previous entry in the chain. |
@@ -260,6 +274,13 @@ version, argument digest, or execution latency.
 - Because these fields are now in the canonical hash, mutating any of them after
   the fact invalidates `entry_hash`. Verifiers MAY rely on them for tamper
   detection under v1.1.
+- `policy_decision`, when non-null, MUST carry the §2.4 vocabulary verbatim;
+  writers MUST NOT translate or alias engine decisions at the audit boundary,
+  and verifiers and proof predicates MUST reject values outside that domain.
+- A `require_approval` entry whose approval resolved MUST carry the approving
+  principal in `approver_did` (a non-empty string) on the same entry, and
+  SHOULD set `issued_at` to the authorization time. Compliance predicates
+  reject `require_approval` entries without non-empty approver evidence.
 
 The v1.1 field set is deliberately bounded to the decision and approval fields.
 `target_did`, `trace_id`, `session_id`, `sandbox_id`, `environment`, and
