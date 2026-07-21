@@ -450,7 +450,6 @@ class GovernancePolicyMiddleware(AgentMiddleware):
                     },
                     outcome="denied",
                     policy_decision=decision.action,
-                    policy_version=decision.policy_version,
                 )
 
             raise MiddlewareTermination(decision.reason)
@@ -473,7 +472,6 @@ class GovernancePolicyMiddleware(AgentMiddleware):
                 },
                 outcome="success",
                 policy_decision=decision.action,
-                policy_version=decision.policy_version,
             )
 
         await call_next()

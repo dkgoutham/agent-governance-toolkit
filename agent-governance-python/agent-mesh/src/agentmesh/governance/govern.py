@@ -263,17 +263,21 @@ class GovernedCallable:
         if decision.action == "require_approval":
             decision, approver_did, approved_at = self._handle_approval(decision, context)
 
-        # Audit. policy_decision carries the ENGINE's decision verbatim —
-        # spec 2.4/4.3.1 prohibit translating at the audit boundary — so an
-        # approved flow records require_approval plus the approver's identity
-        # in the hash-bound approver_did field, never a rewritten "allow".
+        # Audit. An authorized gate records require_approval plus the
+        # approver's identity in the hash-bound fields; a rejected or
+        # unresolved gate records the resolved deny — the gate's denial IS
+        # the enforcement outcome (spec 4.3.1: resolution, not aliasing).
+        # Un-gated decisions carry the engine's value verbatim.
+        audited_decision = engine_decision.action
+        if engine_decision.action == "require_approval" and approver_did is None:
+            audited_decision = decision.action
         if self._audit:
             self._audit.log(
                 event_type="policy_evaluation",
                 agent_did=self._config.agent_id,
                 action=context.get("action", {}).get("type", "unknown"),
                 outcome=decision.action,
-                policy_decision=engine_decision.action,
+                policy_decision=audited_decision,
                 data={
                     "rule": decision.matched_rule or "",
                     "reason": decision.reason or "",
@@ -425,7 +429,9 @@ class GovernedCallable:
                 agent_did=self._config.agent_id,
                 action=context.get("action", {}).get("type", "unknown"),
                 outcome="approved" if approval.approved else "rejected",
-                approver_did=approval.approver or None,
+                # approver_did means "authorized this action" (spec 4.3):
+                # never record a rejecting principal there.
+                approver_did=(approval.approver or None) if approval.approved else None,
                 policy_version=decision.policy_version,
                 data={
                     "rule": decision.matched_rule or "",
@@ -536,7 +542,8 @@ class GovernedCallable:
                 action=context.get("action", {}).get("type", "unknown"),
                 outcome="approved" if allowed else "rejected",
                 arguments_hash=binding.digest(),
-                approver_did=approval.approver or None,
+                # approver_did means "authorized this action" (spec 4.3).
+                approver_did=(approval.approver or None) if allowed else None,
                 policy_version=self._policy_version,
                 data={
                     "rule": decision.matched_rule or "",

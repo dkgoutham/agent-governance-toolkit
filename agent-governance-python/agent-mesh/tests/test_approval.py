@@ -284,7 +284,11 @@ class TestApprovalSchemaEvidence:
         safe(action="transfer")
 
         entry = safe.audit_log.query(event_type="policy_evaluation")[0]
-        assert entry.policy_decision == "require_approval"
+        # A rejected gate records the resolved deny (spec 4.3.1): the
+        # denial is the enforcement outcome and a compliant record, and
+        # require_approval-without-evidence is reserved for actual
+        # recording defects.
+        assert entry.policy_decision == "deny"
         assert entry.approver_did is None
         assert entry.issued_at is None
         assert entry.policy_version == "1.0"
