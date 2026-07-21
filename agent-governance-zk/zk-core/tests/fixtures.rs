@@ -320,8 +320,9 @@ fn evaluate_accepts_every_pass_fixture_with_its_suggested_inputs() {
     assert_eq!(passes, 6, "all fixtures but the violation capture pass");
 }
 
-/// S2.4 + S4.3.1: the frozen non-compliant capture (escalate recorded with a
-/// null `approver_did`) is flagged at exactly entry 1 as MissingApproval.
+/// S2.4 + S4.3.1: the frozen non-compliant capture (require_approval
+/// recorded with a null `approver_did`) is flagged at exactly entry 1 as
+/// MissingApproval.
 #[test]
 fn evaluate_flags_the_missing_approval_fixture_at_entry_1() {
     let exp = expected("violations_missing_approval");

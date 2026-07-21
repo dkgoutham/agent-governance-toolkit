@@ -9,7 +9,7 @@
 //! `previous_hash` empty, every later entry naming its predecessor's hash);
 //! their §9.3 Merkle root equals `R`; every timestamp lies inside the
 //! window; every recorded policy decision uses the spec §2.4 vocabulary;
-//! every escalated entry carries approver evidence; and every
+//! every approval-gated entry carries approver evidence; and every
 //! decision-bearing entry binds policy version `V`.
 //!
 //! Scope limits, stated in ADR 0033 and repeated here because they are easy
@@ -23,13 +23,11 @@
 //!   they still count, chain, hash, and must sit inside the window.
 //!
 //! Vocabulary note: decision values are the spec §2.4 schema set
-//! (`allow`/`deny`/`warn`/`escalate`). The production policy engine
-//! currently emits the writer vocabulary `require_approval`/`log` for two
-//! of these meanings and records no `policy_version`; such entries fail
-//! closed here (`UnknownDecision`/`MissingPolicyVersion`). That is
-//! deliberate: the proof layer reads a schema, never a writer convention
-//! (ADR 0033), and normalizing the writers onto §2.4 is the tracked
-//! prerequisite for the PR 2 prover to be useful against production logs.
+//! (`allow`/`deny`/`warn`/`require_approval`/`log`) — the policy engine's
+//! own vocabulary, which writers record verbatim (§4.3.1 prohibits
+//! translation at the audit boundary). `require_approval` rows carry the
+//! approving principal in `approver_did` once the approval resolves; the
+//! proof layer reads that schema and nothing else (ADR 0033).
 
 use core::fmt;
 
@@ -131,13 +129,13 @@ fn check_entry(
 
     if let Some(decision) = view.policy_decision {
         match decision {
-            b"allow" | b"deny" | b"warn" => {}
-            b"escalate" => {
-                // Spec §2.4: escalate means the action required human
-                // approval; §4.3.1's approver_did is the evidence. An empty
-                // string is no evidence, so the body must be non-empty.
-                // Deeper identity validation (DID syntax) is the spec
-                // layer's job, not the guest's.
+            b"allow" | b"deny" | b"warn" | b"log" => {}
+            b"require_approval" => {
+                // Spec §2.4: require_approval means the action required
+                // human approval; §4.3.1's approver_did is the evidence. An
+                // empty string is no evidence, so the body must be
+                // non-empty. Deeper identity validation (DID syntax) is the
+                // spec layer's job, not the guest's.
                 match view.approver_did {
                     Some(approver) if !approver.is_empty() => {}
                     _ => return Err(EntryViolation::MissingApproval),
@@ -326,7 +324,8 @@ pub enum EntryViolation {
     OutsideWindow,
     /// `policy_decision` outside the spec §2.4 vocabulary.
     UnknownDecision,
-    /// `policy_decision` is `escalate` but `approver_did` is null or empty.
+    /// `policy_decision` is `require_approval` but `approver_did` is null or
+    /// empty.
     MissingApproval,
     /// A decision is recorded but `policy_version` is null.
     MissingPolicyVersion,
@@ -362,10 +361,10 @@ impl fmt::Display for EntryViolation {
             Self::BrokenChain => f.write_str("previous_hash does not name the predecessor"),
             Self::BadTimestamp(_) => f.write_str("timestamp is not a canonical isoformat string"),
             Self::OutsideWindow => f.write_str("timestamp outside the attested window"),
-            Self::UnknownDecision => {
-                f.write_str("policy_decision outside the allow/deny/escalate/warn vocabulary")
-            }
-            Self::MissingApproval => f.write_str("escalated entry carries no approver_did"),
+            Self::UnknownDecision => f.write_str(
+                "policy_decision outside the allow/deny/warn/require_approval/log vocabulary",
+            ),
+            Self::MissingApproval => f.write_str("approval-gated entry carries no approver_did"),
             Self::MissingPolicyVersion => f.write_str("decision recorded without a policy_version"),
             Self::PolicyVersionMismatch => {
                 f.write_str("policy_version differs from the attested version")

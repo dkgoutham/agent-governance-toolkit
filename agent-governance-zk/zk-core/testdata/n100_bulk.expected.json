@@ -2,7 +2,7 @@
   "description": "One hundred varied entries through AuditLog.log.",
   "entries": [
     {
-      "entry_hash": "91248d8fb0dd68a4276eef5609165675241f0087d84b89a7462da392dd12011d",
+      "entry_hash": "4805682dca588db88c6122e5dfb29fd8f7d2f065d33f7e9fd63106a5ed84ce07",
       "fields": {
         "action": "action-0",
         "agent_did": "did:agent:load-0",
@@ -10,22 +10,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 0}",
-        "entry_id": "audit_2d2a2c61afdd4150",
-        "event_type": "policy_evaluation",
+        "entry_id": "audit_c9231d9509cb4218",
+        "event_type": "tool_invocation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "allow",
-        "policy_version": "2.1.0",
+        "policy_decision": null,
+        "policy_version": null,
         "previous_hash": "",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.787800+00:00"
+        "timestamp": "2026-07-21T06:24:24.536467+00:00"
       },
-      "len": 422,
-      "timestamp_micros": 1784547680787800
+      "len": 414,
+      "timestamp_micros": 1784615064536467
     },
     {
-      "entry_hash": "3ff274828a48912e8e97fc4035172a519b0d7fc4d604debe04fa696b2a87d4d2",
+      "entry_hash": "1be0b457c8f8b0b6d4a39dc32451978dc929f4267556075006201030138676f2",
       "fields": {
         "action": "action-1",
         "agent_did": "did:agent:load-1",
@@ -33,22 +33,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 1}",
-        "entry_id": "audit_a866cb51adfa4ee6",
+        "entry_id": "audit_c5789453f8fc435d",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "deny",
         "policy_version": "2.1.0",
-        "previous_hash": "91248d8fb0dd68a4276eef5609165675241f0087d84b89a7462da392dd12011d",
+        "previous_hash": "4805682dca588db88c6122e5dfb29fd8f7d2f065d33f7e9fd63106a5ed84ce07",
         "resource": "resource-1",
-        "timestamp": "2026-07-20T11:41:20.787866+00:00"
+        "timestamp": "2026-07-21T06:24:24.536495+00:00"
       },
       "len": 493,
-      "timestamp_micros": 1784547680787866
+      "timestamp_micros": 1784615064536495
     },
     {
-      "entry_hash": "4eb9050c7404c35812baeb89463680ea1c5b74424c434ad700b5d092b77ba7c3",
+      "entry_hash": "e0115f15aa3846bde9b8a54c4d369ea1017a11dcd506ff5858b9eb6c2524aa86",
       "fields": {
         "action": "action-2",
         "agent_did": "did:agent:load-2",
@@ -56,22 +56,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 2}",
-        "entry_id": "audit_9cb6fbe443134272",
+        "entry_id": "audit_01b4a329b32440ab",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "warn",
         "policy_version": "2.1.0",
-        "previous_hash": "3ff274828a48912e8e97fc4035172a519b0d7fc4d604debe04fa696b2a87d4d2",
+        "previous_hash": "1be0b457c8f8b0b6d4a39dc32451978dc929f4267556075006201030138676f2",
         "resource": "resource-2",
-        "timestamp": "2026-07-20T11:41:20.787920+00:00"
+        "timestamp": "2026-07-21T06:24:24.536524+00:00"
       },
       "len": 493,
-      "timestamp_micros": 1784547680787920
+      "timestamp_micros": 1784615064536524
     },
     {
-      "entry_hash": "0d93f9518992f3e9d1f260a06f4a9db7ad6d12c8482fd6c53fdb18a6ac0e4e22",
+      "entry_hash": "c61c7e41021d4806f6f2e7b5635f6c1e4f8be030348fe5bdbe20b64f7d0019b6",
       "fields": {
         "action": "action-3",
         "agent_did": "did:agent:load-3",
@@ -79,22 +79,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 3}",
-        "entry_id": "audit_e2cd33974233464f",
+        "entry_id": "audit_cf92cc00a9ea456b",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "escalate",
+        "policy_decision": "require_approval",
         "policy_version": "2.1.0",
-        "previous_hash": "4eb9050c7404c35812baeb89463680ea1c5b74424c434ad700b5d092b77ba7c3",
+        "previous_hash": "e0115f15aa3846bde9b8a54c4d369ea1017a11dcd506ff5858b9eb6c2524aa86",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.787969+00:00"
+        "timestamp": "2026-07-21T06:24:24.536555+00:00"
       },
-      "len": 500,
-      "timestamp_micros": 1784547680787969
+      "len": 508,
+      "timestamp_micros": 1784615064536555
     },
     {
-      "entry_hash": "071739859d3713683e669dee77db2e31252bbae8b2f5f6f7fd07eded0154a34d",
+      "entry_hash": "bfa4fba0135a0aafd1518568dc2c9115ed0cd03abca8dd0cd81e9d2957d4f19d",
       "fields": {
         "action": "action-4",
         "agent_did": "did:agent:load-4",
@@ -102,22 +102,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 4}",
-        "entry_id": "audit_95009e2cec444941",
-        "event_type": "tool_invocation",
+        "entry_id": "audit_82b9ce48e58f4120",
+        "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": null,
-        "policy_version": null,
-        "previous_hash": "0d93f9518992f3e9d1f260a06f4a9db7ad6d12c8482fd6c53fdb18a6ac0e4e22",
+        "policy_decision": "log",
+        "policy_version": "2.1.0",
+        "previous_hash": "c61c7e41021d4806f6f2e7b5635f6c1e4f8be030348fe5bdbe20b64f7d0019b6",
         "resource": "resource-4",
-        "timestamp": "2026-07-20T11:41:20.788008+00:00"
+        "timestamp": "2026-07-21T06:24:24.536579+00:00"
       },
-      "len": 486,
-      "timestamp_micros": 1784547680788008
+      "len": 492,
+      "timestamp_micros": 1784615064536579
     },
     {
-      "entry_hash": "741f3d664a37fa40acaea97264e3d2f15526ee718c7a33086c3ff36c33eed82b",
+      "entry_hash": "3b4a0fb34045784f474f70d16288a3495a6256699f41c2276cdc54da96a8a023",
       "fields": {
         "action": "action-5",
         "agent_did": "did:agent:load-5",
@@ -125,22 +125,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 5}",
-        "entry_id": "audit_e17ec0db2c664d71",
+        "entry_id": "audit_fce53984e2ec4393",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "allow",
         "policy_version": "2.1.0",
-        "previous_hash": "071739859d3713683e669dee77db2e31252bbae8b2f5f6f7fd07eded0154a34d",
+        "previous_hash": "bfa4fba0135a0aafd1518568dc2c9115ed0cd03abca8dd0cd81e9d2957d4f19d",
         "resource": "resource-5",
-        "timestamp": "2026-07-20T11:41:20.788060+00:00"
+        "timestamp": "2026-07-21T06:24:24.536613+00:00"
       },
       "len": 494,
-      "timestamp_micros": 1784547680788060
+      "timestamp_micros": 1784615064536613
     },
     {
-      "entry_hash": "f30eab2e1616f165c1ff42abc416569ed8e5d089138510c170f6c13ab8ce3e21",
+      "entry_hash": "d6e8e5674f57e8ca2c805ea9a5fa474a3f7ca3467cf1af85040f14b61969adea",
       "fields": {
         "action": "action-6",
         "agent_did": "did:agent:load-6",
@@ -148,22 +148,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 6}",
-        "entry_id": "audit_3275c911c7654779",
+        "entry_id": "audit_c93eee0455ca4ad3",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "deny",
         "policy_version": "2.1.0",
-        "previous_hash": "741f3d664a37fa40acaea97264e3d2f15526ee718c7a33086c3ff36c33eed82b",
+        "previous_hash": "3b4a0fb34045784f474f70d16288a3495a6256699f41c2276cdc54da96a8a023",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.788096+00:00"
+        "timestamp": "2026-07-21T06:24:24.536636+00:00"
       },
       "len": 485,
-      "timestamp_micros": 1784547680788096
+      "timestamp_micros": 1784615064536636
     },
     {
-      "entry_hash": "d3290e918231a3345e3cd18cb1c3f94162f9c6628f6376a6957bc56814142a05",
+      "entry_hash": "b5f3303979795c2ac7aae3c893c2d7f72ee46b06ba615509f17352ee8796f4d3",
       "fields": {
         "action": "action-7",
         "agent_did": "did:agent:load-0",
@@ -171,22 +171,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 7}",
-        "entry_id": "audit_166053de93a24a40",
-        "event_type": "policy_evaluation",
+        "entry_id": "audit_932aa6d192fb4b44",
+        "event_type": "tool_invocation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "warn",
-        "policy_version": "2.1.0",
-        "previous_hash": "f30eab2e1616f165c1ff42abc416569ed8e5d089138510c170f6c13ab8ce3e21",
+        "policy_decision": null,
+        "policy_version": null,
+        "previous_hash": "d6e8e5674f57e8ca2c805ea9a5fa474a3f7ca3467cf1af85040f14b61969adea",
         "resource": "resource-7",
-        "timestamp": "2026-07-20T11:41:20.788131+00:00"
+        "timestamp": "2026-07-21T06:24:24.536658+00:00"
       },
-      "len": 493,
-      "timestamp_micros": 1784547680788131
+      "len": 486,
+      "timestamp_micros": 1784615064536658
     },
     {
-      "entry_hash": "32b1d0faab402f03d58630131496e650d228d6f7b7020d77ad87b8db9f6d72bc",
+      "entry_hash": "17568e7bb618a3826fd2f9f35a4614e1a70d5f5a0bd7e40ba4f557ec2c525e44",
       "fields": {
         "action": "action-8",
         "agent_did": "did:agent:load-1",
@@ -194,22 +194,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 8}",
-        "entry_id": "audit_7461ed3bb0174bca",
+        "entry_id": "audit_71b110be5b014e98",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "escalate",
+        "policy_decision": "require_approval",
         "policy_version": "2.1.0",
-        "previous_hash": "d3290e918231a3345e3cd18cb1c3f94162f9c6628f6376a6957bc56814142a05",
+        "previous_hash": "b5f3303979795c2ac7aae3c893c2d7f72ee46b06ba615509f17352ee8796f4d3",
         "resource": "resource-8",
-        "timestamp": "2026-07-20T11:41:20.788167+00:00"
+        "timestamp": "2026-07-21T06:24:24.536680+00:00"
       },
-      "len": 508,
-      "timestamp_micros": 1784547680788167
+      "len": 516,
+      "timestamp_micros": 1784615064536680
     },
     {
-      "entry_hash": "92896d620999bfef1321ab1bf15e7d778bc310e4f73a312ee3f4acadd3275a28",
+      "entry_hash": "f3d6cfad83a8f49ece15019c348021dd5524b4713a6fd8512b809c282fceedb6",
       "fields": {
         "action": "action-9",
         "agent_did": "did:agent:load-2",
@@ -217,22 +217,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 9}",
-        "entry_id": "audit_a06eaf7d5d684f4b",
-        "event_type": "tool_invocation",
+        "entry_id": "audit_df8f7a69b0b8410f",
+        "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": null,
-        "policy_version": null,
-        "previous_hash": "32b1d0faab402f03d58630131496e650d228d6f7b7020d77ad87b8db9f6d72bc",
+        "policy_decision": "log",
+        "policy_version": "2.1.0",
+        "previous_hash": "17568e7bb618a3826fd2f9f35a4614e1a70d5f5a0bd7e40ba4f557ec2c525e44",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.788232+00:00"
+        "timestamp": "2026-07-21T06:24:24.536723+00:00"
       },
-      "len": 478,
-      "timestamp_micros": 1784547680788232
+      "len": 484,
+      "timestamp_micros": 1784615064536723
     },
     {
-      "entry_hash": "130c37e7be30bc7a5ab33bfadd7cd919046ac31a3f4a387dbd08ec7f3be95a13",
+      "entry_hash": "fb65aed04bbefe8e141c3228927a4e390eaeba872519955ebb047da2430848a2",
       "fields": {
         "action": "action-10",
         "agent_did": "did:agent:load-3",
@@ -240,22 +240,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 10}",
-        "entry_id": "audit_0bd4ae21daca42cd",
+        "entry_id": "audit_523af99090bb4d56",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "allow",
         "policy_version": "2.1.0",
-        "previous_hash": "92896d620999bfef1321ab1bf15e7d778bc310e4f73a312ee3f4acadd3275a28",
+        "previous_hash": "f3d6cfad83a8f49ece15019c348021dd5524b4713a6fd8512b809c282fceedb6",
         "resource": "resource-10",
-        "timestamp": "2026-07-20T11:41:20.788272+00:00"
+        "timestamp": "2026-07-21T06:24:24.536749+00:00"
       },
       "len": 497,
-      "timestamp_micros": 1784547680788272
+      "timestamp_micros": 1784615064536749
     },
     {
-      "entry_hash": "afb12cebb08397db882b5d43f4cdac8a7b124cd122cf38d201f9ccf0bf9da670",
+      "entry_hash": "0d744558ea3d18f5a21c9c0d48ebbe7ecb9f76e0d7a654846e0a61aa1e9e717a",
       "fields": {
         "action": "action-11",
         "agent_did": "did:agent:load-4",
@@ -263,22 +263,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 11}",
-        "entry_id": "audit_cc8735c908384f39",
+        "entry_id": "audit_d43c86ef5e5f4cda",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "deny",
         "policy_version": "2.1.0",
-        "previous_hash": "130c37e7be30bc7a5ab33bfadd7cd919046ac31a3f4a387dbd08ec7f3be95a13",
+        "previous_hash": "fb65aed04bbefe8e141c3228927a4e390eaeba872519955ebb047da2430848a2",
         "resource": "resource-11",
-        "timestamp": "2026-07-20T11:41:20.788308+00:00"
+        "timestamp": "2026-07-21T06:24:24.536773+00:00"
       },
       "len": 496,
-      "timestamp_micros": 1784547680788308
+      "timestamp_micros": 1784615064536773
     },
     {
-      "entry_hash": "c91f82e28e80f611d379ab6594e65548ec40d95eada8233972a6f877ac691233",
+      "entry_hash": "d6adba9879a6b4945306041947025e878707258613745c583f351befbbc1d6a5",
       "fields": {
         "action": "action-12",
         "agent_did": "did:agent:load-5",
@@ -286,22 +286,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 12}",
-        "entry_id": "audit_afec3a9fba4f43a6",
+        "entry_id": "audit_924231430885439a",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "warn",
         "policy_version": "2.1.0",
-        "previous_hash": "afb12cebb08397db882b5d43f4cdac8a7b124cd122cf38d201f9ccf0bf9da670",
+        "previous_hash": "0d744558ea3d18f5a21c9c0d48ebbe7ecb9f76e0d7a654846e0a61aa1e9e717a",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.788347+00:00"
+        "timestamp": "2026-07-21T06:24:24.536796+00:00"
       },
       "len": 487,
-      "timestamp_micros": 1784547680788347
+      "timestamp_micros": 1784615064536796
     },
     {
-      "entry_hash": "d082ad61e145ebc331b72173754f9b8a0621d4a84c31b9d0bfbbd6014a174822",
+      "entry_hash": "47b2b30dabebc4acefd941941e20f93b5f931dd5b2e71dbcd7eff7c36297c0d9",
       "fields": {
         "action": "action-13",
         "agent_did": "did:agent:load-6",
@@ -309,22 +309,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 13}",
-        "entry_id": "audit_3ec0fe3294434f25",
+        "entry_id": "audit_e76bc9026e914924",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "escalate",
+        "policy_decision": "require_approval",
         "policy_version": "2.1.0",
-        "previous_hash": "c91f82e28e80f611d379ab6594e65548ec40d95eada8233972a6f877ac691233",
+        "previous_hash": "d6adba9879a6b4945306041947025e878707258613745c583f351befbbc1d6a5",
         "resource": "resource-13",
-        "timestamp": "2026-07-20T11:41:20.788384+00:00"
+        "timestamp": "2026-07-21T06:24:24.536819+00:00"
       },
-      "len": 511,
-      "timestamp_micros": 1784547680788384
+      "len": 519,
+      "timestamp_micros": 1784615064536819
     },
     {
-      "entry_hash": "06fb0fce09a0ebc2e5e60b1c269873b237c2d06f9db4723519e6c231af7f926b",
+      "entry_hash": "3152d867232b23cc6c648d911900725a7b1990fc354f365e7d88d6e17903d904",
       "fields": {
         "action": "action-14",
         "agent_did": "did:agent:load-0",
@@ -332,22 +332,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 14}",
-        "entry_id": "audit_0e0846c48acb4ede",
+        "entry_id": "audit_1235c08752364773",
         "event_type": "tool_invocation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": null,
         "policy_version": null,
-        "previous_hash": "d082ad61e145ebc331b72173754f9b8a0621d4a84c31b9d0bfbbd6014a174822",
+        "previous_hash": "47b2b30dabebc4acefd941941e20f93b5f931dd5b2e71dbcd7eff7c36297c0d9",
         "resource": "resource-14",
-        "timestamp": "2026-07-20T11:41:20.788423+00:00"
+        "timestamp": "2026-07-21T06:24:24.536841+00:00"
       },
       "len": 489,
-      "timestamp_micros": 1784547680788423
+      "timestamp_micros": 1784615064536841
     },
     {
-      "entry_hash": "4523c2074551ae8fca838eeb3bad3fd39992d2195d7a0bb63e2e2676e4de460e",
+      "entry_hash": "723c286db7fd82dc3cef595c94edd9d987ce9aca4d1ef895e3eabe85557fd049",
       "fields": {
         "action": "action-15",
         "agent_did": "did:agent:load-1",
@@ -355,22 +355,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 15}",
-        "entry_id": "audit_865f78e7c8404b09",
+        "entry_id": "audit_0cf7648710aa498e",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "allow",
         "policy_version": "2.1.0",
-        "previous_hash": "06fb0fce09a0ebc2e5e60b1c269873b237c2d06f9db4723519e6c231af7f926b",
+        "previous_hash": "3152d867232b23cc6c648d911900725a7b1990fc354f365e7d88d6e17903d904",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.788459+00:00"
+        "timestamp": "2026-07-21T06:24:24.536864+00:00"
       },
       "len": 488,
-      "timestamp_micros": 1784547680788459
+      "timestamp_micros": 1784615064536864
     },
     {
-      "entry_hash": "5f166d393540c375330fa1c98810802f2931eaba940283add77087e83560c7d9",
+      "entry_hash": "b47a110343372ff3e0e83ad4a8091aeda1c0d3154d49a722e530a1d65dc34e33",
       "fields": {
         "action": "action-16",
         "agent_did": "did:agent:load-2",
@@ -378,22 +378,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 16}",
-        "entry_id": "audit_174ae73bf14f40ee",
+        "entry_id": "audit_d546922fccbe4f77",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "deny",
         "policy_version": "2.1.0",
-        "previous_hash": "4523c2074551ae8fca838eeb3bad3fd39992d2195d7a0bb63e2e2676e4de460e",
+        "previous_hash": "723c286db7fd82dc3cef595c94edd9d987ce9aca4d1ef895e3eabe85557fd049",
         "resource": "resource-16",
-        "timestamp": "2026-07-20T11:41:20.788494+00:00"
+        "timestamp": "2026-07-21T06:24:24.536887+00:00"
       },
       "len": 496,
-      "timestamp_micros": 1784547680788494
+      "timestamp_micros": 1784615064536887
     },
     {
-      "entry_hash": "5a5dc79bdb8bcbe7ee88496ae1944ea1d1fd9eee693fcee5b36bc617aadce757",
+      "entry_hash": "71efd60e12cfa8ff4eb68b83d5ed212e3d8af9ad427e6ad67010e8639e8f8e68",
       "fields": {
         "action": "action-17",
         "agent_did": "did:agent:load-3",
@@ -401,22 +401,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 17}",
-        "entry_id": "audit_5daa4ad6db0e47ff",
+        "entry_id": "audit_b3aa600deb804664",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "warn",
         "policy_version": "2.1.0",
-        "previous_hash": "5f166d393540c375330fa1c98810802f2931eaba940283add77087e83560c7d9",
+        "previous_hash": "b47a110343372ff3e0e83ad4a8091aeda1c0d3154d49a722e530a1d65dc34e33",
         "resource": "resource-17",
-        "timestamp": "2026-07-20T11:41:20.788578+00:00"
+        "timestamp": "2026-07-21T06:24:24.536943+00:00"
       },
       "len": 496,
-      "timestamp_micros": 1784547680788578
+      "timestamp_micros": 1784615064536943
     },
     {
-      "entry_hash": "4cd6326cab20e5be88f3c076f8d75c516ca92e927928a4c7564dd25c4f8d7ef3",
+      "entry_hash": "4ac8e0fc0cadad5ce86efe31eaab048bfb54cff4d2a42081fce3db3b608bfcd2",
       "fields": {
         "action": "action-18",
         "agent_did": "did:agent:load-4",
@@ -424,22 +424,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 18}",
-        "entry_id": "audit_a78806d853ed4100",
+        "entry_id": "audit_ebc68619baf64f67",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "escalate",
+        "policy_decision": "require_approval",
         "policy_version": "2.1.0",
-        "previous_hash": "5a5dc79bdb8bcbe7ee88496ae1944ea1d1fd9eee693fcee5b36bc617aadce757",
+        "previous_hash": "71efd60e12cfa8ff4eb68b83d5ed212e3d8af9ad427e6ad67010e8639e8f8e68",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.788616+00:00"
+        "timestamp": "2026-07-21T06:24:24.536967+00:00"
       },
-      "len": 502,
-      "timestamp_micros": 1784547680788616
+      "len": 510,
+      "timestamp_micros": 1784615064536967
     },
     {
-      "entry_hash": "b446b7542d2fff24e9954197622f31e6e1cfe0a5bc59e0df2b707225aec3ffbb",
+      "entry_hash": "21d84add51e6ba640e27c3c6c87ea6a0661ef1503a61fdeeffc343684d0dd952",
       "fields": {
         "action": "action-19",
         "agent_did": "did:agent:load-5",
@@ -447,22 +447,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 19}",
-        "entry_id": "audit_9d3a8ae3fd894a43",
-        "event_type": "tool_invocation",
+        "entry_id": "audit_a0b28eb775164799",
+        "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": null,
-        "policy_version": null,
-        "previous_hash": "4cd6326cab20e5be88f3c076f8d75c516ca92e927928a4c7564dd25c4f8d7ef3",
+        "policy_decision": "log",
+        "policy_version": "2.1.0",
+        "previous_hash": "4ac8e0fc0cadad5ce86efe31eaab048bfb54cff4d2a42081fce3db3b608bfcd2",
         "resource": "resource-19",
-        "timestamp": "2026-07-20T11:41:20.788654+00:00"
+        "timestamp": "2026-07-21T06:24:24.536991+00:00"
       },
-      "len": 489,
-      "timestamp_micros": 1784547680788654
+      "len": 495,
+      "timestamp_micros": 1784615064536991
     },
     {
-      "entry_hash": "4e9000ed9cb50e2e323b86e769a45d7721f7b3c929cfed0f6cf1d1d706b95fd1",
+      "entry_hash": "0c43549fabd5fe97d7c6ba4f7d8a47cff35b38a1113674c0194447c4a88aceda",
       "fields": {
         "action": "action-20",
         "agent_did": "did:agent:load-6",
@@ -470,22 +470,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 20}",
-        "entry_id": "audit_d59acc0bc0ae44e5",
+        "entry_id": "audit_5cf28e6b27184848",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "allow",
         "policy_version": "2.1.0",
-        "previous_hash": "b446b7542d2fff24e9954197622f31e6e1cfe0a5bc59e0df2b707225aec3ffbb",
+        "previous_hash": "21d84add51e6ba640e27c3c6c87ea6a0661ef1503a61fdeeffc343684d0dd952",
         "resource": "resource-20",
-        "timestamp": "2026-07-20T11:41:20.788693+00:00"
+        "timestamp": "2026-07-21T06:24:24.537014+00:00"
       },
       "len": 497,
-      "timestamp_micros": 1784547680788693
+      "timestamp_micros": 1784615064537014
     },
     {
-      "entry_hash": "95c11f539a569ec904f28e781e8ceba835b37f7c8e7c927146976f6da2f228ab",
+      "entry_hash": "3e95a7ff41a4f5dde81bfd96e0a957cd993a8f82695ed1e9013fee6c5f2aa6d0",
       "fields": {
         "action": "action-21",
         "agent_did": "did:agent:load-0",
@@ -493,22 +493,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 21}",
-        "entry_id": "audit_b5a9ed81e2df4a75",
-        "event_type": "policy_evaluation",
+        "entry_id": "audit_f0d7b945bde2477c",
+        "event_type": "tool_invocation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "deny",
-        "policy_version": "2.1.0",
-        "previous_hash": "4e9000ed9cb50e2e323b86e769a45d7721f7b3c929cfed0f6cf1d1d706b95fd1",
+        "policy_decision": null,
+        "policy_version": null,
+        "previous_hash": "0c43549fabd5fe97d7c6ba4f7d8a47cff35b38a1113674c0194447c4a88aceda",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.788730+00:00"
+        "timestamp": "2026-07-21T06:24:24.537039+00:00"
       },
-      "len": 487,
-      "timestamp_micros": 1784547680788730
+      "len": 480,
+      "timestamp_micros": 1784615064537039
     },
     {
-      "entry_hash": "bafe6d14af96bf166ab18f0621d58a9eafbd2fd85dcccc43ad2792472070a748",
+      "entry_hash": "5d3b593aa7b5718aa6aef6885e11db4404b7aa48fece3b0f167e36970bb37d3e",
       "fields": {
         "action": "action-22",
         "agent_did": "did:agent:load-1",
@@ -516,22 +516,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 22}",
-        "entry_id": "audit_f94b926f45124a47",
+        "entry_id": "audit_6c60cd3930ce4a64",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "warn",
         "policy_version": "2.1.0",
-        "previous_hash": "95c11f539a569ec904f28e781e8ceba835b37f7c8e7c927146976f6da2f228ab",
+        "previous_hash": "3e95a7ff41a4f5dde81bfd96e0a957cd993a8f82695ed1e9013fee6c5f2aa6d0",
         "resource": "resource-22",
-        "timestamp": "2026-07-20T11:41:20.788766+00:00"
+        "timestamp": "2026-07-21T06:24:24.537062+00:00"
       },
       "len": 496,
-      "timestamp_micros": 1784547680788766
+      "timestamp_micros": 1784615064537062
     },
     {
-      "entry_hash": "fc7518be44001605de0de4bd61a04fc4ba12133d292ee7ed16ba6ac1c14659c6",
+      "entry_hash": "0ddee0923dbaef0a2ceb89654da4dfb4104c23cf8f4de0c41f9bb9d5915807ae",
       "fields": {
         "action": "action-23",
         "agent_did": "did:agent:load-2",
@@ -539,22 +539,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 23}",
-        "entry_id": "audit_ae62d57149bb437b",
+        "entry_id": "audit_1b3eeca588a94929",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "escalate",
+        "policy_decision": "require_approval",
         "policy_version": "2.1.0",
-        "previous_hash": "bafe6d14af96bf166ab18f0621d58a9eafbd2fd85dcccc43ad2792472070a748",
+        "previous_hash": "5d3b593aa7b5718aa6aef6885e11db4404b7aa48fece3b0f167e36970bb37d3e",
         "resource": "resource-23",
-        "timestamp": "2026-07-20T11:41:20.788803+00:00"
+        "timestamp": "2026-07-21T06:24:24.537085+00:00"
       },
-      "len": 511,
-      "timestamp_micros": 1784547680788803
+      "len": 519,
+      "timestamp_micros": 1784615064537085
     },
     {
-      "entry_hash": "91bf747ffd1205a1155ae20188b73ea2ca7bdd672f47419d3a469e41880bfd92",
+      "entry_hash": "a9505b2b3fc938a2037185c016eec5a4b4becd9e2ef7271ed0596d72f09e42a4",
       "fields": {
         "action": "action-24",
         "agent_did": "did:agent:load-3",
@@ -562,22 +562,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 24}",
-        "entry_id": "audit_21af47f60ec244e8",
-        "event_type": "tool_invocation",
+        "entry_id": "audit_1b1c775291dc4c35",
+        "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": null,
-        "policy_version": null,
-        "previous_hash": "fc7518be44001605de0de4bd61a04fc4ba12133d292ee7ed16ba6ac1c14659c6",
+        "policy_decision": "log",
+        "policy_version": "2.1.0",
+        "previous_hash": "0ddee0923dbaef0a2ceb89654da4dfb4104c23cf8f4de0c41f9bb9d5915807ae",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.788839+00:00"
+        "timestamp": "2026-07-21T06:24:24.537108+00:00"
       },
-      "len": 480,
-      "timestamp_micros": 1784547680788839
+      "len": 486,
+      "timestamp_micros": 1784615064537108
     },
     {
-      "entry_hash": "c30125e74bbe0740855c5fbe8c09459fb79d36faf324aac5cb6775b1715147aa",
+      "entry_hash": "0cc260e8a1d68e49f5f31ef9922fe36cc51d46985677a0b5918960ff7b3e40a2",
       "fields": {
         "action": "action-25",
         "agent_did": "did:agent:load-4",
@@ -585,22 +585,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 25}",
-        "entry_id": "audit_781a746967aa4d37",
+        "entry_id": "audit_92d3429295ab4270",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "allow",
         "policy_version": "2.1.0",
-        "previous_hash": "91bf747ffd1205a1155ae20188b73ea2ca7bdd672f47419d3a469e41880bfd92",
+        "previous_hash": "a9505b2b3fc938a2037185c016eec5a4b4becd9e2ef7271ed0596d72f09e42a4",
         "resource": "resource-25",
-        "timestamp": "2026-07-20T11:41:20.788876+00:00"
+        "timestamp": "2026-07-21T06:24:24.537133+00:00"
       },
       "len": 497,
-      "timestamp_micros": 1784547680788876
+      "timestamp_micros": 1784615064537133
     },
     {
-      "entry_hash": "a7bb98d13699f066a501c400cb955c12f36f5ddf2aaf5c149c93444af0552477",
+      "entry_hash": "dcfb65193377a499b198c2f8faa347dc7be21f683981f7e501cb2d8b7929c001",
       "fields": {
         "action": "action-26",
         "agent_did": "did:agent:load-5",
@@ -608,22 +608,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 26}",
-        "entry_id": "audit_a8b72b2d13934c80",
+        "entry_id": "audit_889f5722711d4efe",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "deny",
         "policy_version": "2.1.0",
-        "previous_hash": "c30125e74bbe0740855c5fbe8c09459fb79d36faf324aac5cb6775b1715147aa",
+        "previous_hash": "0cc260e8a1d68e49f5f31ef9922fe36cc51d46985677a0b5918960ff7b3e40a2",
         "resource": "resource-26",
-        "timestamp": "2026-07-20T11:41:20.788912+00:00"
+        "timestamp": "2026-07-21T06:24:24.537158+00:00"
       },
       "len": 496,
-      "timestamp_micros": 1784547680788912
+      "timestamp_micros": 1784615064537158
     },
     {
-      "entry_hash": "0ea0f4e41a17cdb207155b72a7a61afba408118ef128ede7850b196ecc27c4a2",
+      "entry_hash": "121833ea7ae6d32357861d62af4d470abcc0a50948c4e6c922ea30d37de0eaa7",
       "fields": {
         "action": "action-27",
         "agent_did": "did:agent:load-6",
@@ -631,45 +631,45 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 27}",
-        "entry_id": "audit_d4c3d88adc7b4125",
+        "entry_id": "audit_1d7dc6082f5b4158",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "warn",
         "policy_version": "2.1.0",
-        "previous_hash": "a7bb98d13699f066a501c400cb955c12f36f5ddf2aaf5c149c93444af0552477",
+        "previous_hash": "dcfb65193377a499b198c2f8faa347dc7be21f683981f7e501cb2d8b7929c001",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.788952+00:00"
+        "timestamp": "2026-07-21T06:24:24.537181+00:00"
       },
       "len": 487,
-      "timestamp_micros": 1784547680788952
+      "timestamp_micros": 1784615064537181
     },
     {
-      "entry_hash": "57878e8ba079e57d424b64b889140d319751d62fefa73db3955ac82cdcef6b35",
+      "entry_hash": "66adc48a038023c3e4a206c7998508e986cf09fbe8efc638db313e0c9b4e500e",
       "fields": {
         "action": "action-28",
         "agent_did": "did:agent:load-0",
-        "approver_did": "did:user:lead",
+        "approver_did": null,
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 28}",
-        "entry_id": "audit_fb331a02c27b491e",
-        "event_type": "policy_evaluation",
+        "entry_id": "audit_2bf526c25053442f",
+        "event_type": "tool_invocation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "escalate",
-        "policy_version": "2.1.0",
-        "previous_hash": "0ea0f4e41a17cdb207155b72a7a61afba408118ef128ede7850b196ecc27c4a2",
+        "policy_decision": null,
+        "policy_version": null,
+        "previous_hash": "121833ea7ae6d32357861d62af4d470abcc0a50948c4e6c922ea30d37de0eaa7",
         "resource": "resource-28",
-        "timestamp": "2026-07-20T11:41:20.788989+00:00"
+        "timestamp": "2026-07-21T06:24:24.537204+00:00"
       },
-      "len": 511,
-      "timestamp_micros": 1784547680788989
+      "len": 489,
+      "timestamp_micros": 1784615064537204
     },
     {
-      "entry_hash": "b1a9cd77e2f87ab652f83d47ead97ac061713295e6fed91c686cd3ac76883b9e",
+      "entry_hash": "72f75e6bf42978adfa6fee785bc6543dbae489479fdd29a2adea3934a9c1325a",
       "fields": {
         "action": "action-29",
         "agent_did": "did:agent:load-1",
@@ -677,22 +677,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 29}",
-        "entry_id": "audit_2b14925e9c1b4216",
-        "event_type": "tool_invocation",
+        "entry_id": "audit_b39fcaf916b24c85",
+        "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": null,
-        "policy_version": null,
-        "previous_hash": "57878e8ba079e57d424b64b889140d319751d62fefa73db3955ac82cdcef6b35",
+        "policy_decision": "log",
+        "policy_version": "2.1.0",
+        "previous_hash": "66adc48a038023c3e4a206c7998508e986cf09fbe8efc638db313e0c9b4e500e",
         "resource": "resource-29",
-        "timestamp": "2026-07-20T11:41:20.789026+00:00"
+        "timestamp": "2026-07-21T06:24:24.537228+00:00"
       },
-      "len": 489,
-      "timestamp_micros": 1784547680789026
+      "len": 495,
+      "timestamp_micros": 1784615064537228
     },
     {
-      "entry_hash": "a07652b1f5fc526406902770cd0e626e7cf6273237ddc51306f07946dcfa5343",
+      "entry_hash": "a03e2cdbeaad59276c791181ea6de58c2a625feefaabd09a2a5624004c11499c",
       "fields": {
         "action": "action-30",
         "agent_did": "did:agent:load-2",
@@ -700,22 +700,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 30}",
-        "entry_id": "audit_65e9a09bf23f428b",
+        "entry_id": "audit_f65d7ed30b244d15",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "allow",
         "policy_version": "2.1.0",
-        "previous_hash": "b1a9cd77e2f87ab652f83d47ead97ac061713295e6fed91c686cd3ac76883b9e",
+        "previous_hash": "72f75e6bf42978adfa6fee785bc6543dbae489479fdd29a2adea3934a9c1325a",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.789066+00:00"
+        "timestamp": "2026-07-21T06:24:24.537253+00:00"
       },
       "len": 488,
-      "timestamp_micros": 1784547680789066
+      "timestamp_micros": 1784615064537253
     },
     {
-      "entry_hash": "742dde0be3c4c5d2d920c36fa56c266a7fd15a07d5998b571f13847b4910020f",
+      "entry_hash": "5be8431f43d9b0d2adf89dfb9a02d71874de318d574e096cbae5a92c039a1280",
       "fields": {
         "action": "action-31",
         "agent_did": "did:agent:load-3",
@@ -723,22 +723,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 31}",
-        "entry_id": "audit_83abdfd1a10e414d",
+        "entry_id": "audit_faf4f5b8615c45ba",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "deny",
         "policy_version": "2.1.0",
-        "previous_hash": "a07652b1f5fc526406902770cd0e626e7cf6273237ddc51306f07946dcfa5343",
+        "previous_hash": "a03e2cdbeaad59276c791181ea6de58c2a625feefaabd09a2a5624004c11499c",
         "resource": "resource-31",
-        "timestamp": "2026-07-20T11:41:20.789103+00:00"
+        "timestamp": "2026-07-21T06:24:24.537279+00:00"
       },
       "len": 496,
-      "timestamp_micros": 1784547680789103
+      "timestamp_micros": 1784615064537279
     },
     {
-      "entry_hash": "60d0ac6286a9c776325d0e72575e358689d47154848ccb369b80945aa807f6c0",
+      "entry_hash": "e40da3b200c2290d77506e8975195c901b97950196d826862041689c7a974030",
       "fields": {
         "action": "action-32",
         "agent_did": "did:agent:load-4",
@@ -746,22 +746,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 32}",
-        "entry_id": "audit_1d7932ea54244c87",
+        "entry_id": "audit_994d9c8435c441b7",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "warn",
         "policy_version": "2.1.0",
-        "previous_hash": "742dde0be3c4c5d2d920c36fa56c266a7fd15a07d5998b571f13847b4910020f",
+        "previous_hash": "5be8431f43d9b0d2adf89dfb9a02d71874de318d574e096cbae5a92c039a1280",
         "resource": "resource-32",
-        "timestamp": "2026-07-20T11:41:20.789140+00:00"
+        "timestamp": "2026-07-21T06:24:24.537302+00:00"
       },
       "len": 496,
-      "timestamp_micros": 1784547680789140
+      "timestamp_micros": 1784615064537302
     },
     {
-      "entry_hash": "d0ed5e3eeef770b1a58a4801af7e4c0213c0f2b5396223b01fa0ffce602f3d32",
+      "entry_hash": "fa9820e22ad04b7c62d1237f0e7ed639837fadc4c3871fe1fa77e684ff5c5a08",
       "fields": {
         "action": "action-33",
         "agent_did": "did:agent:load-5",
@@ -769,22 +769,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 33}",
-        "entry_id": "audit_0166c5411806447c",
+        "entry_id": "audit_7b3a322916254d39",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "escalate",
+        "policy_decision": "require_approval",
         "policy_version": "2.1.0",
-        "previous_hash": "60d0ac6286a9c776325d0e72575e358689d47154848ccb369b80945aa807f6c0",
+        "previous_hash": "e40da3b200c2290d77506e8975195c901b97950196d826862041689c7a974030",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.789274+00:00"
+        "timestamp": "2026-07-21T06:24:24.537385+00:00"
       },
-      "len": 502,
-      "timestamp_micros": 1784547680789274
+      "len": 510,
+      "timestamp_micros": 1784615064537385
     },
     {
-      "entry_hash": "5552bfd3b431e4b240d25a4426e925c367cd695e588b2e188c07698539bb21fc",
+      "entry_hash": "f302cfdf762a11072adc4c03bad387829a0d4d3c3fce72088cc0a68935e51d25",
       "fields": {
         "action": "action-34",
         "agent_did": "did:agent:load-6",
@@ -792,22 +792,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 34}",
-        "entry_id": "audit_bcfd362ff1444257",
-        "event_type": "tool_invocation",
+        "entry_id": "audit_76fcc485644b4f00",
+        "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": null,
-        "policy_version": null,
-        "previous_hash": "d0ed5e3eeef770b1a58a4801af7e4c0213c0f2b5396223b01fa0ffce602f3d32",
+        "policy_decision": "log",
+        "policy_version": "2.1.0",
+        "previous_hash": "fa9820e22ad04b7c62d1237f0e7ed639837fadc4c3871fe1fa77e684ff5c5a08",
         "resource": "resource-34",
-        "timestamp": "2026-07-20T11:41:20.789316+00:00"
+        "timestamp": "2026-07-21T06:24:24.537411+00:00"
       },
-      "len": 489,
-      "timestamp_micros": 1784547680789316
+      "len": 495,
+      "timestamp_micros": 1784615064537411
     },
     {
-      "entry_hash": "70719cf77d788493cad0c072923700a15bef0cbb0dfd6bdcd612d959bca59277",
+      "entry_hash": "ff99a82675b4cab73c9ac973248242aa1f6fd189292e410496bbca6752b549fe",
       "fields": {
         "action": "action-35",
         "agent_did": "did:agent:load-0",
@@ -815,22 +815,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 35}",
-        "entry_id": "audit_d4f1ef5294764840",
-        "event_type": "policy_evaluation",
+        "entry_id": "audit_3d5e15450eb74a1b",
+        "event_type": "tool_invocation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "allow",
-        "policy_version": "2.1.0",
-        "previous_hash": "5552bfd3b431e4b240d25a4426e925c367cd695e588b2e188c07698539bb21fc",
+        "policy_decision": null,
+        "policy_version": null,
+        "previous_hash": "f302cfdf762a11072adc4c03bad387829a0d4d3c3fce72088cc0a68935e51d25",
         "resource": "resource-35",
-        "timestamp": "2026-07-20T11:41:20.789355+00:00"
+        "timestamp": "2026-07-21T06:24:24.537438+00:00"
       },
-      "len": 497,
-      "timestamp_micros": 1784547680789355
+      "len": 489,
+      "timestamp_micros": 1784615064537438
     },
     {
-      "entry_hash": "3807cfb748b1f12313b3fc1558c3b15f2d7336ccafd3f3628eb7d4f3453e6d4c",
+      "entry_hash": "393201261c082c2f70cbd6e58a88fde03972c49db44f1b6ce7c90499d7bd57ec",
       "fields": {
         "action": "action-36",
         "agent_did": "did:agent:load-1",
@@ -838,22 +838,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 36}",
-        "entry_id": "audit_2cf75185e6464fc1",
+        "entry_id": "audit_ebb02325f7364ef3",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "deny",
         "policy_version": "2.1.0",
-        "previous_hash": "70719cf77d788493cad0c072923700a15bef0cbb0dfd6bdcd612d959bca59277",
+        "previous_hash": "ff99a82675b4cab73c9ac973248242aa1f6fd189292e410496bbca6752b549fe",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.789394+00:00"
+        "timestamp": "2026-07-21T06:24:24.537463+00:00"
       },
       "len": 487,
-      "timestamp_micros": 1784547680789394
+      "timestamp_micros": 1784615064537463
     },
     {
-      "entry_hash": "6673b636929000f298c3940b76e3036f6a8eade30357280a91af2e75fa1f7f80",
+      "entry_hash": "e57ac9172ba9eedab13adcca95cff7e6dcc620a299eef1f08ffcc7e67605410f",
       "fields": {
         "action": "action-37",
         "agent_did": "did:agent:load-2",
@@ -861,22 +861,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 37}",
-        "entry_id": "audit_732811b13da64720",
+        "entry_id": "audit_8a51452c24a3413d",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "warn",
         "policy_version": "2.1.0",
-        "previous_hash": "3807cfb748b1f12313b3fc1558c3b15f2d7336ccafd3f3628eb7d4f3453e6d4c",
+        "previous_hash": "393201261c082c2f70cbd6e58a88fde03972c49db44f1b6ce7c90499d7bd57ec",
         "resource": "resource-37",
-        "timestamp": "2026-07-20T11:41:20.789433+00:00"
+        "timestamp": "2026-07-21T06:24:24.537488+00:00"
       },
       "len": 496,
-      "timestamp_micros": 1784547680789433
+      "timestamp_micros": 1784615064537488
     },
     {
-      "entry_hash": "7537cb3d3e1fccd9449d6e940f88a293edee78515e33f9fe77d12f5cacbed72f",
+      "entry_hash": "718dcb9a11b9515846c5f693cef5faf451da648258249ca235176bbd46cb8ef7",
       "fields": {
         "action": "action-38",
         "agent_did": "did:agent:load-3",
@@ -884,22 +884,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 38}",
-        "entry_id": "audit_4258539b5baf4649",
+        "entry_id": "audit_e6a640810908401a",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "escalate",
+        "policy_decision": "require_approval",
         "policy_version": "2.1.0",
-        "previous_hash": "6673b636929000f298c3940b76e3036f6a8eade30357280a91af2e75fa1f7f80",
+        "previous_hash": "e57ac9172ba9eedab13adcca95cff7e6dcc620a299eef1f08ffcc7e67605410f",
         "resource": "resource-38",
-        "timestamp": "2026-07-20T11:41:20.789475+00:00"
+        "timestamp": "2026-07-21T06:24:24.537513+00:00"
       },
-      "len": 511,
-      "timestamp_micros": 1784547680789475
+      "len": 519,
+      "timestamp_micros": 1784615064537513
     },
     {
-      "entry_hash": "9baff2de8406a96f2c635ae2649f809b9ed536a6e9deff644fca8b0d4a7c215a",
+      "entry_hash": "75f52a430124d733b27b0e54578e25ae293d551afbe9a86ac3186b969890ecfb",
       "fields": {
         "action": "action-39",
         "agent_did": "did:agent:load-4",
@@ -907,22 +907,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 39}",
-        "entry_id": "audit_f47f50d2e9a047b7",
-        "event_type": "tool_invocation",
+        "entry_id": "audit_6e87f9f39e39467b",
+        "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": null,
-        "policy_version": null,
-        "previous_hash": "7537cb3d3e1fccd9449d6e940f88a293edee78515e33f9fe77d12f5cacbed72f",
+        "policy_decision": "log",
+        "policy_version": "2.1.0",
+        "previous_hash": "718dcb9a11b9515846c5f693cef5faf451da648258249ca235176bbd46cb8ef7",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.789513+00:00"
+        "timestamp": "2026-07-21T06:24:24.537537+00:00"
       },
-      "len": 480,
-      "timestamp_micros": 1784547680789513
+      "len": 486,
+      "timestamp_micros": 1784615064537537
     },
     {
-      "entry_hash": "d7f16ef9595bfc1acffe50d18d133bd71fe748f47161c256223a8065326bbbca",
+      "entry_hash": "8ea98b4dea77878d7308b91f30d9fe954a14beff44ffae96997acd1cb02731ea",
       "fields": {
         "action": "action-40",
         "agent_did": "did:agent:load-5",
@@ -930,22 +930,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 40}",
-        "entry_id": "audit_1decdc020f834019",
+        "entry_id": "audit_1664053c5b584b26",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "allow",
         "policy_version": "2.1.0",
-        "previous_hash": "9baff2de8406a96f2c635ae2649f809b9ed536a6e9deff644fca8b0d4a7c215a",
+        "previous_hash": "75f52a430124d733b27b0e54578e25ae293d551afbe9a86ac3186b969890ecfb",
         "resource": "resource-40",
-        "timestamp": "2026-07-20T11:41:20.789551+00:00"
+        "timestamp": "2026-07-21T06:24:24.537562+00:00"
       },
       "len": 497,
-      "timestamp_micros": 1784547680789551
+      "timestamp_micros": 1784615064537562
     },
     {
-      "entry_hash": "aa474a02f4bc1351388364c4420075664ff89f4edd76dbe10e2100630bfc9387",
+      "entry_hash": "d7eada99dac36689c763d8ed72511c384b8f3aa5fcdf635378691b9447db4a81",
       "fields": {
         "action": "action-41",
         "agent_did": "did:agent:load-6",
@@ -953,22 +953,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 41}",
-        "entry_id": "audit_941e2b918db84712",
+        "entry_id": "audit_86da1069b1a14d78",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "deny",
         "policy_version": "2.1.0",
-        "previous_hash": "d7f16ef9595bfc1acffe50d18d133bd71fe748f47161c256223a8065326bbbca",
+        "previous_hash": "8ea98b4dea77878d7308b91f30d9fe954a14beff44ffae96997acd1cb02731ea",
         "resource": "resource-41",
-        "timestamp": "2026-07-20T11:41:20.789590+00:00"
+        "timestamp": "2026-07-21T06:24:24.537587+00:00"
       },
       "len": 496,
-      "timestamp_micros": 1784547680789590
+      "timestamp_micros": 1784615064537587
     },
     {
-      "entry_hash": "58ff832727ddbd75464b93902afa18f65caf8c4591d33636cc1067955c8a7c5e",
+      "entry_hash": "8d461184876a8efb9bfb8ac4d0ad7ad23a9f23c669091e472d98f2e9e7ebef99",
       "fields": {
         "action": "action-42",
         "agent_did": "did:agent:load-0",
@@ -976,22 +976,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 42}",
-        "entry_id": "audit_f0d338a8bcca4cda",
-        "event_type": "policy_evaluation",
+        "entry_id": "audit_006188b4b10a4928",
+        "event_type": "tool_invocation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "warn",
-        "policy_version": "2.1.0",
-        "previous_hash": "aa474a02f4bc1351388364c4420075664ff89f4edd76dbe10e2100630bfc9387",
+        "policy_decision": null,
+        "policy_version": null,
+        "previous_hash": "d7eada99dac36689c763d8ed72511c384b8f3aa5fcdf635378691b9447db4a81",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.789627+00:00"
+        "timestamp": "2026-07-21T06:24:24.537614+00:00"
       },
-      "len": 487,
-      "timestamp_micros": 1784547680789627
+      "len": 480,
+      "timestamp_micros": 1784615064537614
     },
     {
-      "entry_hash": "ec4ca642e9379dd81a02622c35705434353e420bf85fac0f813f5372035c8639",
+      "entry_hash": "1d9e906d611ab18d4697ce8dae9ec6b49cc533c73bfe0f4c6ee3555e4ed08fff",
       "fields": {
         "action": "action-43",
         "agent_did": "did:agent:load-1",
@@ -999,22 +999,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 43}",
-        "entry_id": "audit_bb16d034f85c4242",
+        "entry_id": "audit_8703bb86c1c448c0",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "escalate",
+        "policy_decision": "require_approval",
         "policy_version": "2.1.0",
-        "previous_hash": "58ff832727ddbd75464b93902afa18f65caf8c4591d33636cc1067955c8a7c5e",
+        "previous_hash": "8d461184876a8efb9bfb8ac4d0ad7ad23a9f23c669091e472d98f2e9e7ebef99",
         "resource": "resource-43",
-        "timestamp": "2026-07-20T11:41:20.789665+00:00"
+        "timestamp": "2026-07-21T06:24:24.537638+00:00"
       },
-      "len": 511,
-      "timestamp_micros": 1784547680789665
+      "len": 519,
+      "timestamp_micros": 1784615064537638
     },
     {
-      "entry_hash": "dde14f23809fe52b9cf95442c6a9ccfd61ad86b5b94a4afd396ccafc3569ab89",
+      "entry_hash": "fc8ac10e0cdedbce7128462ab4bb25a8141b212850b0230ddf5df3290ac35634",
       "fields": {
         "action": "action-44",
         "agent_did": "did:agent:load-2",
@@ -1022,22 +1022,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 44}",
-        "entry_id": "audit_b7d810e5d4c4498f",
-        "event_type": "tool_invocation",
+        "entry_id": "audit_f0ce4dc56dd14702",
+        "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": null,
-        "policy_version": null,
-        "previous_hash": "ec4ca642e9379dd81a02622c35705434353e420bf85fac0f813f5372035c8639",
+        "policy_decision": "log",
+        "policy_version": "2.1.0",
+        "previous_hash": "1d9e906d611ab18d4697ce8dae9ec6b49cc533c73bfe0f4c6ee3555e4ed08fff",
         "resource": "resource-44",
-        "timestamp": "2026-07-20T11:41:20.789703+00:00"
+        "timestamp": "2026-07-21T06:24:24.537663+00:00"
       },
-      "len": 489,
-      "timestamp_micros": 1784547680789703
+      "len": 495,
+      "timestamp_micros": 1784615064537663
     },
     {
-      "entry_hash": "f72382a3a577278303283c9d38e2f91df73d41fc9aecdcd4c82c6fadf10fbb00",
+      "entry_hash": "9df38f9da1ceefb2c8679ae9bbd0c704898cfbb7f44ea9dc9a6792620ae800c5",
       "fields": {
         "action": "action-45",
         "agent_did": "did:agent:load-3",
@@ -1045,22 +1045,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 45}",
-        "entry_id": "audit_955a67d800ea4c3e",
+        "entry_id": "audit_304d865786234cdc",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "allow",
         "policy_version": "2.1.0",
-        "previous_hash": "dde14f23809fe52b9cf95442c6a9ccfd61ad86b5b94a4afd396ccafc3569ab89",
+        "previous_hash": "fc8ac10e0cdedbce7128462ab4bb25a8141b212850b0230ddf5df3290ac35634",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.789740+00:00"
+        "timestamp": "2026-07-21T06:24:24.537688+00:00"
       },
       "len": 488,
-      "timestamp_micros": 1784547680789740
+      "timestamp_micros": 1784615064537688
     },
     {
-      "entry_hash": "00b151a92bb99b9d39468993624e65055ff505503e4c4c129d98d57f4a750af6",
+      "entry_hash": "04430776ec349d758fec82022a5eae28395fc2febefdf6cf5c2aba96c0c07952",
       "fields": {
         "action": "action-46",
         "agent_did": "did:agent:load-4",
@@ -1068,22 +1068,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 46}",
-        "entry_id": "audit_616ea98ea56e4a10",
+        "entry_id": "audit_596cabba0bd54852",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "deny",
         "policy_version": "2.1.0",
-        "previous_hash": "f72382a3a577278303283c9d38e2f91df73d41fc9aecdcd4c82c6fadf10fbb00",
+        "previous_hash": "9df38f9da1ceefb2c8679ae9bbd0c704898cfbb7f44ea9dc9a6792620ae800c5",
         "resource": "resource-46",
-        "timestamp": "2026-07-20T11:41:20.789778+00:00"
+        "timestamp": "2026-07-21T06:24:24.537714+00:00"
       },
       "len": 496,
-      "timestamp_micros": 1784547680789778
+      "timestamp_micros": 1784615064537714
     },
     {
-      "entry_hash": "e58c0e2adb40b62c7e92dbe6daee97da5c09fc5d2bf5c99c2645f508c97700d9",
+      "entry_hash": "53bbac66e3d9f2f373c5bc27213e1fd82ba03156302a4429a9c2898e32d32a9a",
       "fields": {
         "action": "action-47",
         "agent_did": "did:agent:load-5",
@@ -1091,22 +1091,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 47}",
-        "entry_id": "audit_6e8029566d454f46",
+        "entry_id": "audit_de0fb41556e048ab",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "warn",
         "policy_version": "2.1.0",
-        "previous_hash": "00b151a92bb99b9d39468993624e65055ff505503e4c4c129d98d57f4a750af6",
+        "previous_hash": "04430776ec349d758fec82022a5eae28395fc2febefdf6cf5c2aba96c0c07952",
         "resource": "resource-47",
-        "timestamp": "2026-07-20T11:41:20.789816+00:00"
+        "timestamp": "2026-07-21T06:24:24.537739+00:00"
       },
       "len": 496,
-      "timestamp_micros": 1784547680789816
+      "timestamp_micros": 1784615064537739
     },
     {
-      "entry_hash": "6aceb1a5906f0f598a8051fb177fa0d9f55f28f053672cb64988ad8a72208323",
+      "entry_hash": "c7c307f2e8c9153e447c8515234e3f5073f04b45556c86ea99be3ff7c3c8e6c1",
       "fields": {
         "action": "action-48",
         "agent_did": "did:agent:load-6",
@@ -1114,22 +1114,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 48}",
-        "entry_id": "audit_2a4d8de759e5470d",
+        "entry_id": "audit_0eaad1a2d76d405d",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "escalate",
+        "policy_decision": "require_approval",
         "policy_version": "2.1.0",
-        "previous_hash": "e58c0e2adb40b62c7e92dbe6daee97da5c09fc5d2bf5c99c2645f508c97700d9",
+        "previous_hash": "53bbac66e3d9f2f373c5bc27213e1fd82ba03156302a4429a9c2898e32d32a9a",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.789854+00:00"
+        "timestamp": "2026-07-21T06:24:24.537763+00:00"
       },
-      "len": 502,
-      "timestamp_micros": 1784547680789854
+      "len": 510,
+      "timestamp_micros": 1784615064537763
     },
     {
-      "entry_hash": "5870da0b4e2619d0019353cb66a1ce0d1d5b217598722d11af9cb8f555d04bb0",
+      "entry_hash": "a3084f945685b92be1cb359a809d98f3fdfd2de4356dfa917efdf65aa6ee2301",
       "fields": {
         "action": "action-49",
         "agent_did": "did:agent:load-0",
@@ -1137,22 +1137,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 49}",
-        "entry_id": "audit_cc25ae402367492a",
+        "entry_id": "audit_d39b1ebfd10f4550",
         "event_type": "tool_invocation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": null,
         "policy_version": null,
-        "previous_hash": "6aceb1a5906f0f598a8051fb177fa0d9f55f28f053672cb64988ad8a72208323",
+        "previous_hash": "c7c307f2e8c9153e447c8515234e3f5073f04b45556c86ea99be3ff7c3c8e6c1",
         "resource": "resource-49",
-        "timestamp": "2026-07-20T11:41:20.789892+00:00"
+        "timestamp": "2026-07-21T06:24:24.537788+00:00"
       },
       "len": 489,
-      "timestamp_micros": 1784547680789892
+      "timestamp_micros": 1784615064537788
     },
     {
-      "entry_hash": "3ac4685f6584278af2070f416a5b6416c096a26a63afe1e94bd958742114b32e",
+      "entry_hash": "00b2b9391514b3cc9f177e43ba6bb6f32ff511f7e512b5218cb056ed2c654a8c",
       "fields": {
         "action": "action-50",
         "agent_did": "did:agent:load-1",
@@ -1160,22 +1160,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 50}",
-        "entry_id": "audit_284d6d0f6b604e89",
+        "entry_id": "audit_1ac97f6713c24cf5",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "allow",
         "policy_version": "2.1.0",
-        "previous_hash": "5870da0b4e2619d0019353cb66a1ce0d1d5b217598722d11af9cb8f555d04bb0",
+        "previous_hash": "a3084f945685b92be1cb359a809d98f3fdfd2de4356dfa917efdf65aa6ee2301",
         "resource": "resource-50",
-        "timestamp": "2026-07-20T11:41:20.789934+00:00"
+        "timestamp": "2026-07-21T06:24:24.537812+00:00"
       },
       "len": 497,
-      "timestamp_micros": 1784547680789934
+      "timestamp_micros": 1784615064537812
     },
     {
-      "entry_hash": "1e5224c39b6d020d2abe8f253e16f313e69f5a4f684b25fea48d3cedfd08d268",
+      "entry_hash": "6aa077d9be1601261db46d02e317becdf2267a6c11c9b40bb9d0d7f8141e453e",
       "fields": {
         "action": "action-51",
         "agent_did": "did:agent:load-2",
@@ -1183,22 +1183,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 51}",
-        "entry_id": "audit_fe6cd0714d1c4d15",
+        "entry_id": "audit_214f8fa05ff240a7",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "deny",
         "policy_version": "2.1.0",
-        "previous_hash": "3ac4685f6584278af2070f416a5b6416c096a26a63afe1e94bd958742114b32e",
+        "previous_hash": "00b2b9391514b3cc9f177e43ba6bb6f32ff511f7e512b5218cb056ed2c654a8c",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.789972+00:00"
+        "timestamp": "2026-07-21T06:24:24.537837+00:00"
       },
       "len": 487,
-      "timestamp_micros": 1784547680789972
+      "timestamp_micros": 1784615064537837
     },
     {
-      "entry_hash": "cacf2b356b22ee25c029a85815c2bdd1a45e5540a397417ab98264a13bbfb614",
+      "entry_hash": "4e8d8db137afd56bfccd3c97187e28164f8da93f5390fd1e3b25fb022a254cdb",
       "fields": {
         "action": "action-52",
         "agent_did": "did:agent:load-3",
@@ -1206,22 +1206,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 52}",
-        "entry_id": "audit_680a97a1528b4f4c",
+        "entry_id": "audit_16320bc3fbc74177",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "warn",
         "policy_version": "2.1.0",
-        "previous_hash": "1e5224c39b6d020d2abe8f253e16f313e69f5a4f684b25fea48d3cedfd08d268",
+        "previous_hash": "6aa077d9be1601261db46d02e317becdf2267a6c11c9b40bb9d0d7f8141e453e",
         "resource": "resource-52",
-        "timestamp": "2026-07-20T11:41:20.790010+00:00"
+        "timestamp": "2026-07-21T06:24:24.537861+00:00"
       },
       "len": 496,
-      "timestamp_micros": 1784547680790010
+      "timestamp_micros": 1784615064537861
     },
     {
-      "entry_hash": "a3b5718e9b758d9d74da94b28411ab70c576d3d4f8cd7d9c4b6aeb8409c13cc3",
+      "entry_hash": "0fbd10d3d72ea9520a1e9d4168a296ab33e9e537f14f99d8c40e9980fb3dd8e2",
       "fields": {
         "action": "action-53",
         "agent_did": "did:agent:load-4",
@@ -1229,22 +1229,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 53}",
-        "entry_id": "audit_ca5627cc46fa462e",
+        "entry_id": "audit_a74949e871b743a5",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "escalate",
+        "policy_decision": "require_approval",
         "policy_version": "2.1.0",
-        "previous_hash": "cacf2b356b22ee25c029a85815c2bdd1a45e5540a397417ab98264a13bbfb614",
+        "previous_hash": "4e8d8db137afd56bfccd3c97187e28164f8da93f5390fd1e3b25fb022a254cdb",
         "resource": "resource-53",
-        "timestamp": "2026-07-20T11:41:20.790049+00:00"
+        "timestamp": "2026-07-21T06:24:24.537886+00:00"
       },
-      "len": 511,
-      "timestamp_micros": 1784547680790049
+      "len": 519,
+      "timestamp_micros": 1784615064537886
     },
     {
-      "entry_hash": "0e2c15771e54deb8b2a2b9b0c1664987c55717ad95d723321e66272a66606b8a",
+      "entry_hash": "6205a62ee381f34fbd29f6dd291462424c9ec99d477bec99ab1ba77fd4ec21fe",
       "fields": {
         "action": "action-54",
         "agent_did": "did:agent:load-5",
@@ -1252,22 +1252,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 54}",
-        "entry_id": "audit_f93fd053150b4e37",
-        "event_type": "tool_invocation",
+        "entry_id": "audit_357a03ccc1584d9b",
+        "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": null,
-        "policy_version": null,
-        "previous_hash": "a3b5718e9b758d9d74da94b28411ab70c576d3d4f8cd7d9c4b6aeb8409c13cc3",
+        "policy_decision": "log",
+        "policy_version": "2.1.0",
+        "previous_hash": "0fbd10d3d72ea9520a1e9d4168a296ab33e9e537f14f99d8c40e9980fb3dd8e2",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.790090+00:00"
+        "timestamp": "2026-07-21T06:24:24.537912+00:00"
       },
-      "len": 480,
-      "timestamp_micros": 1784547680790090
+      "len": 486,
+      "timestamp_micros": 1784615064537912
     },
     {
-      "entry_hash": "5828e44ebf284248f606eaee66da3bf5b9730367621a02438d13b0a8d27d570c",
+      "entry_hash": "cc1d5ea01ab1647294012f56a6ed6b3f526440c0b813316da9cdb0f4fe1bf977",
       "fields": {
         "action": "action-55",
         "agent_did": "did:agent:load-6",
@@ -1275,22 +1275,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 55}",
-        "entry_id": "audit_f4a5166692f541d8",
+        "entry_id": "audit_559b8510d08949b6",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "allow",
         "policy_version": "2.1.0",
-        "previous_hash": "0e2c15771e54deb8b2a2b9b0c1664987c55717ad95d723321e66272a66606b8a",
+        "previous_hash": "6205a62ee381f34fbd29f6dd291462424c9ec99d477bec99ab1ba77fd4ec21fe",
         "resource": "resource-55",
-        "timestamp": "2026-07-20T11:41:20.790129+00:00"
+        "timestamp": "2026-07-21T06:24:24.537936+00:00"
       },
       "len": 497,
-      "timestamp_micros": 1784547680790129
+      "timestamp_micros": 1784615064537936
     },
     {
-      "entry_hash": "731dd8110d71e480e9f48b3dc2b53bd21016eeea649bf013ec458ccd40adc39b",
+      "entry_hash": "5246b50f5431bfd5c0ff33651bf683daffaeca3a1fb2df902a98413b3ec6f27a",
       "fields": {
         "action": "action-56",
         "agent_did": "did:agent:load-0",
@@ -1298,22 +1298,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 56}",
-        "entry_id": "audit_49e6c40b5cda4db3",
-        "event_type": "policy_evaluation",
+        "entry_id": "audit_c5f2b99afe964189",
+        "event_type": "tool_invocation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "deny",
-        "policy_version": "2.1.0",
-        "previous_hash": "5828e44ebf284248f606eaee66da3bf5b9730367621a02438d13b0a8d27d570c",
+        "policy_decision": null,
+        "policy_version": null,
+        "previous_hash": "cc1d5ea01ab1647294012f56a6ed6b3f526440c0b813316da9cdb0f4fe1bf977",
         "resource": "resource-56",
-        "timestamp": "2026-07-20T11:41:20.790166+00:00"
+        "timestamp": "2026-07-21T06:24:24.537960+00:00"
       },
-      "len": 496,
-      "timestamp_micros": 1784547680790166
+      "len": 489,
+      "timestamp_micros": 1784615064537960
     },
     {
-      "entry_hash": "bf5026d3f0cfd9694006d19d5a2293ac18f83818aa86a8e33698730efbe19bfc",
+      "entry_hash": "72eb264b2ca1ccec398cc346b7ab0ba22ba7c1e951ab3d2ba65c20553bf19377",
       "fields": {
         "action": "action-57",
         "agent_did": "did:agent:load-1",
@@ -1321,22 +1321,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 57}",
-        "entry_id": "audit_896e40e602a644e1",
+        "entry_id": "audit_d7ee3e7cb5c045f8",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "warn",
         "policy_version": "2.1.0",
-        "previous_hash": "731dd8110d71e480e9f48b3dc2b53bd21016eeea649bf013ec458ccd40adc39b",
+        "previous_hash": "5246b50f5431bfd5c0ff33651bf683daffaeca3a1fb2df902a98413b3ec6f27a",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.790204+00:00"
+        "timestamp": "2026-07-21T06:24:24.537985+00:00"
       },
       "len": 487,
-      "timestamp_micros": 1784547680790204
+      "timestamp_micros": 1784615064537985
     },
     {
-      "entry_hash": "373f638b53c5f8bd81b6ffb7dd1ca6768c19812dd8f215f60ea65ae15521725a",
+      "entry_hash": "7eae09822e215761156a90b35bfeae32822831f6bb51bc52bd7ca49437e4466e",
       "fields": {
         "action": "action-58",
         "agent_did": "did:agent:load-2",
@@ -1344,22 +1344,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 58}",
-        "entry_id": "audit_482f7fcf7a05495e",
+        "entry_id": "audit_1b668a994ec449e4",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "escalate",
+        "policy_decision": "require_approval",
         "policy_version": "2.1.0",
-        "previous_hash": "bf5026d3f0cfd9694006d19d5a2293ac18f83818aa86a8e33698730efbe19bfc",
+        "previous_hash": "72eb264b2ca1ccec398cc346b7ab0ba22ba7c1e951ab3d2ba65c20553bf19377",
         "resource": "resource-58",
-        "timestamp": "2026-07-20T11:41:20.790244+00:00"
+        "timestamp": "2026-07-21T06:24:24.538010+00:00"
       },
-      "len": 511,
-      "timestamp_micros": 1784547680790244
+      "len": 519,
+      "timestamp_micros": 1784615064538010
     },
     {
-      "entry_hash": "8751cf2b3f497b923a2fdb2e85cacfa1c94d3551fd0869011094435c3b0528aa",
+      "entry_hash": "6ef55760d53ca73cfeecd1a50617c7395549778ed2a57e3cef1a79cb0f1bcd0b",
       "fields": {
         "action": "action-59",
         "agent_did": "did:agent:load-3",
@@ -1367,22 +1367,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 59}",
-        "entry_id": "audit_d85bf5525239464d",
-        "event_type": "tool_invocation",
+        "entry_id": "audit_ebe23e8d833941a1",
+        "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": null,
-        "policy_version": null,
-        "previous_hash": "373f638b53c5f8bd81b6ffb7dd1ca6768c19812dd8f215f60ea65ae15521725a",
+        "policy_decision": "log",
+        "policy_version": "2.1.0",
+        "previous_hash": "7eae09822e215761156a90b35bfeae32822831f6bb51bc52bd7ca49437e4466e",
         "resource": "resource-59",
-        "timestamp": "2026-07-20T11:41:20.790282+00:00"
+        "timestamp": "2026-07-21T06:24:24.538035+00:00"
       },
-      "len": 489,
-      "timestamp_micros": 1784547680790282
+      "len": 495,
+      "timestamp_micros": 1784615064538035
     },
     {
-      "entry_hash": "56db3c2b5ab3ee1ab196f13bea212e8decb1c5a7dbfc0b76db744692989ec12f",
+      "entry_hash": "6d27b954db8319e6a7d179694bb211da5b75a8c8f5ee7be7d969edffda6f0e09",
       "fields": {
         "action": "action-60",
         "agent_did": "did:agent:load-4",
@@ -1390,22 +1390,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 60}",
-        "entry_id": "audit_e6cf77a0a02d43a1",
+        "entry_id": "audit_fa702a8360324784",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "allow",
         "policy_version": "2.1.0",
-        "previous_hash": "8751cf2b3f497b923a2fdb2e85cacfa1c94d3551fd0869011094435c3b0528aa",
+        "previous_hash": "6ef55760d53ca73cfeecd1a50617c7395549778ed2a57e3cef1a79cb0f1bcd0b",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.790320+00:00"
+        "timestamp": "2026-07-21T06:24:24.538059+00:00"
       },
       "len": 488,
-      "timestamp_micros": 1784547680790320
+      "timestamp_micros": 1784615064538059
     },
     {
-      "entry_hash": "01da5f7b25f75baa413d11d460a0edcf718c23ec49d847dca6d1450d69c16861",
+      "entry_hash": "8cf36b66fa224a949e2d98450f0a5c29953ae82d62ab8e53aca82a0aa117f12b",
       "fields": {
         "action": "action-61",
         "agent_did": "did:agent:load-5",
@@ -1413,22 +1413,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 61}",
-        "entry_id": "audit_4957f18643dc494a",
+        "entry_id": "audit_f9d71f3a3d8a4c2b",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "deny",
         "policy_version": "2.1.0",
-        "previous_hash": "56db3c2b5ab3ee1ab196f13bea212e8decb1c5a7dbfc0b76db744692989ec12f",
+        "previous_hash": "6d27b954db8319e6a7d179694bb211da5b75a8c8f5ee7be7d969edffda6f0e09",
         "resource": "resource-61",
-        "timestamp": "2026-07-20T11:41:20.790400+00:00"
+        "timestamp": "2026-07-21T06:24:24.538083+00:00"
       },
       "len": 496,
-      "timestamp_micros": 1784547680790400
+      "timestamp_micros": 1784615064538083
     },
     {
-      "entry_hash": "696978ad90a014299ef76574d55ad8d0c000bc62b8d8fbb368f2d08eb5c0f42e",
+      "entry_hash": "6d30da37d63eb55736f943f7506147700b8977b9764bf94d8471138bf1985437",
       "fields": {
         "action": "action-62",
         "agent_did": "did:agent:load-6",
@@ -1436,45 +1436,45 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 62}",
-        "entry_id": "audit_b75ca776d5b84e48",
+        "entry_id": "audit_d940534776824324",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "warn",
         "policy_version": "2.1.0",
-        "previous_hash": "01da5f7b25f75baa413d11d460a0edcf718c23ec49d847dca6d1450d69c16861",
+        "previous_hash": "8cf36b66fa224a949e2d98450f0a5c29953ae82d62ab8e53aca82a0aa117f12b",
         "resource": "resource-62",
-        "timestamp": "2026-07-20T11:41:20.790438+00:00"
+        "timestamp": "2026-07-21T06:24:24.538108+00:00"
       },
       "len": 496,
-      "timestamp_micros": 1784547680790438
+      "timestamp_micros": 1784615064538108
     },
     {
-      "entry_hash": "3c59041591a8ea9b2448b5b4b65471094edfaba0e9ac5457d2687aec80ada211",
+      "entry_hash": "09fbd14878b0343aea6bc5d195b351a88ab035264b002ecd33d41e6ff34d841d",
       "fields": {
         "action": "action-63",
         "agent_did": "did:agent:load-0",
-        "approver_did": "did:user:lead",
+        "approver_did": null,
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 63}",
-        "entry_id": "audit_e1097b8f71d84e3f",
-        "event_type": "policy_evaluation",
+        "entry_id": "audit_f7a35ba426be4e83",
+        "event_type": "tool_invocation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "escalate",
-        "policy_version": "2.1.0",
-        "previous_hash": "696978ad90a014299ef76574d55ad8d0c000bc62b8d8fbb368f2d08eb5c0f42e",
+        "policy_decision": null,
+        "policy_version": null,
+        "previous_hash": "6d30da37d63eb55736f943f7506147700b8977b9764bf94d8471138bf1985437",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.790476+00:00"
+        "timestamp": "2026-07-21T06:24:24.538134+00:00"
       },
-      "len": 502,
-      "timestamp_micros": 1784547680790476
+      "len": 480,
+      "timestamp_micros": 1784615064538134
     },
     {
-      "entry_hash": "e92cbff7f5a0bd75fcd22b7d89037495eef131cbfdcdcd7f214905e2e4598bba",
+      "entry_hash": "5174807aef64baf1e4739f7f28a6790f8a4e2828158854f7b3149dc203d2fd3f",
       "fields": {
         "action": "action-64",
         "agent_did": "did:agent:load-1",
@@ -1482,22 +1482,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 64}",
-        "entry_id": "audit_db0f43c7287c4131",
-        "event_type": "tool_invocation",
+        "entry_id": "audit_4e1a244bb40643b4",
+        "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": null,
-        "policy_version": null,
-        "previous_hash": "3c59041591a8ea9b2448b5b4b65471094edfaba0e9ac5457d2687aec80ada211",
+        "policy_decision": "log",
+        "policy_version": "2.1.0",
+        "previous_hash": "09fbd14878b0343aea6bc5d195b351a88ab035264b002ecd33d41e6ff34d841d",
         "resource": "resource-64",
-        "timestamp": "2026-07-20T11:41:20.790514+00:00"
+        "timestamp": "2026-07-21T06:24:24.538158+00:00"
       },
-      "len": 489,
-      "timestamp_micros": 1784547680790514
+      "len": 495,
+      "timestamp_micros": 1784615064538158
     },
     {
-      "entry_hash": "ea8c9c400337650989a12c52da0bad7924eb3d5fe4b7a46be9f7ed643c384d0e",
+      "entry_hash": "2158e4e1a89e07341d7693466aeee11d0fdd0f81885efcfebf3cf132a4013779",
       "fields": {
         "action": "action-65",
         "agent_did": "did:agent:load-2",
@@ -1505,22 +1505,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 65}",
-        "entry_id": "audit_a4f6aa9b6a7244c5",
+        "entry_id": "audit_82a1a3b9052a482d",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "allow",
         "policy_version": "2.1.0",
-        "previous_hash": "e92cbff7f5a0bd75fcd22b7d89037495eef131cbfdcdcd7f214905e2e4598bba",
+        "previous_hash": "5174807aef64baf1e4739f7f28a6790f8a4e2828158854f7b3149dc203d2fd3f",
         "resource": "resource-65",
-        "timestamp": "2026-07-20T11:41:20.794642+00:00"
+        "timestamp": "2026-07-21T06:24:24.540145+00:00"
       },
       "len": 497,
-      "timestamp_micros": 1784547680794642
+      "timestamp_micros": 1784615064540145
     },
     {
-      "entry_hash": "960230cee69205b27d209120d94c8ec81c9af00a6eccef76ea90062b856343d4",
+      "entry_hash": "08d479b685346b5a0d5c0ca90d9df7516f9ba634c3cd27f1694c12db9c9c8e3e",
       "fields": {
         "action": "action-66",
         "agent_did": "did:agent:load-3",
@@ -1528,22 +1528,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 66}",
-        "entry_id": "audit_2ebb4067230e45db",
+        "entry_id": "audit_a38c98cf42554293",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "deny",
         "policy_version": "2.1.0",
-        "previous_hash": "ea8c9c400337650989a12c52da0bad7924eb3d5fe4b7a46be9f7ed643c384d0e",
+        "previous_hash": "2158e4e1a89e07341d7693466aeee11d0fdd0f81885efcfebf3cf132a4013779",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.794737+00:00"
+        "timestamp": "2026-07-21T06:24:24.540193+00:00"
       },
       "len": 487,
-      "timestamp_micros": 1784547680794737
+      "timestamp_micros": 1784615064540193
     },
     {
-      "entry_hash": "1a021199c6b7175e03522cb2afb68729f3fefa4db072a1af4bf2625c8c7ad5c0",
+      "entry_hash": "7488fb35033f2ba3ab20b782383a4a9ba65ba374fa6605b59295588aaf3dbd22",
       "fields": {
         "action": "action-67",
         "agent_did": "did:agent:load-4",
@@ -1551,22 +1551,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 67}",
-        "entry_id": "audit_609ae530a26d4dbc",
+        "entry_id": "audit_e4a041e3d5b8430e",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "warn",
         "policy_version": "2.1.0",
-        "previous_hash": "960230cee69205b27d209120d94c8ec81c9af00a6eccef76ea90062b856343d4",
+        "previous_hash": "08d479b685346b5a0d5c0ca90d9df7516f9ba634c3cd27f1694c12db9c9c8e3e",
         "resource": "resource-67",
-        "timestamp": "2026-07-20T11:41:20.794786+00:00"
+        "timestamp": "2026-07-21T06:24:24.540225+00:00"
       },
       "len": 496,
-      "timestamp_micros": 1784547680794786
+      "timestamp_micros": 1784615064540225
     },
     {
-      "entry_hash": "98af6a1924f542d38cd962fa5055a30a36d5b3ddce52c9e3996249f1090fdb26",
+      "entry_hash": "6c018b4012d5f5e948be09e002f6d3588139777cb96b19d077ca1e8fcd919e93",
       "fields": {
         "action": "action-68",
         "agent_did": "did:agent:load-5",
@@ -1574,22 +1574,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 68}",
-        "entry_id": "audit_9cc1be1b3e1d4eb5",
+        "entry_id": "audit_a33868df4a854379",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "escalate",
+        "policy_decision": "require_approval",
         "policy_version": "2.1.0",
-        "previous_hash": "1a021199c6b7175e03522cb2afb68729f3fefa4db072a1af4bf2625c8c7ad5c0",
+        "previous_hash": "7488fb35033f2ba3ab20b782383a4a9ba65ba374fa6605b59295588aaf3dbd22",
         "resource": "resource-68",
-        "timestamp": "2026-07-20T11:41:20.794830+00:00"
+        "timestamp": "2026-07-21T06:24:24.540254+00:00"
       },
-      "len": 511,
-      "timestamp_micros": 1784547680794830
+      "len": 519,
+      "timestamp_micros": 1784615064540254
     },
     {
-      "entry_hash": "b5503f21643f16445f03ceaf72f34e9c0033a1779dd39fd38d682a1aceabd89a",
+      "entry_hash": "7dbb170cadcd02ed1d077d0133a3de39e7521fcceebfcb27299fd715a55adf95",
       "fields": {
         "action": "action-69",
         "agent_did": "did:agent:load-6",
@@ -1597,22 +1597,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 69}",
-        "entry_id": "audit_477b898b860c4ea1",
-        "event_type": "tool_invocation",
+        "entry_id": "audit_af3a4ad2efc346ab",
+        "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": null,
-        "policy_version": null,
-        "previous_hash": "98af6a1924f542d38cd962fa5055a30a36d5b3ddce52c9e3996249f1090fdb26",
+        "policy_decision": "log",
+        "policy_version": "2.1.0",
+        "previous_hash": "6c018b4012d5f5e948be09e002f6d3588139777cb96b19d077ca1e8fcd919e93",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.794874+00:00"
+        "timestamp": "2026-07-21T06:24:24.540284+00:00"
       },
-      "len": 480,
-      "timestamp_micros": 1784547680794874
+      "len": 486,
+      "timestamp_micros": 1784615064540284
     },
     {
-      "entry_hash": "eb1addb9e7db7db65933faef79947cf5e6d7f6b828ced373156630f50abf4d35",
+      "entry_hash": "f0832765a06d132eb908ea9fdfa42a128331a2c0bbc5244febe16f2199acb1e3",
       "fields": {
         "action": "action-70",
         "agent_did": "did:agent:load-0",
@@ -1620,22 +1620,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 70}",
-        "entry_id": "audit_52894fb79fda49c5",
-        "event_type": "policy_evaluation",
+        "entry_id": "audit_84cac44293db4f24",
+        "event_type": "tool_invocation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "allow",
-        "policy_version": "2.1.0",
-        "previous_hash": "b5503f21643f16445f03ceaf72f34e9c0033a1779dd39fd38d682a1aceabd89a",
+        "policy_decision": null,
+        "policy_version": null,
+        "previous_hash": "7dbb170cadcd02ed1d077d0133a3de39e7521fcceebfcb27299fd715a55adf95",
         "resource": "resource-70",
-        "timestamp": "2026-07-20T11:41:20.794916+00:00"
+        "timestamp": "2026-07-21T06:24:24.540312+00:00"
       },
-      "len": 497,
-      "timestamp_micros": 1784547680794916
+      "len": 489,
+      "timestamp_micros": 1784615064540312
     },
     {
-      "entry_hash": "ab32cbea39e2c2066d23502b0f46413469d32f9ac4fd9834e3f658d76280a9c2",
+      "entry_hash": "bd260f6962503ec63e63615d8b1d3859308a0c680bfb3be2ac0101b3438420c0",
       "fields": {
         "action": "action-71",
         "agent_did": "did:agent:load-1",
@@ -1643,22 +1643,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 71}",
-        "entry_id": "audit_7830fcb530dd47dd",
+        "entry_id": "audit_2183dad463994d4b",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "deny",
         "policy_version": "2.1.0",
-        "previous_hash": "eb1addb9e7db7db65933faef79947cf5e6d7f6b828ced373156630f50abf4d35",
+        "previous_hash": "f0832765a06d132eb908ea9fdfa42a128331a2c0bbc5244febe16f2199acb1e3",
         "resource": "resource-71",
-        "timestamp": "2026-07-20T11:41:20.794957+00:00"
+        "timestamp": "2026-07-21T06:24:24.540341+00:00"
       },
       "len": 496,
-      "timestamp_micros": 1784547680794957
+      "timestamp_micros": 1784615064540341
     },
     {
-      "entry_hash": "046586355f5d83501692c4b8dfb5694256293f9b79696f8652003a2a984970ed",
+      "entry_hash": "ff3b330659beed8ee5ae09d6e5215e792a8717a589a2d97ca6bb6fb58a634b5e",
       "fields": {
         "action": "action-72",
         "agent_did": "did:agent:load-2",
@@ -1666,22 +1666,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 72}",
-        "entry_id": "audit_d37c7f5b9f914ebf",
+        "entry_id": "audit_191d97ce2980460c",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "warn",
         "policy_version": "2.1.0",
-        "previous_hash": "ab32cbea39e2c2066d23502b0f46413469d32f9ac4fd9834e3f658d76280a9c2",
+        "previous_hash": "bd260f6962503ec63e63615d8b1d3859308a0c680bfb3be2ac0101b3438420c0",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.794998+00:00"
+        "timestamp": "2026-07-21T06:24:24.540369+00:00"
       },
       "len": 487,
-      "timestamp_micros": 1784547680794998
+      "timestamp_micros": 1784615064540369
     },
     {
-      "entry_hash": "8378ff7ef71db10f653592484a83d8a8e91e9d5428e2fa54f25a6c12b8c8e79e",
+      "entry_hash": "97f1942211dc0396aa3e3cf3cf49c9a9261d84b95e52ed5df269a6d8fa4bde44",
       "fields": {
         "action": "action-73",
         "agent_did": "did:agent:load-3",
@@ -1689,22 +1689,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 73}",
-        "entry_id": "audit_c94eff61a2944a23",
+        "entry_id": "audit_d0a7c58e94f14365",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "escalate",
+        "policy_decision": "require_approval",
         "policy_version": "2.1.0",
-        "previous_hash": "046586355f5d83501692c4b8dfb5694256293f9b79696f8652003a2a984970ed",
+        "previous_hash": "ff3b330659beed8ee5ae09d6e5215e792a8717a589a2d97ca6bb6fb58a634b5e",
         "resource": "resource-73",
-        "timestamp": "2026-07-20T11:41:20.795057+00:00"
+        "timestamp": "2026-07-21T06:24:24.540405+00:00"
       },
-      "len": 511,
-      "timestamp_micros": 1784547680795057
+      "len": 519,
+      "timestamp_micros": 1784615064540405
     },
     {
-      "entry_hash": "572cd70ba384bbaf0757f9b02c909f9d1e83f7d3c7a923552ac8f1ea6a65c1cb",
+      "entry_hash": "6ac323677c40f584b9f7aa77aedfd50374461b7718050bc227b4587d37110036",
       "fields": {
         "action": "action-74",
         "agent_did": "did:agent:load-4",
@@ -1712,22 +1712,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 74}",
-        "entry_id": "audit_90165d2e29754055",
-        "event_type": "tool_invocation",
+        "entry_id": "audit_ca3b27c64f444ef2",
+        "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": null,
-        "policy_version": null,
-        "previous_hash": "8378ff7ef71db10f653592484a83d8a8e91e9d5428e2fa54f25a6c12b8c8e79e",
+        "policy_decision": "log",
+        "policy_version": "2.1.0",
+        "previous_hash": "97f1942211dc0396aa3e3cf3cf49c9a9261d84b95e52ed5df269a6d8fa4bde44",
         "resource": "resource-74",
-        "timestamp": "2026-07-20T11:41:20.795098+00:00"
+        "timestamp": "2026-07-21T06:24:24.540437+00:00"
       },
-      "len": 489,
-      "timestamp_micros": 1784547680795098
+      "len": 495,
+      "timestamp_micros": 1784615064540437
     },
     {
-      "entry_hash": "7729e2f556a048c3675151291d18d79b26648670544ae2f24d85a355fab39030",
+      "entry_hash": "fb8c17c073238073cb2868fe78bb8e6cd90108106d253d837ad38adfba48ee0d",
       "fields": {
         "action": "action-75",
         "agent_did": "did:agent:load-5",
@@ -1735,22 +1735,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 75}",
-        "entry_id": "audit_acddf26b75784e53",
+        "entry_id": "audit_0c6ae2077243480d",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "allow",
         "policy_version": "2.1.0",
-        "previous_hash": "572cd70ba384bbaf0757f9b02c909f9d1e83f7d3c7a923552ac8f1ea6a65c1cb",
+        "previous_hash": "6ac323677c40f584b9f7aa77aedfd50374461b7718050bc227b4587d37110036",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.795138+00:00"
+        "timestamp": "2026-07-21T06:24:24.540466+00:00"
       },
       "len": 488,
-      "timestamp_micros": 1784547680795138
+      "timestamp_micros": 1784615064540466
     },
     {
-      "entry_hash": "e9c8b8de7d7be46af9b7245dc9080b7ba5e00de3433ba079a2fac15db4089cf1",
+      "entry_hash": "21ecdd96ca72352dfe61abf1e805e2fb916b139d1b0578edda67ff191ab7621a",
       "fields": {
         "action": "action-76",
         "agent_did": "did:agent:load-6",
@@ -1758,22 +1758,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 76}",
-        "entry_id": "audit_477b95e4937e4f9f",
+        "entry_id": "audit_dbd1a0d2fcfb4aae",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "deny",
         "policy_version": "2.1.0",
-        "previous_hash": "7729e2f556a048c3675151291d18d79b26648670544ae2f24d85a355fab39030",
+        "previous_hash": "fb8c17c073238073cb2868fe78bb8e6cd90108106d253d837ad38adfba48ee0d",
         "resource": "resource-76",
-        "timestamp": "2026-07-20T11:41:20.795178+00:00"
+        "timestamp": "2026-07-21T06:24:24.540495+00:00"
       },
       "len": 496,
-      "timestamp_micros": 1784547680795178
+      "timestamp_micros": 1784615064540495
     },
     {
-      "entry_hash": "b54a03ee0b6e9977a09b61afc86803efc81e1bd6866db1f3b2d340335ed1033e",
+      "entry_hash": "7b80c1a696eb2e2fbeb14778e0fa269e46c6f2e15e27318aee51e4e2898ecd8b",
       "fields": {
         "action": "action-77",
         "agent_did": "did:agent:load-0",
@@ -1781,22 +1781,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 77}",
-        "entry_id": "audit_a48cdd57b0eb4b97",
-        "event_type": "policy_evaluation",
+        "entry_id": "audit_8b7b7ae8f8c54048",
+        "event_type": "tool_invocation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "warn",
-        "policy_version": "2.1.0",
-        "previous_hash": "e9c8b8de7d7be46af9b7245dc9080b7ba5e00de3433ba079a2fac15db4089cf1",
+        "policy_decision": null,
+        "policy_version": null,
+        "previous_hash": "21ecdd96ca72352dfe61abf1e805e2fb916b139d1b0578edda67ff191ab7621a",
         "resource": "resource-77",
-        "timestamp": "2026-07-20T11:41:20.795222+00:00"
+        "timestamp": "2026-07-21T06:24:24.540524+00:00"
       },
-      "len": 496,
-      "timestamp_micros": 1784547680795222
+      "len": 489,
+      "timestamp_micros": 1784615064540524
     },
     {
-      "entry_hash": "12b30180977622ac5f1eb456c6065442886893d87adb83db89c20678c08c4657",
+      "entry_hash": "b27cca9d9e4be72b37b993be32b66ad99a9235b615696d7e858589d02b88e86f",
       "fields": {
         "action": "action-78",
         "agent_did": "did:agent:load-1",
@@ -1804,22 +1804,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 78}",
-        "entry_id": "audit_ffaf032894b74207",
+        "entry_id": "audit_357216495b194602",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "escalate",
+        "policy_decision": "require_approval",
         "policy_version": "2.1.0",
-        "previous_hash": "b54a03ee0b6e9977a09b61afc86803efc81e1bd6866db1f3b2d340335ed1033e",
+        "previous_hash": "7b80c1a696eb2e2fbeb14778e0fa269e46c6f2e15e27318aee51e4e2898ecd8b",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.795266+00:00"
+        "timestamp": "2026-07-21T06:24:24.540552+00:00"
       },
-      "len": 502,
-      "timestamp_micros": 1784547680795266
+      "len": 510,
+      "timestamp_micros": 1784615064540552
     },
     {
-      "entry_hash": "b329b9a85a736bebfd5b81379bad8f99505c7b8b1b0d26d3acd8ea6bbfe26257",
+      "entry_hash": "83a3464e4f63e5f2fe3c8166e54586a38e4d7ada2e9f31db2ff799f60b6e8038",
       "fields": {
         "action": "action-79",
         "agent_did": "did:agent:load-2",
@@ -1827,22 +1827,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 79}",
-        "entry_id": "audit_f19f0088cb704617",
-        "event_type": "tool_invocation",
+        "entry_id": "audit_fd8e15c6be7a499a",
+        "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": null,
-        "policy_version": null,
-        "previous_hash": "12b30180977622ac5f1eb456c6065442886893d87adb83db89c20678c08c4657",
+        "policy_decision": "log",
+        "policy_version": "2.1.0",
+        "previous_hash": "b27cca9d9e4be72b37b993be32b66ad99a9235b615696d7e858589d02b88e86f",
         "resource": "resource-79",
-        "timestamp": "2026-07-20T11:41:20.795307+00:00"
+        "timestamp": "2026-07-21T06:24:24.540580+00:00"
       },
-      "len": 489,
-      "timestamp_micros": 1784547680795307
+      "len": 495,
+      "timestamp_micros": 1784615064540580
     },
     {
-      "entry_hash": "cc318c8eaf444a7ba4bcc61f4c3a0862167d449e3f6c0701e6e432a1f32449a1",
+      "entry_hash": "d6515d9f38ec80fdf27f4ac5b272b35805f5ca0599ee0d6286ba99404e5151b0",
       "fields": {
         "action": "action-80",
         "agent_did": "did:agent:load-3",
@@ -1850,22 +1850,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 80}",
-        "entry_id": "audit_25dfbab142824d07",
+        "entry_id": "audit_3c5dc7f71e6848b4",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "allow",
         "policy_version": "2.1.0",
-        "previous_hash": "b329b9a85a736bebfd5b81379bad8f99505c7b8b1b0d26d3acd8ea6bbfe26257",
+        "previous_hash": "83a3464e4f63e5f2fe3c8166e54586a38e4d7ada2e9f31db2ff799f60b6e8038",
         "resource": "resource-80",
-        "timestamp": "2026-07-20T11:41:20.795352+00:00"
+        "timestamp": "2026-07-21T06:24:24.540609+00:00"
       },
       "len": 497,
-      "timestamp_micros": 1784547680795352
+      "timestamp_micros": 1784615064540609
     },
     {
-      "entry_hash": "af68f222e0ec548cb3eea9dc0d8a18196eacd0dc4559caec4105098682a3c663",
+      "entry_hash": "74d7f4e62c7a16fd6cbd9252977df6b536c88e87ec025518f7bce958859d9f0a",
       "fields": {
         "action": "action-81",
         "agent_did": "did:agent:load-4",
@@ -1873,22 +1873,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 81}",
-        "entry_id": "audit_6640013a849949b8",
+        "entry_id": "audit_872e8bdcb1ad4df6",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "deny",
         "policy_version": "2.1.0",
-        "previous_hash": "cc318c8eaf444a7ba4bcc61f4c3a0862167d449e3f6c0701e6e432a1f32449a1",
+        "previous_hash": "d6515d9f38ec80fdf27f4ac5b272b35805f5ca0599ee0d6286ba99404e5151b0",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.795392+00:00"
+        "timestamp": "2026-07-21T06:24:24.540638+00:00"
       },
       "len": 487,
-      "timestamp_micros": 1784547680795392
+      "timestamp_micros": 1784615064540638
     },
     {
-      "entry_hash": "1168bf014811d5ccd02c6f65ec45fadbb8d4c0faf663356c676b822921f9b041",
+      "entry_hash": "52912956d6b151ec323a06029ef11dda0017be2ff554497039c24e0be996ad76",
       "fields": {
         "action": "action-82",
         "agent_did": "did:agent:load-5",
@@ -1896,22 +1896,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 82}",
-        "entry_id": "audit_d7dc76ac342c47e6",
+        "entry_id": "audit_44ebe73dd1ad4706",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "warn",
         "policy_version": "2.1.0",
-        "previous_hash": "af68f222e0ec548cb3eea9dc0d8a18196eacd0dc4559caec4105098682a3c663",
+        "previous_hash": "74d7f4e62c7a16fd6cbd9252977df6b536c88e87ec025518f7bce958859d9f0a",
         "resource": "resource-82",
-        "timestamp": "2026-07-20T11:41:20.795432+00:00"
+        "timestamp": "2026-07-21T06:24:24.540666+00:00"
       },
       "len": 496,
-      "timestamp_micros": 1784547680795432
+      "timestamp_micros": 1784615064540666
     },
     {
-      "entry_hash": "51c947821db38dda74d6a90abff9b8d4d115b4041bff6cd4ddaa376ffb416afa",
+      "entry_hash": "8bb64f9dee6505e5139f230b28158d7c24d4e34fe69d4412af99052796229407",
       "fields": {
         "action": "action-83",
         "agent_did": "did:agent:load-6",
@@ -1919,22 +1919,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 83}",
-        "entry_id": "audit_06e5dde969f5420d",
+        "entry_id": "audit_dc6912c0e15f4545",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "escalate",
+        "policy_decision": "require_approval",
         "policy_version": "2.1.0",
-        "previous_hash": "1168bf014811d5ccd02c6f65ec45fadbb8d4c0faf663356c676b822921f9b041",
+        "previous_hash": "52912956d6b151ec323a06029ef11dda0017be2ff554497039c24e0be996ad76",
         "resource": "resource-83",
-        "timestamp": "2026-07-20T11:41:20.795472+00:00"
+        "timestamp": "2026-07-21T06:24:24.540694+00:00"
       },
-      "len": 511,
-      "timestamp_micros": 1784547680795472
+      "len": 519,
+      "timestamp_micros": 1784615064540694
     },
     {
-      "entry_hash": "b888a982b9c544c7f88b9afa9465ef6309ba2e7cc6abe3fd858d74e4b13ac863",
+      "entry_hash": "763c7b184ab4abbf5267e68217892c425310c6971ac4cb1f95dc89d36a561daa",
       "fields": {
         "action": "action-84",
         "agent_did": "did:agent:load-0",
@@ -1942,22 +1942,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 84}",
-        "entry_id": "audit_6be6cec66c6e4e80",
+        "entry_id": "audit_b5522299d7b5448c",
         "event_type": "tool_invocation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": null,
         "policy_version": null,
-        "previous_hash": "51c947821db38dda74d6a90abff9b8d4d115b4041bff6cd4ddaa376ffb416afa",
+        "previous_hash": "8bb64f9dee6505e5139f230b28158d7c24d4e34fe69d4412af99052796229407",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.795512+00:00"
+        "timestamp": "2026-07-21T06:24:24.540723+00:00"
       },
       "len": 480,
-      "timestamp_micros": 1784547680795512
+      "timestamp_micros": 1784615064540723
     },
     {
-      "entry_hash": "861174d27b083f20b94c0dd08cbd1fd9bba9a0b3109c7a0cc194427025667659",
+      "entry_hash": "745dd91ba4fbfc40c4e29fe205ab2fb4993d55ec5e63b7afd7c520695400bd88",
       "fields": {
         "action": "action-85",
         "agent_did": "did:agent:load-1",
@@ -1965,22 +1965,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 85}",
-        "entry_id": "audit_ba2a584175004551",
+        "entry_id": "audit_94635f9ac473471e",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "allow",
         "policy_version": "2.1.0",
-        "previous_hash": "b888a982b9c544c7f88b9afa9465ef6309ba2e7cc6abe3fd858d74e4b13ac863",
+        "previous_hash": "763c7b184ab4abbf5267e68217892c425310c6971ac4cb1f95dc89d36a561daa",
         "resource": "resource-85",
-        "timestamp": "2026-07-20T11:41:20.795553+00:00"
+        "timestamp": "2026-07-21T06:24:24.540752+00:00"
       },
       "len": 497,
-      "timestamp_micros": 1784547680795553
+      "timestamp_micros": 1784615064540752
     },
     {
-      "entry_hash": "3dbc3ad66cf0bac3ca15122508a0fd3fff07da9ec834ea27b80884a64ac76896",
+      "entry_hash": "c705f52a3f657e439df60183e311c7a8c97524c2246e0a517bad4e2ba935ff32",
       "fields": {
         "action": "action-86",
         "agent_did": "did:agent:load-2",
@@ -1988,22 +1988,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 86}",
-        "entry_id": "audit_09040a31c6834a2d",
+        "entry_id": "audit_e75a671e62a04dc6",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "deny",
         "policy_version": "2.1.0",
-        "previous_hash": "861174d27b083f20b94c0dd08cbd1fd9bba9a0b3109c7a0cc194427025667659",
+        "previous_hash": "745dd91ba4fbfc40c4e29fe205ab2fb4993d55ec5e63b7afd7c520695400bd88",
         "resource": "resource-86",
-        "timestamp": "2026-07-20T11:41:20.795592+00:00"
+        "timestamp": "2026-07-21T06:24:24.540780+00:00"
       },
       "len": 496,
-      "timestamp_micros": 1784547680795592
+      "timestamp_micros": 1784615064540780
     },
     {
-      "entry_hash": "ce1d173b8cf473c1f00e54022984162ba2cd398926e3ee51ad8c1e05ac4f7e1e",
+      "entry_hash": "da05aea86c277722876d880704343565b89c0b607f9446ff852f42a5e540b8f2",
       "fields": {
         "action": "action-87",
         "agent_did": "did:agent:load-3",
@@ -2011,22 +2011,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 87}",
-        "entry_id": "audit_338e195bd0f94e52",
+        "entry_id": "audit_7d6dc8a12eeb4575",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "warn",
         "policy_version": "2.1.0",
-        "previous_hash": "3dbc3ad66cf0bac3ca15122508a0fd3fff07da9ec834ea27b80884a64ac76896",
+        "previous_hash": "c705f52a3f657e439df60183e311c7a8c97524c2246e0a517bad4e2ba935ff32",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.795632+00:00"
+        "timestamp": "2026-07-21T06:24:24.540808+00:00"
       },
       "len": 487,
-      "timestamp_micros": 1784547680795632
+      "timestamp_micros": 1784615064540808
     },
     {
-      "entry_hash": "85b47fbdc45ded870b64f65b72ad4ddae9342b42325ccce53d4a67bccf438f90",
+      "entry_hash": "87771acced67d616a960a3a2ff176d39578bd0ab90b6c99f4376b7b9b451fd1d",
       "fields": {
         "action": "action-88",
         "agent_did": "did:agent:load-4",
@@ -2034,22 +2034,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 88}",
-        "entry_id": "audit_41d1cb10ae354967",
+        "entry_id": "audit_b14a8e357d5748c6",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "escalate",
+        "policy_decision": "require_approval",
         "policy_version": "2.1.0",
-        "previous_hash": "ce1d173b8cf473c1f00e54022984162ba2cd398926e3ee51ad8c1e05ac4f7e1e",
+        "previous_hash": "da05aea86c277722876d880704343565b89c0b607f9446ff852f42a5e540b8f2",
         "resource": "resource-88",
-        "timestamp": "2026-07-20T11:41:20.795672+00:00"
+        "timestamp": "2026-07-21T06:24:24.540834+00:00"
       },
-      "len": 511,
-      "timestamp_micros": 1784547680795672
+      "len": 519,
+      "timestamp_micros": 1784615064540834
     },
     {
-      "entry_hash": "2e17becc3247d36754240c33f71adb250c09f34492d0fa1185a57e8849238eb9",
+      "entry_hash": "0e760a2a298d1a2868aa046f732dfed9b0c6ea149c2afe34495f9cc34ae2e4ee",
       "fields": {
         "action": "action-89",
         "agent_did": "did:agent:load-5",
@@ -2057,22 +2057,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 89}",
-        "entry_id": "audit_68edf34d0ced4f0a",
-        "event_type": "tool_invocation",
+        "entry_id": "audit_aedd5b4937ca44f0",
+        "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": null,
-        "policy_version": null,
-        "previous_hash": "85b47fbdc45ded870b64f65b72ad4ddae9342b42325ccce53d4a67bccf438f90",
+        "policy_decision": "log",
+        "policy_version": "2.1.0",
+        "previous_hash": "87771acced67d616a960a3a2ff176d39578bd0ab90b6c99f4376b7b9b451fd1d",
         "resource": "resource-89",
-        "timestamp": "2026-07-20T11:41:20.795712+00:00"
+        "timestamp": "2026-07-21T06:24:24.540863+00:00"
       },
-      "len": 489,
-      "timestamp_micros": 1784547680795712
+      "len": 495,
+      "timestamp_micros": 1784615064540863
     },
     {
-      "entry_hash": "e54c5830902ad685adc8098f77bc23f5885e9bd57599d6305ef5b789b3441c48",
+      "entry_hash": "fb84f32f6ddfe9675cc6f9d38eb71bf80ef3c730caf98cdf6d54794f5f16218e",
       "fields": {
         "action": "action-90",
         "agent_did": "did:agent:load-6",
@@ -2080,22 +2080,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 90}",
-        "entry_id": "audit_184b8a1605cd4905",
+        "entry_id": "audit_cc47cdd97f0e46ce",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "allow",
         "policy_version": "2.1.0",
-        "previous_hash": "2e17becc3247d36754240c33f71adb250c09f34492d0fa1185a57e8849238eb9",
+        "previous_hash": "0e760a2a298d1a2868aa046f732dfed9b0c6ea149c2afe34495f9cc34ae2e4ee",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.795751+00:00"
+        "timestamp": "2026-07-21T06:24:24.540888+00:00"
       },
       "len": 488,
-      "timestamp_micros": 1784547680795751
+      "timestamp_micros": 1784615064540888
     },
     {
-      "entry_hash": "a7078dcebbb8af6a987ef548c0752ff6637f0b06938d8f7f34d5241e6c05583f",
+      "entry_hash": "527a985de902520e22585c8cee6b20ee37842f797201a29002957490782158c7",
       "fields": {
         "action": "action-91",
         "agent_did": "did:agent:load-0",
@@ -2103,22 +2103,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 91}",
-        "entry_id": "audit_8399e9e457c84e5c",
-        "event_type": "policy_evaluation",
+        "entry_id": "audit_2402d0a7fb6c4fe9",
+        "event_type": "tool_invocation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "deny",
-        "policy_version": "2.1.0",
-        "previous_hash": "e54c5830902ad685adc8098f77bc23f5885e9bd57599d6305ef5b789b3441c48",
+        "policy_decision": null,
+        "policy_version": null,
+        "previous_hash": "fb84f32f6ddfe9675cc6f9d38eb71bf80ef3c730caf98cdf6d54794f5f16218e",
         "resource": "resource-91",
-        "timestamp": "2026-07-20T11:41:20.795794+00:00"
+        "timestamp": "2026-07-21T06:24:24.540914+00:00"
       },
-      "len": 496,
-      "timestamp_micros": 1784547680795794
+      "len": 489,
+      "timestamp_micros": 1784615064540914
     },
     {
-      "entry_hash": "80445af69d9b28ef83813c991e84ee9f9a8a4b09e1f1a5cace770e42726934ef",
+      "entry_hash": "42534e96353990d40a710649cf9cc4f383aecb3579eafad05fbb6222c1387fa8",
       "fields": {
         "action": "action-92",
         "agent_did": "did:agent:load-1",
@@ -2126,22 +2126,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 92}",
-        "entry_id": "audit_1f000091af1f43c2",
+        "entry_id": "audit_807d9768255d49b8",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "warn",
         "policy_version": "2.1.0",
-        "previous_hash": "a7078dcebbb8af6a987ef548c0752ff6637f0b06938d8f7f34d5241e6c05583f",
+        "previous_hash": "527a985de902520e22585c8cee6b20ee37842f797201a29002957490782158c7",
         "resource": "resource-92",
-        "timestamp": "2026-07-20T11:41:20.795834+00:00"
+        "timestamp": "2026-07-21T06:24:24.540940+00:00"
       },
       "len": 496,
-      "timestamp_micros": 1784547680795834
+      "timestamp_micros": 1784615064540940
     },
     {
-      "entry_hash": "aae287be22c2510ffb5cff1284b9df89ea5ccdf7c160859a5b6a378dc0050e58",
+      "entry_hash": "99ff51f9c027274157283a57f525902871c32839e4c25d78db9f1bcec43bbb8c",
       "fields": {
         "action": "action-93",
         "agent_did": "did:agent:load-2",
@@ -2149,22 +2149,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 93}",
-        "entry_id": "audit_1a3eef740b4a40b4",
+        "entry_id": "audit_cfaa2dc7b46942e1",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "escalate",
+        "policy_decision": "require_approval",
         "policy_version": "2.1.0",
-        "previous_hash": "80445af69d9b28ef83813c991e84ee9f9a8a4b09e1f1a5cace770e42726934ef",
+        "previous_hash": "42534e96353990d40a710649cf9cc4f383aecb3579eafad05fbb6222c1387fa8",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.795875+00:00"
+        "timestamp": "2026-07-21T06:24:24.540966+00:00"
       },
-      "len": 502,
-      "timestamp_micros": 1784547680795875
+      "len": 510,
+      "timestamp_micros": 1784615064540966
     },
     {
-      "entry_hash": "8ad14e09c121931e935411823d2b0123519cb3fb455ba057fc4cb301ada3b947",
+      "entry_hash": "438fb1309b683f173707bfae23d602f34fb1fcd124d48166e4eb3ad2419b7375",
       "fields": {
         "action": "action-94",
         "agent_did": "did:agent:load-3",
@@ -2172,22 +2172,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 94}",
-        "entry_id": "audit_9e54e4acda7c4770",
-        "event_type": "tool_invocation",
+        "entry_id": "audit_7a1322863ac54e0f",
+        "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": null,
-        "policy_version": null,
-        "previous_hash": "aae287be22c2510ffb5cff1284b9df89ea5ccdf7c160859a5b6a378dc0050e58",
+        "policy_decision": "log",
+        "policy_version": "2.1.0",
+        "previous_hash": "99ff51f9c027274157283a57f525902871c32839e4c25d78db9f1bcec43bbb8c",
         "resource": "resource-94",
-        "timestamp": "2026-07-20T11:41:20.795916+00:00"
+        "timestamp": "2026-07-21T06:24:24.540992+00:00"
       },
-      "len": 489,
-      "timestamp_micros": 1784547680795916
+      "len": 495,
+      "timestamp_micros": 1784615064540992
     },
     {
-      "entry_hash": "2428e027b34d9c67cadb3f9e3be5021c4277d78c578de66921dc4190574193e0",
+      "entry_hash": "ea92f579ee6c14c65fb410daf8793f03e1cddc0eef9b56366f02ed34629ef880",
       "fields": {
         "action": "action-95",
         "agent_did": "did:agent:load-4",
@@ -2195,22 +2195,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 95}",
-        "entry_id": "audit_79a47edc6c8c49ea",
+        "entry_id": "audit_18391f732afe4eb0",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "allow",
         "policy_version": "2.1.0",
-        "previous_hash": "8ad14e09c121931e935411823d2b0123519cb3fb455ba057fc4cb301ada3b947",
+        "previous_hash": "438fb1309b683f173707bfae23d602f34fb1fcd124d48166e4eb3ad2419b7375",
         "resource": "resource-95",
-        "timestamp": "2026-07-20T11:41:20.795956+00:00"
+        "timestamp": "2026-07-21T06:24:24.541018+00:00"
       },
       "len": 497,
-      "timestamp_micros": 1784547680795956
+      "timestamp_micros": 1784615064541018
     },
     {
-      "entry_hash": "ee29679d5fd761362fa61f988ac7c97c71f3eb5e4ac93b9c06ed7f918be25f92",
+      "entry_hash": "9f64f494bca5f22f0dc0fea9c085ae1877ab223d2222da7f73655f58bd31c772",
       "fields": {
         "action": "action-96",
         "agent_did": "did:agent:load-5",
@@ -2218,22 +2218,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 96}",
-        "entry_id": "audit_4fc0e15db71447bc",
+        "entry_id": "audit_ad1403719b604e2b",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "deny",
         "policy_version": "2.1.0",
-        "previous_hash": "2428e027b34d9c67cadb3f9e3be5021c4277d78c578de66921dc4190574193e0",
+        "previous_hash": "ea92f579ee6c14c65fb410daf8793f03e1cddc0eef9b56366f02ed34629ef880",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.795995+00:00"
+        "timestamp": "2026-07-21T06:24:24.541043+00:00"
       },
       "len": 487,
-      "timestamp_micros": 1784547680795995
+      "timestamp_micros": 1784615064541043
     },
     {
-      "entry_hash": "2a516df6ffecc83573dc8fc608acbd7686a34488d2dbdc59eca420f3867ca96b",
+      "entry_hash": "e04387312cc9884ced9a56ed52ca4fb0368b1065b1f90c6c3e3c6b89821f99a7",
       "fields": {
         "action": "action-97",
         "agent_did": "did:agent:load-6",
@@ -2241,45 +2241,45 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 97}",
-        "entry_id": "audit_93a22ce1dfd84b10",
+        "entry_id": "audit_bc03dad3ef494f1d",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": "warn",
         "policy_version": "2.1.0",
-        "previous_hash": "ee29679d5fd761362fa61f988ac7c97c71f3eb5e4ac93b9c06ed7f918be25f92",
+        "previous_hash": "9f64f494bca5f22f0dc0fea9c085ae1877ab223d2222da7f73655f58bd31c772",
         "resource": "resource-97",
-        "timestamp": "2026-07-20T11:41:20.796038+00:00"
+        "timestamp": "2026-07-21T06:24:24.541078+00:00"
       },
       "len": 496,
-      "timestamp_micros": 1784547680796038
+      "timestamp_micros": 1784615064541078
     },
     {
-      "entry_hash": "a2711a17605854d777253a653efe5224d970152289fb98c38dcb2c479f783a19",
+      "entry_hash": "2c1445541106447f1e6c68e2f08289c7928fb16abf0d60b77a240fa235177645",
       "fields": {
         "action": "action-98",
         "agent_did": "did:agent:load-0",
-        "approver_did": "did:user:lead",
+        "approver_did": null,
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 98}",
-        "entry_id": "audit_39e2d754667841d0",
-        "event_type": "policy_evaluation",
+        "entry_id": "audit_054d47a4eee642a3",
+        "event_type": "tool_invocation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "escalate",
-        "policy_version": "2.1.0",
-        "previous_hash": "2a516df6ffecc83573dc8fc608acbd7686a34488d2dbdc59eca420f3867ca96b",
+        "policy_decision": null,
+        "policy_version": null,
+        "previous_hash": "e04387312cc9884ced9a56ed52ca4fb0368b1065b1f90c6c3e3c6b89821f99a7",
         "resource": "resource-98",
-        "timestamp": "2026-07-20T11:41:20.796079+00:00"
+        "timestamp": "2026-07-21T06:24:24.541104+00:00"
       },
-      "len": 511,
-      "timestamp_micros": 1784547680796079
+      "len": 489,
+      "timestamp_micros": 1784615064541104
     },
     {
-      "entry_hash": "9dabcc3d530bca877e8ce6cfc9b66fe0c313ca76b812e5fdc9eb0adcc9b54da8",
+      "entry_hash": "8431813833ad507a71d536c42196fa7fb44cf1b99e6c8f7368812e5c2b0d12b0",
       "fields": {
         "action": "action-99",
         "agent_did": "did:agent:load-1",
@@ -2287,27 +2287,27 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"seq\": 99}",
-        "entry_id": "audit_c8eb98e4cc484cd8",
-        "event_type": "tool_invocation",
+        "entry_id": "audit_8d4b8b3b4cc54575",
+        "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": null,
-        "policy_version": null,
-        "previous_hash": "a2711a17605854d777253a653efe5224d970152289fb98c38dcb2c479f783a19",
+        "policy_decision": "log",
+        "policy_version": "2.1.0",
+        "previous_hash": "2c1445541106447f1e6c68e2f08289c7928fb16abf0d60b77a240fa235177645",
         "resource": null,
-        "timestamp": "2026-07-20T11:41:20.796119+00:00"
+        "timestamp": "2026-07-21T06:24:24.541133+00:00"
       },
-      "len": 480,
-      "timestamp_micros": 1784547680796119
+      "len": 486,
+      "timestamp_micros": 1784615064541133
     }
   ],
   "entry_count": 100,
   "policy_version": "2.1.0",
   "predicate": "pass",
-  "root": "1e6e9c5ecb40fb434d9eb21dc02d4e38513a8f805c18e28b506da9792f2df525",
+  "root": "62017b6fa8c963c27c525f759653ab774cd0594b98dbdd8b84121d2894a89de0",
   "window": {
-    "end_micros": 1784547680796119,
-    "start_micros": 1784547680787800
+    "end_micros": 1784615064541133,
+    "start_micros": 1784615064536467
   }
 }

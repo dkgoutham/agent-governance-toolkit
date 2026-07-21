@@ -505,6 +505,7 @@ syscall
 syscalls
 SYSTEMROOT
 testclient
+testdata
 textwrap
 thiserror
 timedelta
@@ -523,6 +524,7 @@ uncallable
 keystore
 unconfigured
 Ungated
+unhashed
 unicodedata
 uninspectable
 unioned

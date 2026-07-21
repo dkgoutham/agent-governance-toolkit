@@ -333,7 +333,7 @@ def scenario_n5_decisions() -> None:
             action="funds.transfer",
             data={},
             outcome="success",
-            policy_decision="escalate",
+            policy_decision="require_approval",
             matched_rule="rule-approval",
             policy_version=POLICY_VERSION,
             approver_did="did:user:cfo",
@@ -364,7 +364,7 @@ def scenario_n5_decisions() -> None:
         chain.add_entry(entry)
     freeze(
         "n5_decisions",
-        "All four spec 2.4 decisions plus a decision-less entry; escalate "
+        "Four spec 2.4 decisions plus a decision-less entry; require_approval "
         "carries approver evidence and issued/completed timestamps. n=5 "
         "exercises the padded-tree boundary.",
         chain,
@@ -397,7 +397,7 @@ def scenario_n6_boundary() -> None:
 def scenario_n100_bulk() -> None:
     log = AuditLog()
     for i in range(100):
-        decision = ["allow", "deny", "warn", "escalate", None][i % 5]
+        decision = ["allow", "deny", "warn", "require_approval", "log"][i % 5] if i % 7 else None
         log.log(
             "policy_evaluation" if decision else "tool_invocation",
             f"did:agent:load-{i % 7}",
@@ -407,7 +407,7 @@ def scenario_n100_bulk() -> None:
             outcome="success",
             policy_decision=decision,
             policy_version=POLICY_VERSION if decision else None,
-            approver_did="did:user:lead" if decision == "escalate" else None,
+            approver_did="did:user:lead" if decision == "require_approval" else None,
         )
     freeze(
         "n100_bulk",
@@ -431,7 +431,7 @@ def scenario_violations() -> None:
             policy_version=POLICY_VERSION,
         )
     )
-    # The genuinely non-compliant record: escalate with no approver.
+    # The genuinely non-compliant record: require_approval, no approver.
     chain.add_entry(
         AuditEntry(
             timestamp=ts(41),
@@ -440,7 +440,7 @@ def scenario_violations() -> None:
             action="funds.transfer",
             data={},
             outcome="success",
-            policy_decision="escalate",
+            policy_decision="require_approval",
             policy_version=POLICY_VERSION,
         )
     )
@@ -456,7 +456,8 @@ def scenario_violations() -> None:
     )
     freeze(
         "violations_missing_approval",
-        "Entry 1 records escalate with a null approver_did: the predicate "
+        "Entry 1 records require_approval with a null approver_did: the "
+        "predicate "
         "must fail there. Version-mismatch, window and count violations "
         "need no fixtures of their own — vary the public inputs against a "
         "passing witness instead.",

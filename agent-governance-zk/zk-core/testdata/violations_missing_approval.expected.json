@@ -1,8 +1,8 @@
 {
-  "description": "Entry 1 records escalate with a null approver_did: the predicate must fail there. Version-mismatch, window and count violations need no fixtures of their own \u2014 vary the public inputs against a passing witness instead.",
+  "description": "Entry 1 records require_approval with a null approver_did: the predicate must fail there. Version-mismatch, window and count violations need no fixtures of their own \u2014 vary the public inputs against a passing witness instead.",
   "entries": [
     {
-      "entry_hash": "fda5ed2e2e0cc86054d25b4b331429c27d265314697b53c7aca8b3c80012502c",
+      "entry_hash": "d0fec9684f4dff21a41d8214534ff409b34f2ef96bc9ff6001797d290740dc6d",
       "fields": {
         "action": "tool.exec",
         "agent_did": "did:agent:sloppy",
@@ -10,7 +10,7 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{}",
-        "entry_id": "audit_1123d41371684863",
+        "entry_id": "audit_57de2e5a3ebd4989",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
@@ -25,7 +25,7 @@
       "timestamp_micros": 1784544000000000
     },
     {
-      "entry_hash": "b9031d72e12fc4029d5c65cfa22347a7dc86ee72f1f70e23b696973e180e6b8d",
+      "entry_hash": "772f5f0abf83f92bacca73cd01a9a0363f1f990637ca0d758fb46ea60d02d9bd",
       "fields": {
         "action": "funds.transfer",
         "agent_did": "did:agent:sloppy",
@@ -33,22 +33,22 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{}",
-        "entry_id": "audit_4c3f6ab85b354b06",
+        "entry_id": "audit_bd7d4cd9cb5f4bde",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
-        "policy_decision": "escalate",
+        "policy_decision": "require_approval",
         "policy_version": "2.1.0",
-        "previous_hash": "fda5ed2e2e0cc86054d25b4b331429c27d265314697b53c7aca8b3c80012502c",
+        "previous_hash": "d0fec9684f4dff21a41d8214534ff409b34f2ef96bc9ff6001797d290740dc6d",
         "resource": null,
         "timestamp": "2026-07-20T10:41:00+00:00"
       },
-      "len": 480,
+      "len": 488,
       "timestamp_micros": 1784544060000000
     },
     {
-      "entry_hash": "e10d122e98edc17fdddc8273dc869dd379196583da7718527ad568a3f3dc4519",
+      "entry_hash": "290e8ce99e8e30a28583aa86dc0c95f0c5adae62d492e37e94dea4c0107544dd",
       "fields": {
         "action": "files.read",
         "agent_did": "did:agent:sloppy",
@@ -56,14 +56,14 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{}",
-        "entry_id": "audit_a658922a8d7849e4",
+        "entry_id": "audit_652b9d705fa641ca",
         "event_type": "tool_invocation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": null,
         "policy_version": null,
-        "previous_hash": "b9031d72e12fc4029d5c65cfa22347a7dc86ee72f1f70e23b696973e180e6b8d",
+        "previous_hash": "772f5f0abf83f92bacca73cd01a9a0363f1f990637ca0d758fb46ea60d02d9bd",
         "resource": null,
         "timestamp": "2026-07-20T10:42:00+00:00"
       },
@@ -77,7 +77,7 @@
     "entry_index": 1,
     "violation": "missing_approval"
   },
-  "root": "e6550f4187de466ea967b116673f7fad5b4efcca7a5d87bbf9f0972d862f18af",
+  "root": "8c4999fc55e99346d4711c7084f3d005c6f514277fbc135aaad43917887d5723",
   "window": {
     "end_micros": 1784544120000000,
     "start_micros": 1784544000000000

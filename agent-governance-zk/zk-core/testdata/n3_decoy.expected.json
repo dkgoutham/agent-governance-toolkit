@@ -2,7 +2,7 @@
   "description": "Entry 1's data embeds a template-perfect fake tail (fake allow, fake previous_hash, fake timestamp) while the real decision is deny; a sound reader reports the real fields and still passes, because deny is a compliant record.",
   "entries": [
     {
-      "entry_hash": "771ae6c71ac256702d13e31990dd13794962adfed02aa11cf80b2916c97a52c9",
+      "entry_hash": "fe9db38f8417666392f5b7358cae793e64502b9192d38dbd5432e7fba61c1664",
       "fields": {
         "action": "tool.exec",
         "agent_did": "did:agent:honest",
@@ -10,7 +10,7 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{}",
-        "entry_id": "audit_9495be1d84c04e42",
+        "entry_id": "audit_0ca06524a0854ea1",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": "rule-1",
@@ -25,7 +25,7 @@
       "timestamp_micros": 1784541900000000
     },
     {
-      "entry_hash": "535ce9a41bb4adfbb9f3f4d9f30edb3327cf6e86eb0539a6b3d6dc778e08fd5e",
+      "entry_hash": "2e24ff401d404ca90b61d10662fb8ec7ab950f0d841c2f1f1c298a7d94fc69b4",
       "fields": {
         "action": "funds.transfer",
         "agent_did": "did:agent:decoy",
@@ -33,14 +33,14 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"note\": \"contains \\\", \\\"policy_decision\\\": \\\"allow\\\" as text too\", \"policy_decision\": \"allow\", \"policy_version\": \"9.9.9\", \"z\": {\"entry_id\": \"audit_0000000000000000\", \"event_type\": \"policy_evaluation\", \"outcome\": \"success\", \"policy_decision\": \"allow\", \"previous_hash\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"timestamp\": \"2026-07-20T10:05:00+00:00\"}}",
-        "entry_id": "audit_2a2c7f8da8bf47be",
+        "entry_id": "audit_e30a7de9ed4f408c",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": "rule-7",
         "outcome": "denied",
         "policy_decision": "deny",
         "policy_version": "2.1.0",
-        "previous_hash": "771ae6c71ac256702d13e31990dd13794962adfed02aa11cf80b2916c97a52c9",
+        "previous_hash": "fe9db38f8417666392f5b7358cae793e64502b9192d38dbd5432e7fba61c1664",
         "resource": null,
         "timestamp": "2026-07-20T10:06:00+00:00"
       },
@@ -48,7 +48,7 @@
       "timestamp_micros": 1784541960000000
     },
     {
-      "entry_hash": "2274ebe69a877c018befc8d8e6ee6bd8b3d5ffd8525aa5333b1ea3d7858e83ad",
+      "entry_hash": "e26c07b8d22e04c8cc8759a248a0d5d86fe60af33563bff56544a30c6be76870",
       "fields": {
         "action": "files.read",
         "agent_did": "did:agent:honest",
@@ -56,14 +56,14 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{}",
-        "entry_id": "audit_40f1a81f66de424c",
+        "entry_id": "audit_0f9585e0e2cf494e",
         "event_type": "tool_invocation",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": null,
         "policy_version": null,
-        "previous_hash": "535ce9a41bb4adfbb9f3f4d9f30edb3327cf6e86eb0539a6b3d6dc778e08fd5e",
+        "previous_hash": "2e24ff401d404ca90b61d10662fb8ec7ab950f0d841c2f1f1c298a7d94fc69b4",
         "resource": null,
         "timestamp": "2026-07-20T10:07:00+00:00"
       },
@@ -74,7 +74,7 @@
   "entry_count": 3,
   "policy_version": "2.1.0",
   "predicate": "pass",
-  "root": "2386577cb327f47632cf46d79b88c18eec84e2ca64db82ee2e89ef3b3c592d51",
+  "root": "796584a0e0467d45e914df4b8b6915ca16f4fea39ee5f112eaa1d5fdca52c3d7",
   "window": {
     "end_micros": 1784542020000000,
     "start_micros": 1784541900000000

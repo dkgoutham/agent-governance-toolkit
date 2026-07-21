@@ -1,8 +1,8 @@
 {
-  "description": "All four spec 2.4 decisions plus a decision-less entry; escalate carries approver evidence and issued/completed timestamps. n=5 exercises the padded-tree boundary.",
+  "description": "Four spec 2.4 decisions plus a decision-less entry; require_approval carries approver evidence and issued/completed timestamps. n=5 exercises the padded-tree boundary.",
   "entries": [
     {
-      "entry_hash": "996dbbcd375d532942e3da4282ed43694ff26692a6123d28dc56182303a5be6c",
+      "entry_hash": "9cb78c50661f01354046e076056d37cca53168b983c44a7dc7a7b217a3940786",
       "fields": {
         "action": "tool.exec",
         "agent_did": "did:agent:worker",
@@ -10,7 +10,7 @@
         "arguments_hash": "d966b277e8317db59b077107cbb42d727f5f344e6dcd131f511c16bee9f6837c",
         "completed_at": null,
         "data": "{}",
-        "entry_id": "audit_8d1e96f26a854bf4",
+        "entry_id": "audit_2245339628424811",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": "rule-allow",
@@ -25,7 +25,7 @@
       "timestamp_micros": 1784542200000000
     },
     {
-      "entry_hash": "4c9b619cadb2d35db1dcaae0557e5fddbea1681fd9f12fd9d50679d19fe4df55",
+      "entry_hash": "fa573153f0ebecf9ce02cf2d9fe268d332baba2a7aec014cc8523d8a73418a72",
       "fields": {
         "action": "secrets.read",
         "agent_did": "did:agent:worker",
@@ -33,14 +33,14 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{\"reason\": \"blocked by rule\"}",
-        "entry_id": "audit_146a52fe626b4500",
+        "entry_id": "audit_461d449d0b43480e",
         "event_type": "policy_violation",
         "issued_at": null,
         "matched_rule": "rule-deny",
         "outcome": "denied",
         "policy_decision": "deny",
         "policy_version": "2.1.0",
-        "previous_hash": "996dbbcd375d532942e3da4282ed43694ff26692a6123d28dc56182303a5be6c",
+        "previous_hash": "9cb78c50661f01354046e076056d37cca53168b983c44a7dc7a7b217a3940786",
         "resource": null,
         "timestamp": "2026-07-20T10:11:00+00:00"
       },
@@ -48,7 +48,7 @@
       "timestamp_micros": 1784542260000000
     },
     {
-      "entry_hash": "6d9fae991afb6e2f198208f949a6134bee2bdb4720b220e62be8273da9634a76",
+      "entry_hash": "6f03d32d7c5a390cd0141ac7659569c98fa2eb696a0725bd64301608576b22f7",
       "fields": {
         "action": "funds.transfer",
         "agent_did": "did:agent:worker",
@@ -56,22 +56,22 @@
         "arguments_hash": null,
         "completed_at": "2026-07-20T10:13:15.250000+00:00",
         "data": "{}",
-        "entry_id": "audit_23fe64a3b6a9430b",
+        "entry_id": "audit_03dd00aac1924ab2",
         "event_type": "policy_evaluation",
         "issued_at": "2026-07-20T10:12:30+00:00",
         "matched_rule": "rule-approval",
         "outcome": "success",
-        "policy_decision": "escalate",
+        "policy_decision": "require_approval",
         "policy_version": "2.1.0",
-        "previous_hash": "4c9b619cadb2d35db1dcaae0557e5fddbea1681fd9f12fd9d50679d19fe4df55",
+        "previous_hash": "fa573153f0ebecf9ce02cf2d9fe268d332baba2a7aec014cc8523d8a73418a72",
         "resource": null,
         "timestamp": "2026-07-20T10:12:00+00:00"
       },
-      "len": 554,
+      "len": 562,
       "timestamp_micros": 1784542320000000
     },
     {
-      "entry_hash": "22a9a68d38ec28fc02e4d19691fb85339627d203ea4fb837e3d26cad38d3241e",
+      "entry_hash": "e33ca908622446605a55eecdfcb1dce9338286596120cd2a5695e8e42eae165f",
       "fields": {
         "action": "report.generate",
         "agent_did": "did:agent:worker",
@@ -79,14 +79,14 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{}",
-        "entry_id": "audit_b4c59308bedb4c63",
+        "entry_id": "audit_fad9830a07874abb",
         "event_type": "policy_evaluation",
         "issued_at": null,
         "matched_rule": "rule-warn",
         "outcome": "success",
         "policy_decision": "warn",
         "policy_version": "2.1.0",
-        "previous_hash": "6d9fae991afb6e2f198208f949a6134bee2bdb4720b220e62be8273da9634a76",
+        "previous_hash": "6f03d32d7c5a390cd0141ac7659569c98fa2eb696a0725bd64301608576b22f7",
         "resource": null,
         "timestamp": "2026-07-20T10:14:00+00:00"
       },
@@ -94,7 +94,7 @@
       "timestamp_micros": 1784542440000000
     },
     {
-      "entry_hash": "d897f714917a8805a65cb1be9328ddc106695373ce7c314f6a253d2bc4ed8709",
+      "entry_hash": "46c3edf5337068ccd0004a7a5c0c96e1e5f67b80b0f490474c35fcdbf99efd67",
       "fields": {
         "action": "handshake",
         "agent_did": "did:agent:worker",
@@ -102,14 +102,14 @@
         "arguments_hash": null,
         "completed_at": null,
         "data": "{}",
-        "entry_id": "audit_f1a40cb0b445454f",
+        "entry_id": "audit_4a3eb54c80c144e7",
         "event_type": "trust_handshake",
         "issued_at": null,
         "matched_rule": null,
         "outcome": "success",
         "policy_decision": null,
         "policy_version": null,
-        "previous_hash": "22a9a68d38ec28fc02e4d19691fb85339627d203ea4fb837e3d26cad38d3241e",
+        "previous_hash": "e33ca908622446605a55eecdfcb1dce9338286596120cd2a5695e8e42eae165f",
         "resource": null,
         "timestamp": "2026-07-20T10:15:00+00:00"
       },
@@ -120,7 +120,7 @@
   "entry_count": 5,
   "policy_version": "2.1.0",
   "predicate": "pass",
-  "root": "0ab2939fda5456880546ac226e5bb77ed27a739092ec71a0a346d27bd5b58441",
+  "root": "adf632a7474186f9f35e8b746c084bb77b72fd7b47374bc9d34484b896c92edd",
   "window": {
     "end_micros": 1784542500000000,
     "start_micros": 1784542200000000

@@ -201,7 +201,10 @@ fn decoy_tail_inside_data_never_reaches_the_real_fields() {
     assert_eq!(view.approver_did, None);
     assert_eq!(view.arguments_hash, None);
     assert_eq!(view.completed_at, None);
-    assert_eq!(view.entry_id, &b"audit_2a2c7f8da8bf47be"[..]);
+    // entry_id is capture-random (fresh uuid per capture): pin it from the
+    // frozen expected.json rather than a byte literal.
+    let frozen_entry_id = exp["entries"][1]["fields"]["entry_id"].as_str().unwrap();
+    assert_eq!(view.entry_id, frozen_entry_id.as_bytes());
     assert_eq!(view.event_type, &b"policy_evaluation"[..]);
     assert_eq!(view.issued_at, None);
     assert_eq!(view.matched_rule, Some(&b"rule-7"[..]));
@@ -501,14 +504,14 @@ fn hand_authored_template_is_a_valid_canonical_entry() {
     assert_eq!(view.timestamp, T0.as_bytes());
 
     let full = hand_entry(
-        Some("escalate"),
+        Some("require_approval"),
         Some("2.1.0"),
         Some("did:user:cfo"),
         T0,
         "",
     );
     let view = parse_entry(&full).expect("string alternates must parse");
-    assert_eq!(view.policy_decision, Some(&b"escalate"[..]));
+    assert_eq!(view.policy_decision, Some(&b"require_approval"[..]));
     assert_eq!(view.policy_version, Some(&b"2.1.0"[..]));
     assert_eq!(view.approver_did, Some(&b"did:user:cfo"[..]));
 }
@@ -653,11 +656,13 @@ fn non_canonical_byte_forms_are_rejected() {
 // hand-authored predicate vectors (single-entry genesis chains)
 // ---------------------------------------------------------------------------
 
-/// S2.4: the decision vocabulary is exactly allow | deny | warn | escalate —
-/// anything else, including a case variant, is UnknownDecision.
+/// S2.4 (amended): the closed decision vocabulary is exactly
+/// allow | deny | warn | require_approval | log — anything else is
+/// UnknownDecision, including a case variant and the retired "escalate"
+/// value the earlier table listed but the engine never emitted.
 #[test]
 fn unknown_decision_is_rejected() {
-    for decision in ["maybe", "Allow"] {
+    for decision in ["maybe", "Allow", "escalate"] {
         let entry = hand_entry(Some(decision), Some(PUBLIC_VERSION), None, T0, "");
         assert_eq!(
             eval_one(&entry, PUBLIC_VERSION, T0_MICROS, T0_MICROS),
@@ -670,13 +675,14 @@ fn unknown_decision_is_rejected() {
     }
 }
 
-/// S4.3.1 (strengthened by adversarial review): escalate requires recorded
-/// approval evidence — approver_did must be non-null AND non-empty. A
+/// S2.4 + S4.3.1 (amended): require_approval is the approval-gated decision,
+/// and verifiers MUST reject require_approval entries without non-empty
+/// approver evidence — approver_did must be non-null AND non-empty. A
 /// whitespace-only body is still non-empty evidence: deeper DID syntax
 /// validation is deliberately the spec layer's job, not the guest's.
 #[test]
-fn escalate_requires_a_recorded_approver() {
-    let unapproved = hand_entry(Some("escalate"), Some(PUBLIC_VERSION), None, T0, "");
+fn require_approval_requires_a_recorded_approver() {
+    let unapproved = hand_entry(Some("require_approval"), Some(PUBLIC_VERSION), None, T0, "");
     assert_eq!(
         eval_one(&unapproved, PUBLIC_VERSION, T0_MICROS, T0_MICROS),
         Err(Violation::Entry {
@@ -687,7 +693,13 @@ fn escalate_requires_a_recorded_approver() {
     );
 
     // Present in the byte image, but an empty body is still no evidence.
-    let empty_approver = hand_entry(Some("escalate"), Some(PUBLIC_VERSION), Some(""), T0, "");
+    let empty_approver = hand_entry(
+        Some("require_approval"),
+        Some(PUBLIC_VERSION),
+        Some(""),
+        T0,
+        "",
+    );
     assert_eq!(
         eval_one(&empty_approver, PUBLIC_VERSION, T0_MICROS, T0_MICROS),
         Err(Violation::Entry {
@@ -698,7 +710,13 @@ fn escalate_requires_a_recorded_approver() {
     );
 
     // One space is non-empty: identity syntax is out of the guest's scope.
-    let space_approver = hand_entry(Some("escalate"), Some(PUBLIC_VERSION), Some(" "), T0, "");
+    let space_approver = hand_entry(
+        Some("require_approval"),
+        Some(PUBLIC_VERSION),
+        Some(" "),
+        T0,
+        "",
+    );
     assert_eq!(
         eval_one(&space_approver, PUBLIC_VERSION, T0_MICROS, T0_MICROS),
         Ok(()),
@@ -706,7 +724,7 @@ fn escalate_requires_a_recorded_approver() {
     );
 
     let approved = hand_entry(
-        Some("escalate"),
+        Some("require_approval"),
         Some(PUBLIC_VERSION),
         Some("did:user:cfo"),
         T0,
@@ -718,17 +736,21 @@ fn escalate_requires_a_recorded_approver() {
     );
 }
 
-/// S4.3.1: any non-null decision must carry a policy_version.
+/// S4.3.1: any non-null decision must carry a policy_version — including
+/// "log", which is compliant but still decision-bearing.
 #[test]
 fn decision_without_policy_version_is_rejected() {
-    let entry = hand_entry(Some("allow"), None, None, T0, "");
-    assert_eq!(
-        eval_one(&entry, PUBLIC_VERSION, T0_MICROS, T0_MICROS),
-        Err(Violation::Entry {
-            index: 0,
-            kind: EntryViolation::MissingPolicyVersion,
-        })
-    );
+    for decision in ["allow", "log"] {
+        let entry = hand_entry(Some(decision), None, None, T0, "");
+        assert_eq!(
+            eval_one(&entry, PUBLIC_VERSION, T0_MICROS, T0_MICROS),
+            Err(Violation::Entry {
+                index: 0,
+                kind: EntryViolation::MissingPolicyVersion,
+            }),
+            "decision {decision:?}"
+        );
+    }
 }
 
 /// S4.3.1 (no-downgrade): the recorded policy_version must byte-equal the
@@ -756,10 +778,11 @@ fn null_decision_makes_no_version_claim() {
     );
 }
 
-/// S2.4: deny and warn are compliant records — a proof over denials passes.
+/// S2.4 (amended): deny, warn and log are compliant records — a proof over
+/// denials passes, and log passes with a matching policy_version.
 #[test]
-fn deny_and_warn_are_compliant_records() {
-    for decision in ["deny", "warn"] {
+fn deny_warn_and_log_are_compliant_records() {
+    for decision in ["deny", "warn", "log"] {
         let entry = hand_entry(Some(decision), Some(PUBLIC_VERSION), None, T0, "");
         assert_eq!(
             eval_one(&entry, PUBLIC_VERSION, T0_MICROS, T0_MICROS),
