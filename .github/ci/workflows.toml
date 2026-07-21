@@ -141,6 +141,9 @@ name = "zk-ci"
 output = ".github/workflows/zk-ci.yml"
 pull_request_paths = [
   "agent-governance-zk/**",
+  # The zk-core fixture tests replay this cross-language Merkle contract
+  # file from the Python tree; a vectors change must re-run them.
+  "agent-governance-python/agent-mesh/tests/snapshots/merkle_golden_vectors.json",
   ".github/ci/**",
   ".github/workflows/zk-ci.yml",
   "scripts/ci/generate_workflows.py",

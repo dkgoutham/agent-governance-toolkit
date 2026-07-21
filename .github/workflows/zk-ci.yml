@@ -12,6 +12,7 @@ on:
   pull_request:
     paths:
       - 'agent-governance-zk/**'
+      - 'agent-governance-python/agent-mesh/tests/snapshots/merkle_golden_vectors.json'
       - '.github/ci/**'
       - '.github/workflows/zk-ci.yml'
       - 'scripts/ci/generate_workflows.py'
