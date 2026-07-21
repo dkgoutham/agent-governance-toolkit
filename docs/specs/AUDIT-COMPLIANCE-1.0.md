@@ -104,9 +104,9 @@ and only when, they appear in ALL CAPITALS, as shown here.
 |---------|-------------|
 | **allow** | The requested action is permitted by all evaluated policies. |
 | **deny** | The requested action is blocked by one or more policies. |
-| **warn** | The action is permitted but flagged for review. |
+| **warn** | The action matched a warn rule and is flagged for review. |
 | **require_approval** | The action requires human approval before proceeding. |
-| **log** | The action is permitted and recorded without a review flag. |
+| **log** | The action matched a log rule and is recorded without a review flag. |
 
 These five values are the Agent Mesh policy engine's decision vocabulary
 (`PolicyDecision.action`) and the closed value domain of the audit entry's
@@ -120,6 +120,19 @@ it. Agent OS advisory verdicts and the event-kind severity mappings (§17)
 retain `escalate`/`ESCALATION_REQUESTED` as that layer's terms for the same
 concept; those schemas are distinct from this field. (The event-kind
 severity mappings live in Appendix B.1.)
+
+Two boundaries verifiers MUST respect when reading these values:
+
+- They describe the recorded decision, never an execution guarantee.
+  Whether a `warn` or `log` decision permits execution is an
+  enforcement-layer property — the current engine executes only `allow`
+  decisions and authorized `require_approval` flows — so permission
+  semantics MUST NOT be inferred from a decision value alone.
+- The closed domain governs the Agent Mesh policy engine's writers. The
+  legacy Agent OS v4 policy evaluator writes its own vocabulary (`audit`,
+  `block`) into this field through the MAF adapter; those records are
+  outside the domain, fail closed under a conforming verifier, and remain
+  a known non-conforming writer until that path migrates.
 
 ---
 
@@ -277,10 +290,22 @@ version, argument digest, or execution latency.
 - `policy_decision`, when non-null, MUST carry the §2.4 vocabulary verbatim;
   writers MUST NOT translate or alias engine decisions at the audit boundary,
   and verifiers and proof predicates MUST reject values outside that domain.
-- A `require_approval` entry whose approval resolved MUST carry the approving
-  principal in `approver_did` (a non-empty string) on the same entry, and
-  SHOULD set `issued_at` to the authorization time. Compliance predicates
-  reject `require_approval` entries without non-empty approver evidence.
+- A `require_approval` entry records an approval-gated action that was
+  **authorized**: it MUST carry the approving principal in `approver_did` (a
+  non-empty string) on the same entry, and SHOULD set `issued_at` to the
+  authorization time. Compliance predicates reject `require_approval`
+  entries without non-empty approver evidence.
+- A gated action whose approval was rejected — or could not be resolved at
+  all — MUST be recorded with the resolved decision `deny`: the gate's
+  denial is the enforcement outcome, and a denial is a compliant record.
+  The gate context stays in the `approval_decision` event and entry data.
+  This is resolution, not the prohibited aliasing: the no-translation rule
+  bars renaming a decision value, not recording the final decision of the
+  approval pipeline.
+- Decisions produced outside versioned YAML policy documents (the authority
+  resolver, Rego, and Cedar paths) carry no `policy_version` and are
+  therefore outside the version-binding claim until those layers gain a
+  version concept; they fail closed under a version-binding predicate.
 
 The v1.1 field set is deliberately bounded to the decision and approval fields.
 `target_did`, `trace_id`, `session_id`, `sandbox_id`, `environment`, and
