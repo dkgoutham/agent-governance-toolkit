@@ -101,14 +101,16 @@ impl<'a> Witness<'a> {
 ///
 /// `checked_add` matters: on the 32-bit guest target a hostile length prefix
 /// near `u32::MAX` would otherwise wrap `pos + n` and alias earlier bytes.
-fn take<'a>(blob: &'a [u8], pos: &mut usize, n: usize) -> Option<&'a [u8]> {
+///
+/// Shared with [`crate::journal`], the other strict framing in this crate.
+pub(crate) fn take<'a>(blob: &'a [u8], pos: &mut usize, n: usize) -> Option<&'a [u8]> {
     let end = pos.checked_add(n)?;
     let slice = blob.get(*pos..end)?;
     *pos = end;
     Some(slice)
 }
 
-fn take_array<const N: usize>(blob: &[u8], pos: &mut usize) -> Option<[u8; N]> {
+pub(crate) fn take_array<const N: usize>(blob: &[u8], pos: &mut usize) -> Option<[u8; N]> {
     take(blob, pos, N).map(|s| s.try_into().expect("take returned exactly N bytes"))
 }
 

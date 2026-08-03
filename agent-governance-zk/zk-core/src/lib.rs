@@ -33,6 +33,7 @@
 #![warn(clippy::suspicious, clippy::complexity, clippy::perf, missing_docs)]
 
 pub mod hash;
+pub mod journal;
 pub mod merkle;
 pub mod predicate;
 pub mod scan;
