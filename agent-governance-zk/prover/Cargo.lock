@@ -3549,6 +3549,20 @@ dependencies = [
  "serde_json",
  "zk-core",
  "zk-methods",
+ "zk-verifier",
+]
+
+[[package]]
+name = "zk-verifier"
+version = "5.0.0"
+dependencies = [
+ "base64",
+ "bincode",
+ "risc0-zkp",
+ "risc0-zkvm",
+ "serde",
+ "serde_json",
+ "zk-core",
 ]
 
 [[package]]

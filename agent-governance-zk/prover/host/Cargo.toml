@@ -19,6 +19,12 @@ serde_json = "1"
 base64 = "0.22"
 bincode = "1"
 
+[dev-dependencies]
+# The PR 3 standalone verifier, pulled in only to close the loop in tests:
+# a bundle proved here must verify there, and the verifier's compiled-in
+# pinned image id must equal this build's guest id.
+zk-verifier = { path = "../../zk-verifier" }
+
 [[bin]]
 name = "zk-prover"
 path = "src/main.rs"
