@@ -52,3 +52,35 @@ jobs:
         run: |
           rustup toolchain install 1.88.0 --profile minimal --no-self-update
           cargo +1.88.0 check --workspace
+
+  prover:
+    name: Prover build and test (zkVM toolchain)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: agent-governance-zk/prover
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8 # stable
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
+      - name: Install the RISC Zero toolchain
+        run: |
+          cargo install rzup --locked --version 0.5.0
+          rzup install --verbose rust 1.88.0
+          rzup install --verbose cpp 2024.1.5
+          rzup install --verbose r0vm 3.0.6
+          r0vm --version
+      - name: Format
+        run: |
+          cargo fmt --all -- --check
+          cargo fmt --manifest-path methods/guest/Cargo.toml -- --check
+      - name: Clippy
+        run: |
+          RISC0_SKIP_BUILD=1 cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Test (includes one full prove and verify round trip)
+        run: |
+          cargo test --workspace --locked

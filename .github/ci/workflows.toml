@@ -170,3 +170,36 @@ run = """
 rustup toolchain install 1.88.0 --profile minimal --no-self-update
 cargo +1.88.0 check --workspace
 """
+
+# Separate job for the zkVM prover workspace: it needs the RISC Zero guest
+# toolchain (rzup-managed Rust 1.88 + r0vm), so a prover-toolchain failure
+# must never block the stable zk-core job above or the PR 3 verifier.
+[[workflow.job]]
+id = "prover"
+name = "Prover build and test (zkVM toolchain)"
+toolchains = ["rust"]
+working_directory = "agent-governance-zk/prover"
+[[workflow.job.step]]
+name = "Install the RISC Zero toolchain"
+run = """
+cargo install rzup --locked --version 0.5.0
+rzup install --verbose rust 1.88.0
+rzup install --verbose cpp 2024.1.5
+rzup install --verbose r0vm 3.0.6
+r0vm --version
+"""
+[[workflow.job.step]]
+name = "Format"
+run = """
+cargo fmt --all -- --check
+cargo fmt --manifest-path methods/guest/Cargo.toml -- --check
+"""
+[[workflow.job.step]]
+name = "Clippy"
+# RISC0_SKIP_BUILD: clippy's rustc wrapper leaks into the risc0-build child
+# cargo and breaks the guest cross-build; linting host code needs only the
+# stub methods. The real guest builds in the test step.
+run = "RISC0_SKIP_BUILD=1 cargo clippy --workspace --all-targets --locked -- -D warnings"
+[[workflow.job.step]]
+name = "Test (includes one full prove and verify round trip)"
+run = "cargo test --workspace --locked"
