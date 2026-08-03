@@ -1,0 +1,24 @@
+# Copyright (c) Microsoft Corporation.
+# Licensed under the MIT License.
+[package]
+name = "zk-prover"
+description = "Host prover for the AGT zk-attested compliance proof: runs the zkVM guest and emits a proof bundle"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+risc0-zkvm = { workspace = true }
+zk-core = { workspace = true }
+zk-methods = { workspace = true }
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+bincode = "1"
+
+[[bin]]
+name = "zk-prover"
+path = "src/main.rs"
