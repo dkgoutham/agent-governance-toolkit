@@ -3,6 +3,9 @@
 [package]
 name = "zk-guest"
 description = "RISC Zero guest running the zk-core compliance predicate (ADR 0033)"
+# Literal because this crate is its own workspace root (risc0-build needs
+# that); scripts/sync-version.py does not manage it. Never published — the
+# guest ships as an embedded ELF, identified by image id, not version.
 version = "5.0.0"
 edition = "2021"
 license = "MIT"

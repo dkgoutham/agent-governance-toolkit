@@ -318,6 +318,8 @@ def main() -> int:
     rust_roots = (
         REPO_ROOT / "agent-governance-rust" / "Cargo.toml",
         REPO_ROOT / "agent-governance-zk" / "Cargo.toml",
+        # The zkVM prover is its own workspace, excluded from the one above.
+        REPO_ROOT / "agent-governance-zk" / "prover" / "Cargo.toml",
     )
     for rust_root in rust_roots:
         if rust_root.exists():
