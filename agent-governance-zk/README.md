@@ -20,11 +20,15 @@ executes inside the proof and that the standalone verifier reuses outside it.
 
 | Crate | Contents |
 |-------|----------|
-| `zk-core` | Witness framing, canonical audit-entry scanner, entry hash and chain linkage, spec §9.3 Merkle root, and the compliance predicate — as pure functions with no zkVM dependency. |
+| `zk-core` | Witness framing, public-input journal codec, canonical audit-entry scanner, entry hash and chain linkage, spec §9.3 Merkle root, and the compliance predicate — as pure functions with no zkVM dependency. |
 
 `zk-core`'s sole dependency is the `sha2` crate. The PR 2 guest swaps it for
 RISC Zero's accelerated SHA-256 precompile via a `[patch]`, which only works
 because all hashing in this workspace goes through `sha2`.
+
+The zkVM guest and host prover live in [`prover/`](prover/README.md) — a
+separate workspace, excluded from this one, so the RISC Zero toolchain is
+never required to build or test the stable crates.
 
 ## The soundness rule
 
