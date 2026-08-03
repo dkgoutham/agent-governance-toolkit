@@ -47,4 +47,22 @@ jobs:
           # LicenseRef-bad-mitapache-2.0. The crate is in fact dual-licensed
           # MIT OR Apache-2.0 (both allowed above), so allow it by package
           # rather than encoding the malformed identifier in allow-licenses.
-          allow-dependencies-licenses: pkg:cargo/futures-timer
+          #
+          # The agent-governance-zk prover lockfiles (RISC Zero dependency
+          # tree) bring 23 more crates with the same malformed slash form —
+          # "MIT/Apache-2.0" (or "Apache-2.0 / MIT" for fnv). Every one is in
+          # fact dual-licensed MIT OR Apache-2.0 (both allowed above); the
+          # full per-crate audit is docs/dependency-audits/
+          # 2026-08-03-zk-prover-risc0-toolchain.md.
+          allow-dependencies-licenses: >
+            pkg:cargo/futures-timer,
+            pkg:cargo/android_system_properties, pkg:cargo/ark-crypto-primitives,
+            pkg:cargo/ark-crypto-primitives-macros, pkg:cargo/ark-groth16,
+            pkg:cargo/ark-r1cs-std, pkg:cargo/ark-relations, pkg:cargo/ark-snark,
+            pkg:cargo/ark-std, pkg:cargo/arraydeque, pkg:cargo/bitflags,
+            pkg:cargo/bs58, pkg:cargo/derivative, pkg:cargo/downcast-rs,
+            pkg:cargo/elf, pkg:cargo/fnv, pkg:cargo/foreign-types,
+            pkg:cargo/foreign-types-macros, pkg:cargo/foreign-types-shared,
+            pkg:cargo/ident_case, pkg:cargo/num-bigint-dig,
+            pkg:cargo/proc-macro2-diagnostics, pkg:cargo/serde_urlencoded,
+            pkg:cargo/version_check
