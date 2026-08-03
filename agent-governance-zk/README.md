@@ -21,10 +21,16 @@ executes inside the proof and that the standalone verifier reuses outside it.
 | Crate | Contents |
 |-------|----------|
 | `zk-core` | Witness framing, public-input journal codec, canonical audit-entry scanner, entry hash and chain linkage, spec §9.3 Merkle root, and the compliance predicate — as pure functions with no zkVM dependency. |
+| `zk-verifier` | The standalone offline verifier and its `verify` CLI: checks a proof bundle's receipt against a pinned image id held out-of-band and reports only journal-derived public inputs. Uses `risc0-zkvm`'s verification path (`default-features = false`), which builds on plain stable Rust with no zkVM toolchain. |
 
 `zk-core`'s sole dependency is the `sha2` crate. The PR 2 guest swaps it for
 RISC Zero's accelerated SHA-256 precompile via a `[patch]`, which only works
 because all hashing in this workspace goes through `sha2`.
+
+The workspace lockfile pins `ruint` 1.15.0 and `enum-ordinalize(-derive)`
+4.3.2 — the same two MSRV traps the guest lockfile documents — so the
+`rust-version = "1.88"` ceiling check keeps passing; re-pin after a
+toolchain bump, not before.
 
 The zkVM guest and host prover live in [`prover/`](prover/README.md) — a
 separate workspace, excluded from this one, so the RISC Zero toolchain is
