@@ -162,14 +162,25 @@ run = "cargo fmt --all -- --check"
 name = "Clippy"
 run = "cargo clippy --workspace --all-targets -- -D warnings"
 [[workflow.job.step]]
+# --locked: the workspace lockfile pins ruint 1.15.0 and
+# enum-ordinalize(-derive) 4.3.2 below their latest (their newer releases
+# raise MSRV past the 1.88 ceiling), so a silent re-resolution here would
+# break the ceiling check while pointing at the wrong culprit.
 name = "Test"
-run = "cargo test --workspace"
+run = "cargo test --workspace --locked"
 [[workflow.job.step]]
 name = "Check the rust 1.88 guest-toolchain ceiling"
 run = """
 rustup toolchain install 1.88.0 --profile minimal --no-self-update
-cargo +1.88.0 check --workspace
+cargo +1.88.0 check --workspace --locked
 """
+[[workflow.job.step]]
+# The shipped auditor path, exercised as shipped: the verify CLI over the
+# frozen honest bundle, on a runner that has no rzup, r0vm, or guest
+# toolchain installed. This step failing while `Test` passes means the
+# binary wiring broke, not the library.
+name = "Offline verify smoke (no zkVM toolchain)"
+run = "cargo run --release --locked -p zk-verifier -- verify zk-verifier/testdata/n5_decisions.bundle.json"
 
 # Separate job for the zkVM prover workspace: it needs the RISC Zero guest
 # toolchain (rzup-managed Rust 1.88 + r0vm), so a prover-toolchain failure

@@ -47,11 +47,14 @@ jobs:
           cargo clippy --workspace --all-targets -- -D warnings
       - name: Test
         run: |
-          cargo test --workspace
+          cargo test --workspace --locked
       - name: Check the rust 1.88 guest-toolchain ceiling
         run: |
           rustup toolchain install 1.88.0 --profile minimal --no-self-update
-          cargo +1.88.0 check --workspace
+          cargo +1.88.0 check --workspace --locked
+      - name: Offline verify smoke (no zkVM toolchain)
+        run: |
+          cargo run --release --locked -p zk-verifier -- verify zk-verifier/testdata/n5_decisions.bundle.json
 
   prover:
     name: Prover build and test (zkVM toolchain)
