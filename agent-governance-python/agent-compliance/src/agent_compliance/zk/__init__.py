@@ -20,3 +20,10 @@ Serialization authority is deliberately split and single-sourced:
 package works without it, and only the functions that take live audit
 objects need it installed.
 """
+
+from agent_compliance.zk.witness import (  # noqa: F401
+    PublicInputs,
+    build_witness,
+    derive_public_inputs,
+    timestamp_micros,
+)
