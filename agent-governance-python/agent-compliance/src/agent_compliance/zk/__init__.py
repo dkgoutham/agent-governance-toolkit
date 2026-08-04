@@ -33,8 +33,10 @@ from agent_compliance.zk.runner import (  # noqa: F401
     run_verifier,
 )
 from agent_compliance.zk.witness import (  # noqa: F401
+    NullPolicyVersionError,
     PublicInputs,
     build_witness,
     derive_public_inputs,
+    preflight_policy_check,
     timestamp_micros,
 )

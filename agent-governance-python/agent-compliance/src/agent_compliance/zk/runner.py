@@ -24,6 +24,7 @@ from agent_compliance.zk.witness import (
     build_witness,
     chain_entries,
     derive_public_inputs,
+    preflight_policy_check,
 )
 
 if TYPE_CHECKING:
@@ -204,7 +205,13 @@ def prove_log(
     Builds the witness from the chain's canonical entry bytes, derives the
     public inputs (see :func:`derive_public_inputs`), runs the prover, and
     writes the bundle to ``out_path``.
+
+    Raises:
+        NullPolicyVersionError: When decision-bearing entries carry no
+            policy_version — the fail-closed scope limit, diagnosed here
+            instead of surfacing as an opaque prover failure.
     """
     entries, _ = chain_entries(log)
+    preflight_policy_check(entries)
     public = derive_public_inputs(log, policy_version)
     return run_prover(build_witness(entries), public, out_path, config)

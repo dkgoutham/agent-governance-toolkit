@@ -65,6 +65,54 @@ def timestamp_micros(dt: datetime) -> int:
     return (dt - _EPOCH) // timedelta(microseconds=1)
 
 
+class NullPolicyVersionError(ValueError):
+    """The log has decision-bearing entries with no ``policy_version``.
+
+    The compliance predicate fails closed on such entries
+    (``MissingPolicyVersion`` in zk-core), so proving would end in an
+    opaque prover failure. This error carries the human diagnostic and the
+    scope limit instead.
+    """
+
+    def __init__(self, offending: list[tuple[int, "AuditEntry"]], total: int):
+        self.offending_indices = [i for i, _ in offending]
+        shown = ", ".join(
+            f"entry {i} ({e.entry_id}, event_type={e.event_type}, "
+            f"matched_rule={e.matched_rule})"
+            for i, e in offending[:3]
+        )
+        more = f", and {len(offending) - 3} more" if len(offending) > 3 else ""
+        super().__init__(
+            f"{len(offending)} of {total} entries record a policy_decision "
+            f"but a null policy_version: {shown}{more}. Null versions come "
+            "from policy paths that do not version decisions (the "
+            "Rego/Cedar adapters, authority checks, and evaluations with "
+            "no applicable policies). The zk compliance predicate fails "
+            "closed on decision-bearing entries without a bound "
+            "policy_version, so this log cannot be proven as-is: the "
+            "compliance proof covers the standard versioned policy path "
+            "only."
+        )
+
+
+def preflight_policy_check(entries: Sequence["AuditEntry"]) -> None:
+    """Reject logs the predicate would fail with an opaque prover error.
+
+    Raises:
+        NullPolicyVersionError: When any decision-bearing entry has a null
+            ``policy_version`` — the fail-closed scope limit of the
+            compliance proof, surfaced with a clear diagnostic before the
+            prover is ever invoked.
+    """
+    offending = [
+        (i, e)
+        for i, e in enumerate(entries)
+        if e.policy_decision is not None and e.policy_version is None
+    ]
+    if offending:
+        raise NullPolicyVersionError(offending, len(entries))
+
+
 @dataclass(frozen=True)
 class PublicInputs:
     """The public inputs of one proof (zk-core ``predicate.rs``)."""
