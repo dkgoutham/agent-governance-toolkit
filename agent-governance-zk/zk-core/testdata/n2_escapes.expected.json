@@ -1,0 +1,59 @@
+{
+  "description": "ensure_ascii escaping (unicode to \\uXXXX), short escapes, nested sorted data, a microsecond-zero timestamp, and a naive (offsetless) timestamp.",
+  "entries": [
+    {
+      "entry_hash": "bfbc8a5bffbb9cba033439c3612cfdbb8f18d2f238499bfeeba46705dae14164",
+      "fields": {
+        "action": "say \\\"hello\\\"\\nwith\\ttabs \\\\ backslash",
+        "agent_did": "did:agent:caf\\u00e9-M\\u00fcnchen",
+        "approver_did": null,
+        "arguments_hash": null,
+        "completed_at": null,
+        "data": "{\"a\": {\"nested\": \"c\\u00e9l\\u00e8bre\"}, \"b\": [1, 2.5, true, null]}",
+        "entry_id": "audit_86cdb9b6588d4178",
+        "event_type": "tool_invocation",
+        "issued_at": null,
+        "matched_rule": null,
+        "outcome": "success",
+        "policy_decision": null,
+        "policy_version": null,
+        "previous_hash": "",
+        "resource": "na\\u00efve-r\\u00e9sum\\u00e9",
+        "timestamp": "2026-07-20T10:01:00+00:00"
+      },
+      "len": 533,
+      "timestamp_micros": 1784541660000000
+    },
+    {
+      "entry_hash": "8451e0038a86f273155f4b6c0dee426d9885ad0a54c79456f5bb0bc52453aed8",
+      "fields": {
+        "action": "files.read",
+        "agent_did": "did:agent:plain",
+        "approver_did": null,
+        "arguments_hash": null,
+        "completed_at": null,
+        "data": "{}",
+        "entry_id": "audit_9da3169633934997",
+        "event_type": "tool_invocation",
+        "issued_at": null,
+        "matched_rule": null,
+        "outcome": "failure",
+        "policy_decision": null,
+        "policy_version": null,
+        "previous_hash": "bfbc8a5bffbb9cba033439c3612cfdbb8f18d2f238499bfeeba46705dae14164",
+        "resource": null,
+        "timestamp": "2026-07-20T10:02:03.456789"
+      },
+      "len": 465,
+      "timestamp_micros": 1784541723456789
+    }
+  ],
+  "entry_count": 2,
+  "policy_version": "2.1.0",
+  "predicate": "pass",
+  "root": "9e6a7a911e3d364a77b2cfe82a786b518eb206055d49bf862fff72ae2904273f",
+  "window": {
+    "end_micros": 1784541723456789,
+    "start_micros": 1784541660000000
+  }
+}

@@ -1,5 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
 """
 Audit Log
 
@@ -72,8 +70,8 @@ class AuditEntry(BaseModel):
             "issued for execution (e.g., approval granted, tool call decided). "
             "When paired with ``completed_at``, enables third-party verifiers to "
             "compute action latency and distinguish decision time from outcome "
-            "time. NOT part of the canonical entry hash in spec v1.0; v1.1 will "
-            "extend MerkleAuditChain coverage. See spec §4.3.1."
+            "time. Bound by the canonical entry hash as of spec v1.1. "
+            "See spec §4.3.1."
         ),
     )
     completed_at: datetime | None = Field(
@@ -83,8 +81,8 @@ class AuditEntry(BaseModel):
             "recorded. When ``issued_at`` and ``completed_at`` are both set, "
             "their difference is the verifiable execution latency. The existing "
             "``timestamp`` field continues to mark entry creation time and is "
-            "unaffected. NOT part of the canonical entry hash in spec v1.0; "
-            "v1.1 will extend MerkleAuditChain coverage. See spec §4.3.1."
+            "unaffected. Bound by the canonical entry hash as of spec v1.1. "
+            "See spec §4.3.1."
         ),
     )
 
@@ -97,9 +95,8 @@ class AuditEntry(BaseModel):
         description=(
             "SHA-256 hash (hex, lowercase) of the canonical-JSON serialization of "
             "the action arguments. Defends downstream verifiers against silent "
-            "mutation of recorded arguments. NOT part of the canonical entry hash "
-            "in spec v1.0; v1.1 will extend MerkleAuditChain coverage. "
-            "See spec §4.3.1."
+            "mutation of recorded arguments. Bound by the canonical entry hash "
+            "as of spec v1.1. See spec §4.3.1."
         ),
     )
 
@@ -111,9 +108,8 @@ class AuditEntry(BaseModel):
         description=(
             "DID of the principal whose approval authorized this action. Surfaces "
             "approval-chain identity in the audit row itself (independent of the "
-            "workflow approval subsystem). NOT part of the canonical entry hash "
-            "in spec v1.0; v1.1 will extend MerkleAuditChain coverage. "
-            "See spec §4.3.1."
+            "workflow approval subsystem). Bound by the canonical entry hash "
+            "as of spec v1.1. See spec §4.3.1."
         ),
     )
 
@@ -131,8 +127,8 @@ class AuditEntry(BaseModel):
         description=(
             "Version identifier of the policy bundle that produced this decision. "
             "Defends against silent policy downgrade (replaying old decisions under "
-            "a newer policy version). NOT part of the canonical entry hash in spec "
-            "v1.0; v1.1 will extend MerkleAuditChain coverage. See spec §4.3.1."
+            "a newer policy version). Bound by the canonical entry hash as of "
+            "spec v1.1. See spec §4.3.1."
         ),
     )
 
@@ -169,11 +165,20 @@ class AuditEntry(BaseModel):
         if self.compute_driver is None:
             self.compute_driver = os.environ.get("OPENSHELL_COMPUTE_DRIVER") or None
 
-    def compute_hash(self) -> str:
-        """Compute the SHA-256 hash of this entry's canonical fields.
+    def canonical_bytes(self) -> bytes:
+        """Serialize this entry to its canonical v1.1 byte form (spec §4.4).
+
+        These are the exact bytes ``compute_hash`` digests, exposed so
+        downstream consumers that need the hash *preimage* — the zk witness
+        builder in agent-compliance — reuse this serialization instead of
+        reimplementing it. There must never be a second implementation of
+        this byte form in Python: any byte divergence between an emitted
+        preimage and this method silently breaks hash verification and every
+        proof built over the Merkle root.
 
         Returns:
-            Hex-encoded SHA-256 digest.
+            The canonical JSON serialization, UTF-8 encoded (ASCII by
+            construction, since ``json.dumps`` escapes non-ASCII).
         """
         data = {
             "entry_id": self.entry_id,
@@ -185,9 +190,40 @@ class AuditEntry(BaseModel):
             "data": self.data,
             "outcome": self.outcome,
             "previous_hash": self.previous_hash,
+            # v1.1: bind decision and approval fields (spec §4.3.1). Datetimes
+            # follow the same isoformat convention as ``timestamp``; ``None``
+            # serializes to JSON null.
+            "policy_decision": self.policy_decision,
+            "matched_rule": self.matched_rule,
+            "arguments_hash": self.arguments_hash,
+            "approver_did": self.approver_did,
+            "policy_version": self.policy_version,
+            "issued_at": self.issued_at.isoformat() if self.issued_at is not None else None,
+            "completed_at": self.completed_at.isoformat() if self.completed_at is not None else None,
         }
-        canonical = json.dumps(data, sort_keys=True)
-        return hashlib.sha256(canonical.encode()).hexdigest()
+        return json.dumps(data, sort_keys=True).encode()
+
+    def compute_hash(self) -> str:
+        """Compute the SHA-256 hash of this entry's canonical fields.
+
+        Spec v1.1 (AUDIT-COMPLIANCE-1.0.md §4.3.1): the canonical hash binds the decision
+        and approval fields (``policy_decision``, ``matched_rule``,
+        ``arguments_hash``, ``approver_did``, ``policy_version``, ``issued_at``,
+        ``completed_at``) in addition to the original nine. A proof over the
+        Merkle root can only constrain fields this hash binds, so covering them
+        is a prerequisite for attesting policy decisions or approvals.
+
+        This is a breaking change to the byte form: an ``entry_hash`` computed
+        under the v1.0 nine-field schema no longer verifies here, and there is
+        no version selector to fall back on. That is deliberate — an old-schema
+        entry is detected by verification *failure*, never by a version marker
+        an attacker could downgrade to unbind the extra fields. See the v1.0 →
+        v1.1 migration note in the spec.
+
+        Returns:
+            Hex-encoded SHA-256 digest of :meth:`canonical_bytes`.
+        """
+        return hashlib.sha256(self.canonical_bytes()).hexdigest()
 
     def verify_hash(self) -> bool:
         """Verify that this entry's stored hash matches a fresh computation.
@@ -265,6 +301,30 @@ class MerkleNode(BaseModel):
 ChainNode = MerkleNode
 
 
+# Value of an absent leaf in the Merkle tree (spec §9.3).
+_EMPTY_LEAF = "0" * 64
+
+
+def _empty_subtree_hash(level: int) -> str:
+    """Hash of an all-empty subtree rooted ``level`` steps above the leaves.
+
+    Level 0 is an absent leaf (:data:`_EMPTY_LEAF`); every level above it is the
+    hash of two empty subtrees of the level below. Padding must use the value for
+    the level it sits at: spec §9.3 admits no internal node that is not
+    ``SHA-256(left || right)``, so :data:`_EMPTY_LEAF` is correct only at level 0.
+
+    Args:
+        level: Height above the leaf level.
+
+    Returns:
+        Hex-encoded SHA-256 digest of the empty subtree at ``level``.
+    """
+    node = _EMPTY_LEAF
+    for _ in range(level):
+        node = hashlib.sha256((node + node).encode()).hexdigest()
+    return node
+
+
 class MerkleAuditChain:
     """
     Merkle tree for efficient audit verification.
@@ -308,21 +368,30 @@ class MerkleAuditChain:
         # Check if we need to expand the tree capacity
         capacity = len(self._tree[0])
         if n > capacity:
-            # Double capacity: pad leaves with empty nodes, add new tree level
-            for level_idx in range(len(self._tree)):
-                self._tree[level_idx].extend(
-                    [MerkleNode(hash="0" * 64) for _ in range(len(self._tree[level_idx]))]
-                )
-            # Add new root level
+            # Double capacity: pad each level with that level's empty subtree,
+            # then add a new tree level above the old root.
+            for level_idx, level in enumerate(self._tree):
+                pad = _empty_subtree_hash(level_idx)
+                level.extend([MerkleNode(hash=pad) for _ in range(len(level))])
+
+            # Add new root level. The old root gains an empty sibling subtree of
+            # equal height, and the new level is padded one height above that.
+            # Both slots are recomputed by the update path below before anything
+            # reads them; they are set correctly here so that a read is right
+            # rather than merely unreachable. Port against spec §9.3 and the
+            # golden vectors, not against this block.
             old_root = self._tree[-1][0]
-            empty_node = MerkleNode(hash="0" * 64)
-            combined = old_root.hash + empty_node.hash
+            old_root_level = len(self._tree) - 1
+            sibling = _empty_subtree_hash(old_root_level)
+            combined = old_root.hash + sibling
             new_root = MerkleNode(
                 hash=hashlib.sha256(combined.encode()).hexdigest(),
                 left_child=old_root.hash,
-                right_child=empty_node.hash,
+                right_child=sibling,
             )
-            self._tree.append([new_root, MerkleNode(hash="0" * 64)])
+            self._tree.append(
+                [new_root, MerkleNode(hash=_empty_subtree_hash(old_root_level + 1))]
+            )
 
         # Place new leaf
         leaf_idx = n - 1
@@ -351,7 +420,16 @@ class MerkleAuditChain:
         self._root_hash = self._tree[-1][0].hash if self._tree else None
 
     def _rebuild_tree(self) -> None:
-        """Rebuild Merkle tree from entries (full rebuild, used for verification)."""
+        """Rebuild the whole Merkle tree from :attr:`_entries`.
+
+        The batch form of the spec §9.3 construction that :meth:`add_entry` builds
+        incrementally. Both MUST produce the same root for the same entries, which
+        ``tests/test_merkle_construction.py`` pins for n=1..64.
+
+        Has no production callers; it is exercised only by that test. Port against
+        spec §9.3 and ``tests/snapshots/merkle_golden_vectors.json``, which are the
+        normative contract — not against this function.
+        """
         if not self._entries:
             self._tree = []
             self._root_hash = None
@@ -368,7 +446,7 @@ class MerkleAuditChain:
 
         # Pad to power of 2
         while len(leaves) & (len(leaves) - 1) != 0:
-            leaves.append(MerkleNode(hash="0" * 64, is_leaf=True))
+            leaves.append(MerkleNode(hash=_EMPTY_LEAF, is_leaf=True))
 
         self._tree = [leaves]
 

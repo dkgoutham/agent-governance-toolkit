@@ -11,6 +11,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **BREAKING: Canonical audit entry hash now covers decision and approval fields.** `AuditEntry.compute_hash()` bound nine fields; `policy_decision`, `matched_rule`, `arguments_hash`, `approver_did`, `policy_version`, `issued_at`, and `completed_at` sat outside it, so a proof over the Merkle root — or any verifier trusting `entry_hash` — could not constrain them, and a party could mutate them without invalidating the hash. The hash now binds all sixteen fields (spec AUDIT-COMPLIANCE v1.1 §4.3.1/§4.4). This is a prerequisite for zero-knowledge compliance proofs, which can only constrain fields the root binds.
+
+  **Impact.** The canonical byte form changed, so `entry_hash` values differ from v1.0 for every entry. An `entry_hash` computed under the v1.0 schema no longer passes `verify_hash()`/`verify_chain()` under this version; a legacy entry is detected by verification *failure*, not by a version marker. Consumers holding v1.0 logs that must stay verifiable pin the v1.0 revision of the spec and verify against the nine-field form; do not feed a v1.0 log to a v1.1 verifier and read the failure as tampering. AGT is public preview and nothing in the toolkit re-derives a stored hash, so no live verification path regresses. The env-context fields (`sandbox_id`, `environment`, `compute_driver`, `trace_id`, `session_id`, `target_did`) remain outside the hash. The Merkle golden vectors use synthetic leaves and are unaffected.
+
+  **No downgrade surface.** The hash schema version is deliberately *not* a per-entry field: there is no schema-version selector and no dual verification path, so an attacker cannot set a version marker back to v1.0 to unbind the extra fields. A downstream artifact that must record which schema a proof was produced under (e.g. a ZK proof bundle) carries that version itself.
+
+### Fixed
+
+- **BREAKING: Merkle audit chain root values change for most entry counts.** `MerkleAuditChain.add_entry()` padded every level of the tree with the raw `"0" * 64` node. That value is the correct padding only at the leaf level; at height `k` the empty subtree is `Z(k)`, where `Z(0) = "0" * 64` and `Z(k+1) = SHA-256(Z(k) || Z(k))`. A raw zero node above the leaf level is not the SHA-256 of its children, which spec §9.3 has always required, so the incremental tree was already non-conforming. `add_entry` now pads each level with that level's empty subtree hash and agrees with `_rebuild_tree` for every `n`.
+
+  **Impact.** Any chain whose entry count is neither a power of two nor one less than a power of two now reports a different `merkle_root` — 52 of the first 64 counts. The affected surfaces are the `merkle_root`/`chain_root` fields of `AuditLog.export()`, the `merkle_root` field of `AuditLog.get_proof()`, the `root_hash` in the audit service summary, and the TRACE runtime measurement derived from the root (ADR-0032). Entry-level integrity is unaffected: `entry_hash`, `previous_hash`, and `verify_chain()` do not involve the tree, and no canonical entry hash changed. Previously exported roots and TRACE measurements cannot be reproduced from their entries by this version; the entries themselves remain verifiable. Nothing in the toolkit recomputes a stored root, so no verification path regresses.
+
+  **Why this is a fix, not a break to avoid.** It repairs a capability the toolkit already claims to ship. ADR-0032 records that the Merkle chain tip is "independently derivable from the same `AuditEntry` list, making the TRACE record and the audit log mutually verifiable without a shared secret". That was false at those same 52 sizes. Inclusion proofs verified against the chain's own root but failed against a root recomputed from published entry hashes per §9.3 — self-consistently wrong, which is the worst shape for a tamper-evidence primitive, because it looks correct from the inside and only an external auditor sees the failure. `AuditLog.export()`'s `merkle_root` is now reproducible from the entries in the same payload; before this fix it was not. Roots are also about to become load-bearing for zero-knowledge compliance proofs, after which the construction is frozen permanently.
+
+  Spec §9.3 now pins the padding rule, the `n == 1` rule, and the hash input encoding, none of which it previously stated. Golden vectors for n=1..64 are frozen at `agent-governance-python/agent-mesh/tests/snapshots/merkle_golden_vectors.json` as the cross-language contract.
+
 ## [5.0.0] - 2026-06-25
 
 ### Changed

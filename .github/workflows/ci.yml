@@ -399,7 +399,19 @@ jobs:
           # listed explicitly. Adding a new package to the matrix without
           # updating this case will hard-fail rather than silently degrade.
           case "$PKG" in
-            agent-compliance|agent-runtime|agent-mcp-governance)
+            agent-compliance)
+              pip install --no-cache-dir -e .
+              # The agent_compliance.zk byte-fidelity suite pins the witness
+              # bytes to agent-mesh's canonical serialization — the
+              # load-bearing contract of the zk proof pipeline. Install
+              # agent-mesh (and agent-hypervisor, which its import chain
+              # needs) from this checkout, and make the suite's
+              # missing-agentmesh skip a hard failure so it can never
+              # silently stop running here.
+              pip install --no-cache-dir -e ../agent-mesh -e ../agent-hypervisor
+              echo "AGT_ZK_REQUIRE_AGENTMESH=1" >> "$GITHUB_ENV"
+              ;;
+            agent-runtime|agent-mcp-governance)
               pip install --no-cache-dir -e .
               ;;
             agent-os|agt-policies|agent-mesh|agent-hypervisor|agent-sre|agent-lightning|agent-primitives|agent-marketplace|agent-discovery|agent-rag-governance|agent-sandbox)

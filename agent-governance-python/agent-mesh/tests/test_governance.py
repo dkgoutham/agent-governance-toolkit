@@ -1,5 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
 """Tests for AgentMesh Governance module."""
 
 import pytest
@@ -257,11 +255,11 @@ class TestAudit:
 
 
 class TestAuditEntryExtensions:
-    """Tests for v1.0 additive audit fields: arguments_hash, approver_did, policy_version.
+    """Tests for audit fields: arguments_hash, approver_did, policy_version.
 
-    These fields are recorded but are NOT yet part of the canonical hash computed
-    by ``AuditEntry.compute_hash()``; spec v1.1 will extend ``MerkleAuditChain``
-    coverage. See ``docs/specs/AUDIT-COMPLIANCE-1.0.md`` §4.3.1.
+    As of spec v1.1 these fields ARE part of the canonical hash computed by
+    ``AuditEntry.compute_hash()`` (§4.3.1), so a proof over the Merkle root can
+    constrain them. See ``docs/specs/AUDIT-COMPLIANCE-1.0.md`` §4.3.1 (v1.1).
     """
 
     def test_audit_entry_accepts_arguments_hash(self):
@@ -329,13 +327,14 @@ class TestAuditEntryExtensions:
         assert entry.approver_did == "did:agentmesh:human-reviewer"
         assert entry.policy_version == "2026.04.01-abc1234"
 
-    def test_canonical_hash_unchanged_by_new_fields(self):
-        """Backward compat: new fields MUST NOT affect ``compute_hash()`` in v1.0.
+    def test_canonical_hash_covers_new_fields(self):
+        """v1.1: these fields ARE bound by ``compute_hash()``.
 
-        Spec §4.4 fixes the canonical hash field set. The v1.0 canonical form is
-        intentionally unchanged so that previously-persisted entries continue to
-        verify. Spec v1.1 will introduce hash coverage under an explicit
-        schema-version selector. See §4.3.1.
+        The v1.0 form left arguments_hash, approver_did and policy_version out of
+        the canonical hash, so a proof over the Merkle root could not constrain
+        them. Spec v1.1 (§4.3.1) binds them: setting any one changes the digest.
+        This is the breaking change; there is no version selector to fall back
+        to a v1.0 form. See ``docs/specs/AUDIT-COMPLIANCE-1.0.md`` §4.3.1 (v1.1).
         """
         from agentmesh.governance.audit import AuditEntry
 
@@ -360,9 +359,9 @@ class TestAuditEntryExtensions:
             policy_version="v2.1.0",
         )
 
-        assert extended.compute_hash() == baseline.compute_hash(), (
-            "v1.0 canonical hash form must not depend on additive fields; "
-            "see spec §4.3.1. Schema v1.1 will introduce hash coverage."
+        assert extended.compute_hash() != baseline.compute_hash(), (
+            "v1.1 canonical hash MUST bind arguments_hash, approver_did and "
+            "policy_version; see spec §4.3.1."
         )
 
     def test_cloudevent_serialization_includes_new_fields_when_set(self):
@@ -424,14 +423,13 @@ class TestAuditEntryExtensions:
 
 
 class TestAuditEntryTemporalExtensions:
-    """Tests for v1.0 additive temporal fields: issued_at, completed_at.
+    """Tests for temporal fields: issued_at, completed_at.
 
     These fields split the single ``timestamp`` into authorization-time
     (``issued_at``) and outcome-time (``completed_at``), enabling third-party
-    verifiers to compute execution latency. They are recorded but are NOT yet
-    part of the canonical hash computed by ``AuditEntry.compute_hash()``;
-    spec v1.1 will extend ``MerkleAuditChain`` coverage. See
-    ``docs/specs/AUDIT-COMPLIANCE-1.0.md`` §4.3.1.
+    verifiers to compute execution latency. As of spec v1.1 they ARE part of the
+    canonical hash computed by ``AuditEntry.compute_hash()``. See
+    ``docs/specs/AUDIT-COMPLIANCE-1.0.md`` §4.3.1 (v1.1).
     """
 
     def test_audit_entry_accepts_issued_at(self):
@@ -501,13 +499,13 @@ class TestAuditEntryTemporalExtensions:
         assert entry.issued_at == issued
         assert entry.completed_at == completed
 
-    def test_canonical_hash_unchanged_by_temporal_fields(self):
-        """Backward compat: temporal fields MUST NOT affect ``compute_hash()`` in v1.0.
+    def test_canonical_hash_covers_temporal_fields(self):
+        """v1.1: temporal fields ARE bound by ``compute_hash()``.
 
-        Spec §4.4 fixes the canonical hash field set. The v1.0 canonical form is
-        intentionally unchanged so that previously-persisted entries continue to
-        verify. Spec v1.1 will introduce hash coverage under an explicit
-        schema-version selector. See §4.3.1.
+        The v1.0 form left issued_at and completed_at out of the canonical hash.
+        Spec v1.1 (§4.3.1) binds them: setting either changes the digest, so a
+        proof over the Merkle root can constrain recorded execution latency.
+        See ``docs/specs/AUDIT-COMPLIANCE-1.0.md`` §4.3.1 (v1.1).
         """
         from agentmesh.governance.audit import AuditEntry
 
@@ -531,9 +529,9 @@ class TestAuditEntryTemporalExtensions:
             completed_at=datetime(2026, 5, 22, 12, 0, 5, tzinfo=timezone.utc),
         )
 
-        assert extended.compute_hash() == baseline.compute_hash(), (
-            "v1.0 canonical hash form must not depend on additive fields; "
-            "see spec §4.3.1. Schema v1.1 will introduce hash coverage."
+        assert extended.compute_hash() != baseline.compute_hash(), (
+            "v1.1 canonical hash MUST bind issued_at and completed_at; "
+            "see spec §4.3.1."
         )
 
     def test_cloudevent_serialization_includes_temporal_fields_when_set(self):

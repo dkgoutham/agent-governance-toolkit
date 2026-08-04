@@ -134,3 +134,83 @@ dotnet pack src/AgentControlSpecification.AutoGen/AgentControlSpecification.Auto
 dotnet pack src/AgentControlSpecification.SemanticKernel/AgentControlSpecification.SemanticKernel.csproj --configuration Release --no-build --output "$RUNNER_TEMP/acs-dotnet-pack"
 ls -la "$RUNNER_TEMP/acs-dotnet-pack"
 """
+
+[[workflow]]
+id = "zk-ci"
+name = "zk-ci"
+output = ".github/workflows/zk-ci.yml"
+pull_request_paths = [
+  "agent-governance-zk/**",
+  # The zk-core fixture tests replay this cross-language Merkle contract
+  # file from the Python tree; a vectors change must re-run them.
+  "agent-governance-python/agent-mesh/tests/snapshots/merkle_golden_vectors.json",
+  ".github/ci/**",
+  ".github/workflows/zk-ci.yml",
+  "scripts/ci/generate_workflows.py",
+]
+push_branches = ["main", "zk"]
+
+[[workflow.job]]
+id = "stable"
+name = "Stable build and test"
+toolchains = ["rust"]
+working_directory = "agent-governance-zk"
+[[workflow.job.step]]
+name = "Format"
+run = "cargo fmt --all -- --check"
+[[workflow.job.step]]
+name = "Clippy"
+run = "cargo clippy --workspace --all-targets -- -D warnings"
+[[workflow.job.step]]
+# --locked: the workspace lockfile pins ruint 1.15.0 and
+# enum-ordinalize(-derive) 4.3.2 below their latest (their newer releases
+# raise MSRV past the 1.88 ceiling), so a silent re-resolution here would
+# break the ceiling check while pointing at the wrong culprit.
+name = "Test"
+run = "cargo test --workspace --locked"
+[[workflow.job.step]]
+name = "Check the rust 1.88 guest-toolchain ceiling"
+run = """
+rustup toolchain install 1.88.0 --profile minimal --no-self-update
+cargo +1.88.0 check --workspace --locked
+"""
+[[workflow.job.step]]
+# The shipped auditor path, exercised as shipped: the verify CLI over the
+# frozen honest bundle, on a runner that has no rzup, r0vm, or guest
+# toolchain installed. This step failing while `Test` passes means the
+# binary wiring broke, not the library.
+name = "Offline verify smoke (no zkVM toolchain)"
+run = "cargo run --release --locked -p zk-verifier -- verify zk-verifier/testdata/n5_decisions.bundle.json"
+
+# Separate job for the zkVM prover workspace: it needs the RISC Zero guest
+# toolchain (rzup-managed Rust 1.88 + r0vm), so a prover-toolchain failure
+# must never block the stable zk-core job above or the verifier.
+[[workflow.job]]
+id = "prover"
+name = "Prover build and test (zkVM toolchain)"
+toolchains = ["rust"]
+working_directory = "agent-governance-zk/prover"
+[[workflow.job.step]]
+name = "Install the RISC Zero toolchain"
+run = """
+cargo install rzup --locked --version 0.5.0
+rzup install --verbose rust 1.88.0
+rzup install --verbose cpp 2024.1.5
+rzup install --verbose r0vm 3.0.6
+r0vm --version
+"""
+[[workflow.job.step]]
+name = "Format"
+run = """
+cargo fmt --all -- --check
+cargo fmt --manifest-path methods/guest/Cargo.toml -- --check
+"""
+[[workflow.job.step]]
+name = "Clippy"
+# RISC0_SKIP_BUILD: clippy's rustc wrapper leaks into the risc0-build child
+# cargo and breaks the guest cross-build; linting host code needs only the
+# stub methods. The real guest builds in the test step.
+run = "RISC0_SKIP_BUILD=1 cargo clippy --workspace --all-targets --locked -- -D warnings"
+[[workflow.job.step]]
+name = "Test (includes one full prove and verify round trip)"
+run = "cargo test --workspace --locked"

@@ -217,6 +217,7 @@ nav:
     - "Agent Lightning Fast-Path": specs/AGENT-LIGHTNING-FAST-PATH-1.0.md
     - "Framework Adapter Contract": specs/FRAMEWORK-ADAPTER-CONTRACT-1.0.md
     - "Audit & Compliance": specs/AUDIT-COMPLIANCE-1.0.md
+    - "ZK Compliance Proof": specs/ZK-COMPLIANCE-PROOF-1.0.md
   - Architecture Decisions:
     - Overview: adr/index.md
     - "ADR-0001: Ed25519 for Identity": adr/0001-use-ed25519-for-agent-identity.md

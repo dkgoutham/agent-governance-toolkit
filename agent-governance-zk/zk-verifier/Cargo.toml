@@ -1,0 +1,36 @@
+[package]
+name = "zk-verifier"
+description = "Standalone offline verifier for AGT zk-compliance proof bundles: pinned image id, journal-only trust"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+# default-features = false drops `client` (rzup, risc0-build, prost — the
+# toolchain-facing half) and `prove` (the proving circuits). What remains is
+# receipt verification, which builds on plain stable Rust: this crate must
+# stay buildable with no rzup, no r0vm, and no network.
+#
+# disable-dev-mode is load-bearing for soundness, not hygiene: without it,
+# a RISC0_DEV_MODE=1 environment variable makes InnerReceipt::Fake — zero
+# cryptographic content, any journal — verify successfully. With it, dev
+# mode can never activate and a set variable is a hard panic, so the trust
+# anchor cannot be downgraded by the environment it runs in.
+risc0-zkvm = { version = "=3.0.6", default-features = false, features = [
+    "std",
+    "disable-dev-mode",
+] }
+# Already in risc0-zkvm's verify tree; named directly only for its
+# `VerificationError` type, which risc0-zkvm does not re-export.
+risc0-zkp = { version = "=3.0.5", default-features = false, features = ["std"] }
+zk-core = { path = "../zk-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+bincode = "1"
+
+[dev-dependencies]
+serde_json = "1"
+base64 = "0.22"

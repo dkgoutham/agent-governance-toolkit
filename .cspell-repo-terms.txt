@@ -1,12 +1,26 @@
 AARM
+AGZJ
+arraydeque
 ATF
+atheris
+ENOEXEC
 AAIF
 abprs
 abspath
 agentrust
+binfmt
+bitflags
+borsh
 CBOR
 COSE
+CUDA
+groth
 isfile
+keccak
+MSRV
+ordinalize
+papercut
+prost
 reimplementation
 abstractmethod
 Acta
@@ -21,6 +35,7 @@ AgentMesh
 AgentOS
 agentveil
 AGTS
+AGZW
 aiohttp
 aioredis
 AKIA
@@ -221,6 +236,7 @@ healthz
 héllo
 helpdesk
 hexdigest
+Hinnant
 HKDF
 hkdf
 HMAC
@@ -377,6 +393,7 @@ pmcrepo
 popen
 popleft
 Portkey
+preimages
 prependpath
 Printf
 Println
@@ -422,12 +439,14 @@ returncode
 rfile
 rfind
 rglob
+risczero
 rmtree
 Rootfs
 rrdatas
 rsplit
 rstrip
 RUBYOPT
+ruint
 rustdecimal
 RUSTUP
 run_results
@@ -436,6 +455,7 @@ rustc
 rustup
 RustCrypto
 RustSec
+rzup
 Sandboxed
 sandboxing
 sandboxprovider
@@ -502,6 +522,7 @@ syscall
 syscalls
 SYSTEMROOT
 testclient
+testdata
 textwrap
 thiserror
 timedelta
@@ -520,6 +541,7 @@ uncallable
 keystore
 unconfigured
 Ungated
+unhashed
 unicodedata
 uninspectable
 unioned
@@ -561,6 +583,7 @@ websearch
 westus
 wfile
 windir
+wollac
 workflow
 workflows
 XACML
@@ -766,6 +789,8 @@ webpki
 mitapache
 dctx
 isoweekday
+zkos
+zkvm
 zoneinfo
 Authenticode
 Signtool

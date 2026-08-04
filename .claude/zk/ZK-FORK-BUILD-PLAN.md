@@ -11,7 +11,7 @@ These are the facts the plan is built on. Each was checked against the tree, and
 1. The Merkle root binds only nine fields. `AuditEntry.compute_hash()` (audit.py:178-188) covers `entry_id, timestamp, event_type, agent_did, action, resource, data, outcome, previous_hash`. It does not cover `policy_decision`, `matched_rule`, `approver_did`, `policy_version`, `arguments_hash`, `issued_at`, `completed_at`, `target_did`, `trace_id`, `session_id`. A proof over root R cannot constrain what R does not bind, so a prover can choose those fields freely. Computing a commitment over them inside the ZK layer is security theater, because the prover computes it over its own data.
 2. Spec 4.3.1 under-reports the gap. It names five unhashed fields but omits `policy_decision` and `matched_rule`, which `maf_adapter.py` populates on production paths.
 3. `outcome` is a single enum (`success | failure | denied | error`), so "denied and executed" is not representable and cannot be a proof claim.
-4. The Merkle tree has a live bug. `_rebuild_tree` has zero callers and disagrees with `add_entry` at n=5, 6 and 9 (reproduced by replicating both algorithms). On capacity doubling the incremental path pads intermediate levels with the raw `0`*64 node, while rebuild hashes empty pairs. The live root is the incremental one, and it is not a textbook Merkle tree.
+4. ~~The Merkle tree has a live bug.~~ **Fixed in PR A; see that section.** The incremental path padded every tree level with the raw `0`*64 node, which is the correct value only at the leaf level. It disagreed with `_rebuild_tree` at 52 of the first 64 entry counts — every `n` that is neither a power of two nor one less than one, not merely at n=5, 6 and 9 as earlier drafts of this plan claimed. PR A corrected `add_entry` to the padded-leaf construction that §9.3 already required, so the incremental and batch paths now agree for all `n`.
 5. Canonical JSON is not what the spec says. `json.dumps(data, sort_keys=True)` uses default separators, so the bytes contain spaces (`{"a": 1}`), non-ASCII escapes to `é`, and `timestamp.isoformat()` omits microseconds when zero. The spec text says "no whitespace". serde_json defaults differ on all three.
 6. No post-action hook exists. LIMITATIONS section 2 lists outcome attestation under "what we're building". Feature 2 has nothing to attach to until one is built.
 
@@ -23,7 +23,7 @@ Proofs over logs written under the current schema stay limited. They can claim c
 
 Rust never serializes JSON. Python emits the exact canonical bytes per entry; the witness carries those bytes; the guest hashes them and parses to read predicate fields. Parsing is safe, re-serializing is the landmine. This removes the Python/Rust serializer-compatibility problem entirely.
 
-Rust replicates `add_entry`, quirks included. The incremental construction is canonical because it is what produces live roots. A clean-room Merkle is wrong here.
+Rust implements the spec §9.3 construction, and the golden vectors are the contract. This reverses an earlier decision to replicate `add_entry` quirks and all, which PR A obsoleted by removing the quirk instead of enshrining it. The construction is now a standard padded-leaf Merkle tree, so a clean-room implementation from §9.3 is correct — provided it matches `tests/snapshots/merkle_golden_vectors.json` byte for byte. Read §9.3.1 before porting: nodes hash the two child hashes as 64-char hex **text** (a 128-byte input), not as 32 raw bytes each. That choice is invisible in the Python and is the likeliest way a port silently diverges.
 
 Fixtures are captured from Python, not hand-authored. The requirement is byte-compatibility with an existing implementation, and you cannot hand-author an implementation's quirks. Capture from the real code, review by hand, freeze as testdata. Hand-authored vectors still apply to genuinely new crypto (the predicate).
 
@@ -75,11 +75,23 @@ A, B and 8 are independent and can run in parallel with each other and with the 
 
 ## PR A: fix/merkle-rebuild-divergence
 
-Standalone bug fix. Ship regardless of the ZK outcome.
+Standalone bug fix. Ship regardless of the ZK outcome. Touches a crypto path: heightened review.
 
-1. `test(mesh): add regression test for incremental and rebuilt merkle roots`. Asserts equality for n=1..64. Fails today at 5, 6 and 9. Commit the failing test first so the fix is demonstrably load-bearing.
-2. `fix(mesh): remove unreachable _rebuild_tree`. Zero callers, and a wrong result is worse than no result. The test then pins `add_entry` as canonical. If a rebuild path is wanted later, it gets written against the pinned rule.
-3. `docs(specs): document the merkle padding rule`. The construction is not textbook and any second implementation needs the rule written down.
+Supersedes this plan's original PR A, which was self-contradictory (it asserted an equivalence test between two paths and then deleted one of them) and wrong on the merits. It proposed repairing `_rebuild_tree` to match `add_entry` and deleting it, which would have enshrined the raw-zero padding forever. Three findings inverted that:
+
+- The divergence is not an edge case. It hits 52 of the first 64 entry counts — every `n` except powers of two and powers of two minus one. Real audit logs are almost never those sizes.
+- The live code already violated §9.3, which requires every internal node to be `SHA-256(left || right)`. A raw `0`*64 node above the leaf level is the SHA-256 of nothing. So `add_entry` was the non-conforming path, and "the live root is canonical because production emits it" does not survive the spec text.
+- Inclusion proofs verified only against the chain's *own* root. Against a root recomputed from published entry hashes per §9.3 — what an external auditor does — proofs failed at the same 52 sizes. The root was not decorative; it was self-consistently wrong.
+
+So the construction is fixed rather than frozen, while nothing yet depends on it. Once PR 1's guest proves over a root, the construction can never change.
+
+1. `test(mesh): pin merkle tree construction against spec 9.3`. Independently authored from the spec without reading the implementation (CONTRIBUTING.md:245-246). Carries a reference implementation cross-checked against hand-derived nested expressions, frozen golden vectors for n=1..64, and the incremental-equals-rebuilt equivalence. Red at this commit at 52 sizes; green after the next.
+2. `fix(mesh): pad merkle tree levels with the empty subtree hash`. The empty node at height `k` is `Z(k)`, not `Z(0)`. Five lines in the capacity-doubling block; the incremental algorithm is otherwise untouched.
+3. `docs(specs): pin the merkle padding rule and hash encoding`. §9.3 under-specified the construction: it pinned neither padding, nor the `n == 1` rule, nor whether `||` joins hex text or raw bytes. Both readings conformed and produced different roots, so a Rust port reading only the spec could have been conforming and incompatible.
+
+`_rebuild_tree` stays, and the honest reason is weaker than "the equivalence test needs it". It does not: the test's own reference implementation, authored from the spec, is the independent second implementation, and `test_live_root_matches_reference` is the assertion that carries the weight. Incremental-equals-rebuilt is a redundant check — if `add_entry` regressed, the reference test and the golden vectors fail first.
+
+What is actually true: deleting it was the original plan's answer to it being *wrong* and unreachable, and the fix removes that reason. It still has no production callers and is exercised only by the test. It is kept because removing pre-existing code is scope creep for a fix PR, and because PR 1 may want a batch reference — while the plan concedes the ZK work may die at the spike. If PR 1 dies, delete it; it is not load-bearing. The normative port target is §9.3 plus the golden vectors, not this function.
 
 ## PR B: fix/audit-canonicalization-spec
 
@@ -91,10 +103,36 @@ Standalone bug fix. Ship regardless of the ZK outcome.
 
 Prerequisite for Feature 1. Security-sensitive, isolated branch, heightened review.
 
-1. `feat(mesh): add hash schema version selector to audit entry`. Defaults to the current schema so existing logs and verifiers are unaffected.
-2. `feat(mesh): add v1.1 canonical hash covering decision and approval fields`. Adds `policy_decision`, `matched_rule`, `arguments_hash`, `approver_did`, `policy_version`, `issued_at`, `completed_at`.
-3. `test(mesh): add v1.0 and v1.1 compatibility tests`. Old entries verify under old rules; v1.1 entries detect mutation of the newly covered fields.
-4. `docs(specs): raise the audit compliance spec to 1.1`. Documents both schemas and the migration.
+**Diverges from this plan's original design: Option 2, not Option 1.** The plan
+assumed a per-entry hash-schema-version selector with a dual `compute_hash` path
+defaulting to the current bytes (Option 1). Pressure-testing that against the
+minimal alternative — just extend the single canonical hash, breaking, and let
+the proof bundle carry the schema id — retired the selector:
+
+- No durable corpus of v1.0 logs must stay verifiable. AGT is Public Preview;
+  PR A already made the same class of breaking crypto change (the Merkle root)
+  and it was accepted; no agent-mesh path re-verifies a persisted v1.0 entry
+  across a version upgrade; and PR 4 step 7 already *rejects* old-schema logs for
+  policy claims rather than dual-verifying them.
+- The real versioning need (Feature 1 knowing what a proof covers) lives in the
+  proof bundle (PR 2 step 2), not in every audit entry.
+- Decisively: a per-entry version field is a downgrade surface. Option 1 must
+  then bind the version into the hash or make it a verifier-side parameter, plus
+  a dedicated downgrade test — speculative complexity to protect a corpus Public
+  Preview does not protect. Option 2 has no version field, so the downgrade
+  vector cannot exist.
+
+Cost of Option 2, paid: it is breaking, so the just-added
+`test_canonical_json_byte_form` moves to the sixteen-field form and the changelog
+is a Breaking entry. PR A's Merkle golden vectors use synthetic leaves and stay
+green untouched.
+
+Commits (collapsed — no selector):
+
+1. `feat(mesh): extend the canonical hash to cover decision and approval fields`. Binds `policy_decision`, `matched_rule`, `arguments_hash`, `approver_did`, `policy_version`, `issued_at`, `completed_at`. Existing byte-form and additive-field tests move with the change.
+2. `test(mesh): black-box coverage + downgrade + golden vectors`. Independently authored (CONTRIBUTING.md:245-246): per-field mutation detection, old-nine-field-hash rejection (the anti-downgrade property that replaces version binding), added golden vectors, compatibility both directions.
+3. `docs(specs): raise the audit compliance spec to 1.1`. Documents the widened field set, the migration (legacy hashes detected by failure), and the version-binding rule. Filename retained at `AUDIT-COMPLIANCE-1.0.md`.
+4. `docs: changelog entry (Breaking)`.
 
 ## PR 1: feat/zk-workspace-core
 
@@ -103,9 +141,9 @@ Stable Rust only. No zkVM dependency, so CI stays fast.
 1. `feat(zk): add agent-governance-zk cargo workspace scaffold`. Own workspace, version 5.0.0, MIT. README states why it sits outside `agent-governance-rust`.
 2. `feat(zk-core): add witness type carrying canonical entry bytes`. Bytes plus public inputs. No serializer in Rust.
 3. `feat(zk-core): add entry hash and chain linkage over canonical bytes`. SHA-256 of given bytes; parse `previous_hash` to check linkage.
-4. `feat(zk-core): add merkle root replicating add_entry construction`. Includes the intermediate-level zero-node padding rule pinned in PR A.
+4. `feat(zk-core): add merkle root implementing the spec 9.3 construction`. Padded-leaf tree per §9.3.2, hashing hex text per §9.3.1. Tested against `merkle_golden_vectors.json` from PR A, which is the normative contract.
 5. `feat(zk-core): add compliance predicate as a pure function`. Reads fields by parsing canonical bytes. Asserts root equality, entry count, timestamps within window, approval evidence for entries requiring it, and policy version binding. Every field it reads must be v1.1-covered.
-6. `test(zk-core): add frozen fixtures captured from the python implementation`. Real exports at several sizes, including n=5 and n=6 where the Merkle quirk bites.
+6. `test(zk-core): add frozen fixtures captured from the python implementation`. Real exports at several sizes. Entry-hash fixtures still have to be captured, because the canonical JSON quirks in constraint 5 are real and cannot be hand-authored. The Merkle root does not: PR A's golden vectors cover it from the spec, over synthetic leaves and independent of entry serialization.
 7. `test(zk-core): add hand-authored predicate vectors`. New logic, authored from the spec.
 8. `ci(zk): add workflow building and testing stable zk crates`. Path filter `agent-governance-zk/**`.
 9. `chore(version): register agent-governance-zk in the version sync check`.
@@ -201,4 +239,4 @@ The hash extension is the schedule risk. Feature 1 is worthless without it, and 
 
 In-guest JSON parsing may dominate proving cost. The spike measures it. If it does, the fallback is a fixed-layout binary witness emitted by Python, which reintroduces a serialization contract and needs its own fixture discipline.
 
-The Merkle quirk must survive refactoring. If someone later "fixes" `add_entry` into a textbook tree, every existing root and proof breaks. PR A's test is what pins it.
+The Merkle construction must survive refactoring. PR A settled it: the tree is the standard padded-leaf construction, and `merkle_golden_vectors.json` pins every root for n=1..64. A later "cleanup" that changes the construction now fails those vectors instead of silently rewriting every root. The window for changing it closes when PR 1 lands, because a proof binds the construction permanently.

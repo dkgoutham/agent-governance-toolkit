@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
 """Synchronise every package manifest in the repo to the version in ./VERSION.
 
 Usage:
@@ -315,9 +313,15 @@ def main() -> int:
 
     # Rust
     print("\nRust (Cargo.toml workspace):")
-    rust_root = REPO_ROOT / "agent-governance-rust" / "Cargo.toml"
-    if rust_root.exists():
-        ok &= sync_cargo_workspace(rust_root, version, check)
+    rust_roots = (
+        REPO_ROOT / "agent-governance-rust" / "Cargo.toml",
+        REPO_ROOT / "agent-governance-zk" / "Cargo.toml",
+        # The zkVM prover is its own workspace, excluded from the one above.
+        REPO_ROOT / "agent-governance-zk" / "prover" / "Cargo.toml",
+    )
+    for rust_root in rust_roots:
+        if rust_root.exists():
+            ok &= sync_cargo_workspace(rust_root, version, check)
 
     # .NET
     print("\n.NET (Directory.Build.props):")

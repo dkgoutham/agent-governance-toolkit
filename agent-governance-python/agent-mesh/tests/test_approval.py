@@ -1,5 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
 """Tests for human-in-the-loop approval workflows."""
 
 import pytest
@@ -222,3 +220,83 @@ class TestApprovalRequest:
             agent_id="a", approvers=["alice", "bob"],
         )
         assert req.approvers == ["alice", "bob"]
+
+
+class TestApprovalSchemaEvidence:
+    """Spec 4.3.1: approval evidence lands in the hash-bound schema fields.
+
+    The policy_evaluation row must carry the ENGINE's decision verbatim
+    (spec 2.4 prohibits translating at the audit boundary), the approving
+    principal in approver_did, the producing document's version, and the
+    authorization time in issued_at - all inside the v1.1 canonical hash.
+    """
+
+    def test_approved_flow_records_engine_decision_and_approver(self):
+        handler = CallbackApproval(
+            lambda req: ApprovalDecision(approved=True, approver="did:user:admin")
+        )
+        safe = govern(
+            dummy_tool,
+            policy=REQUIRE_APPROVAL_POLICY,
+            approval_handler=handler,
+        )
+        safe(action="transfer")
+
+        evaluations = safe.audit_log.query(event_type="policy_evaluation")
+        assert len(evaluations) == 1
+        entry = evaluations[0]
+        assert entry.policy_decision == "require_approval"
+        assert entry.approver_did == "did:user:admin"
+        assert entry.policy_version == "1.0"
+        assert entry.issued_at is not None
+        assert entry.verify_hash()
+
+    def test_approval_decision_event_carries_schema_approver(self):
+        handler = CallbackApproval(
+            lambda req: ApprovalDecision(approved=True, approver="did:user:admin")
+        )
+        safe = govern(
+            dummy_tool,
+            policy=REQUIRE_APPROVAL_POLICY,
+            approval_handler=handler,
+        )
+        safe(action="transfer")
+
+        approvals = safe.audit_log.query(event_type="approval_decision")
+        assert len(approvals) == 1
+        assert approvals[0].approver_did == "did:user:admin"
+        assert approvals[0].policy_version == "1.0"
+
+    def test_rejected_flow_records_no_approver(self):
+        handler = CallbackApproval(
+            lambda req: ApprovalDecision(
+                approved=False, approver="did:user:admin", reason="no"
+            )
+        )
+        safe = govern(
+            dummy_tool,
+            policy=REQUIRE_APPROVAL_POLICY,
+            approval_handler=handler,
+            on_deny=lambda d: None,
+        )
+        safe(action="transfer")
+
+        entry = safe.audit_log.query(event_type="policy_evaluation")[0]
+        # A rejected gate records the resolved deny (spec 4.3.1): the
+        # denial is the enforcement outcome and a compliant record, and
+        # require_approval-without-evidence is reserved for actual
+        # recording defects.
+        assert entry.policy_decision == "deny"
+        assert entry.approver_did is None
+        assert entry.issued_at is None
+        assert entry.policy_version == "1.0"
+        assert entry.verify_hash()
+
+    def test_plain_decision_carries_policy_version(self):
+        safe = govern(dummy_tool, policy=REQUIRE_APPROVAL_POLICY)
+        safe(action="read")
+
+        entry = safe.audit_log.query(event_type="policy_evaluation")[0]
+        assert entry.policy_decision == "allow"
+        assert entry.policy_version == "1.0"
+        assert entry.approver_did is None

@@ -1,5 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
 """
 Unified AgentMesh Client
 
@@ -158,7 +156,13 @@ class AgentMeshClient:
             action=action,
             data=ctx,
             outcome=outcome,
-            policy_decision=decision.action,
+            # This lightweight path has no approval machinery: an unresolved
+            # require_approval gate blocks the action, so the resolved deny
+            # is recorded (spec 4.3.1 - resolution, not aliasing).
+            policy_decision=(
+                "deny" if decision.action == "require_approval" else decision.action
+            ),
+            policy_version=decision.policy_version,
         )
 
         # 3. Update trust score

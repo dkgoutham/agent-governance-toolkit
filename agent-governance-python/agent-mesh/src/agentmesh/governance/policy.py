@@ -1,5 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
 """
 Policy Engine
 
@@ -517,6 +515,14 @@ class PolicyDecision(BaseModel):
     # Which rule matched
     matched_rule: Optional[str] = None
     policy_name: Optional[str] = None
+    policy_version: Optional[str] = Field(
+        None,
+        description=(
+            "Declared version of the policy document that produced this "
+            "decision (spec 4.3.1 policy-version binding). None when no "
+            "YAML policy produced it (authority/Rego/Cedar paths)."
+        ),
+    )
 
     # Details
     reason: Optional[str] = None
@@ -861,12 +867,16 @@ class PolicyEngine:
                 # from the WINNING policy (not just the first name match) so
                 # same-named rules in other policies cannot shadow it.
                 matched_rule = None
+                winning_policy = None
                 for policy in applicable:
                     if policy.name != winner.policy_name:
                         continue
+                    if winning_policy is None:
+                        winning_policy = policy
                     for rule in policy.rules:
                         if rule.name == winner.rule_name:
                             matched_rule = rule
+                            winning_policy = policy
                             break
                     if matched_rule:
                         break
@@ -881,6 +891,7 @@ class PolicyEngine:
                             action="deny",
                             matched_rule=matched_rule.name,
                             policy_name=winner.policy_name,
+                            policy_version=winning_policy.version if winning_policy else None,
                             reason=f"Rate limited: {matched_rule.limit}",
                             rate_limited=True,
                             evaluated_at=start,
@@ -895,6 +906,7 @@ class PolicyEngine:
                     action=winner.action,
                     matched_rule=winner.rule_name,
                     policy_name=winner.policy_name,
+                    policy_version=winning_policy.version if winning_policy else None,
                     reason=winner.reason,
                     approvers=winner.approvers,
                     evaluated_at=start,
@@ -998,6 +1010,7 @@ class PolicyEngine:
         return PolicyDecision(
             allowed=(default == "allow"),
             action=default,
+            policy_version=applicable[0].version if applicable else None,
             reason="No matching rules, using default" if applicable else "No policies loaded (deny by default)",
             evaluated_at=start,
             evaluation_ms=elapsed,

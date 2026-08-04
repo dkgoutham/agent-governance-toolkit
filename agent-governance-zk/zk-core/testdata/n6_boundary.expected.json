@@ -1,0 +1,151 @@
+{
+  "description": "Six uniform entries: the other padded-tree boundary size.",
+  "entries": [
+    {
+      "entry_hash": "87374cd6310b89aaf697663765443bb8e2c703009518217d046a0ce1853d4706",
+      "fields": {
+        "action": "step-0",
+        "agent_did": "did:agent:bulk-0",
+        "approver_did": null,
+        "arguments_hash": null,
+        "completed_at": null,
+        "data": "{\"i\": 0}",
+        "entry_id": "audit_8567a79496814dee",
+        "event_type": "tool_invocation",
+        "issued_at": null,
+        "matched_rule": null,
+        "outcome": "success",
+        "policy_decision": null,
+        "policy_version": null,
+        "previous_hash": "",
+        "resource": null,
+        "timestamp": "2026-07-20T10:20:00+00:00"
+      },
+      "len": 403,
+      "timestamp_micros": 1784542800000000
+    },
+    {
+      "entry_hash": "c5062c590ad1b0f08574eb70f1f6df3bd4746afb5fee8b9f1fe5d6da99717566",
+      "fields": {
+        "action": "step-1",
+        "agent_did": "did:agent:bulk-1",
+        "approver_did": null,
+        "arguments_hash": null,
+        "completed_at": null,
+        "data": "{\"i\": 1}",
+        "entry_id": "audit_8e867ba550cb4c7c",
+        "event_type": "tool_invocation",
+        "issued_at": null,
+        "matched_rule": null,
+        "outcome": "success",
+        "policy_decision": null,
+        "policy_version": null,
+        "previous_hash": "87374cd6310b89aaf697663765443bb8e2c703009518217d046a0ce1853d4706",
+        "resource": null,
+        "timestamp": "2026-07-20T10:20:01+00:00"
+      },
+      "len": 467,
+      "timestamp_micros": 1784542801000000
+    },
+    {
+      "entry_hash": "ac8ca0fa8f98a6e54b0209267c4a4b0040ebc144f77f000a13ca01a0ef508b77",
+      "fields": {
+        "action": "step-2",
+        "agent_did": "did:agent:bulk-2",
+        "approver_did": null,
+        "arguments_hash": null,
+        "completed_at": null,
+        "data": "{\"i\": 2}",
+        "entry_id": "audit_9d7f57f4b00b4c70",
+        "event_type": "tool_invocation",
+        "issued_at": null,
+        "matched_rule": null,
+        "outcome": "success",
+        "policy_decision": null,
+        "policy_version": null,
+        "previous_hash": "c5062c590ad1b0f08574eb70f1f6df3bd4746afb5fee8b9f1fe5d6da99717566",
+        "resource": null,
+        "timestamp": "2026-07-20T10:20:02+00:00"
+      },
+      "len": 467,
+      "timestamp_micros": 1784542802000000
+    },
+    {
+      "entry_hash": "0f36cbe2d4ac5bea7f0e4df99fa79173e350f3ae936a61ea89c4360c879e3c7d",
+      "fields": {
+        "action": "step-3",
+        "agent_did": "did:agent:bulk-3",
+        "approver_did": null,
+        "arguments_hash": null,
+        "completed_at": null,
+        "data": "{\"i\": 3}",
+        "entry_id": "audit_9e052c73a35f4e3c",
+        "event_type": "tool_invocation",
+        "issued_at": null,
+        "matched_rule": null,
+        "outcome": "success",
+        "policy_decision": null,
+        "policy_version": null,
+        "previous_hash": "ac8ca0fa8f98a6e54b0209267c4a4b0040ebc144f77f000a13ca01a0ef508b77",
+        "resource": null,
+        "timestamp": "2026-07-20T10:20:03+00:00"
+      },
+      "len": 467,
+      "timestamp_micros": 1784542803000000
+    },
+    {
+      "entry_hash": "b2bc72b677e15d6c972bd8a52a77ab63a0e273d1b5e6c7ba244239a328eec801",
+      "fields": {
+        "action": "step-4",
+        "agent_did": "did:agent:bulk-4",
+        "approver_did": null,
+        "arguments_hash": null,
+        "completed_at": null,
+        "data": "{\"i\": 4}",
+        "entry_id": "audit_6d2616474aa849f1",
+        "event_type": "tool_invocation",
+        "issued_at": null,
+        "matched_rule": null,
+        "outcome": "success",
+        "policy_decision": null,
+        "policy_version": null,
+        "previous_hash": "0f36cbe2d4ac5bea7f0e4df99fa79173e350f3ae936a61ea89c4360c879e3c7d",
+        "resource": null,
+        "timestamp": "2026-07-20T10:20:04+00:00"
+      },
+      "len": 467,
+      "timestamp_micros": 1784542804000000
+    },
+    {
+      "entry_hash": "f2db079e44a0787a04860073772da669241792b3b66586dce808ce7ed34f9b95",
+      "fields": {
+        "action": "step-5",
+        "agent_did": "did:agent:bulk-5",
+        "approver_did": null,
+        "arguments_hash": null,
+        "completed_at": null,
+        "data": "{\"i\": 5}",
+        "entry_id": "audit_781010a5da7a4a72",
+        "event_type": "tool_invocation",
+        "issued_at": null,
+        "matched_rule": null,
+        "outcome": "success",
+        "policy_decision": null,
+        "policy_version": null,
+        "previous_hash": "b2bc72b677e15d6c972bd8a52a77ab63a0e273d1b5e6c7ba244239a328eec801",
+        "resource": null,
+        "timestamp": "2026-07-20T10:20:05+00:00"
+      },
+      "len": 467,
+      "timestamp_micros": 1784542805000000
+    }
+  ],
+  "entry_count": 6,
+  "policy_version": "2.1.0",
+  "predicate": "pass",
+  "root": "506ca0a1923cdf36eecf3efd33a01df964faaffc7f5353d17b3f068a36eced62",
+  "window": {
+    "end_micros": 1784542805000000,
+    "start_micros": 1784542800000000
+  }
+}

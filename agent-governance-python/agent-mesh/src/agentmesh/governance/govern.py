@@ -1,5 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
 """
 High-level governance wrapper — 2-line integration for any agent framework.
 
@@ -24,6 +22,7 @@ import os
 import re
 import time
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from typing import TYPE_CHECKING, Any, Callable, Optional, Union
 
 from .policy import Policy, PolicyDecision, PolicyEngine
@@ -256,22 +255,35 @@ class GovernedCallable:
         eval_ms = (time.monotonic() - start) * 1000
 
         # Handle require_approval
+        engine_decision = decision
+        approver_did: Optional[str] = None
+        approved_at = None
         if decision.action == "require_approval":
-            decision = self._handle_approval(decision, context)
+            decision, approver_did, approved_at = self._handle_approval(decision, context)
 
-        # Audit
+        # Audit. An authorized gate records require_approval plus the
+        # approver's identity in the hash-bound fields; a rejected or
+        # unresolved gate records the resolved deny — the gate's denial IS
+        # the enforcement outcome (spec 4.3.1: resolution, not aliasing).
+        # Un-gated decisions carry the engine's value verbatim.
+        audited_decision = engine_decision.action
+        if engine_decision.action == "require_approval" and approver_did is None:
+            audited_decision = decision.action
         if self._audit:
             self._audit.log(
                 event_type="policy_evaluation",
                 agent_did=self._config.agent_id,
                 action=context.get("action", {}).get("type", "unknown"),
                 outcome=decision.action,
-                policy_decision=decision.action,
+                policy_decision=audited_decision,
                 data={
                     "rule": decision.matched_rule or "",
                     "reason": decision.reason or "",
                     "evaluation_ms": round(eval_ms, 3),
                 },
+                approver_did=approver_did,
+                policy_version=engine_decision.policy_version,
+                issued_at=approved_at,
             )
 
         # Handle decision
@@ -373,12 +385,20 @@ class GovernedCallable:
             ),
         )
 
-    def _handle_approval(self, decision: PolicyDecision, context: dict) -> PolicyDecision:
+    def _handle_approval(
+        self, decision: PolicyDecision, context: dict
+    ) -> tuple[PolicyDecision, Optional[str], Optional[datetime]]:
         """Route require_approval decisions to the approver.
 
         Uses the action-bound approval coordinator (ADR-0030) when both an
         ``approval_coordinator`` and an ``approval_chain_id`` are configured;
         otherwise falls back to the legacy approval-handler-only path.
+
+        Returns:
+            ``(resolved_decision, approver_did, approved_at)``. The approver
+            identity and authorization time are non-None only when the
+            approval was granted; the caller records them in the hash-bound
+            audit fields (spec 4.3.1).
         """
         if (
             self._config.approval_coordinator is not None
@@ -399,13 +419,18 @@ class GovernedCallable:
 
         approval = handler.request_approval(request)
 
-        # Audit the approval decision
+        # Audit the approval decision, carrying the approver in the
+        # hash-bound schema field (spec 4.3.1), not only in free-form data.
         if self._audit:
             self._audit.log(
                 event_type="approval_decision",
                 agent_did=self._config.agent_id,
                 action=context.get("action", {}).get("type", "unknown"),
                 outcome="approved" if approval.approved else "rejected",
+                # approver_did means "authorized this action" (spec 4.3):
+                # never record a rejecting principal there.
+                approver_did=(approval.approver or None) if approval.approved else None,
+                policy_version=decision.policy_version,
                 data={
                     "rule": decision.matched_rule or "",
                     "approver": approval.approver,
@@ -414,25 +439,35 @@ class GovernedCallable:
             )
 
         if approval.approved:
-            return PolicyDecision(
-                allowed=True,
-                action="allow",
-                matched_rule=decision.matched_rule,
-                policy_name=decision.policy_name,
-                reason=f"Approved by {approval.approver}: {approval.reason}",
+            return (
+                PolicyDecision(
+                    allowed=True,
+                    action="allow",
+                    matched_rule=decision.matched_rule,
+                    policy_name=decision.policy_name,
+                    policy_version=decision.policy_version,
+                    reason=f"Approved by {approval.approver}: {approval.reason}",
+                ),
+                approval.approver or None,
+                datetime.now(timezone.utc),
             )
         else:
-            return PolicyDecision(
-                allowed=False,
-                action="deny",
-                matched_rule=decision.matched_rule,
-                policy_name=decision.policy_name,
-                reason=f"Approval rejected by {approval.approver}: {approval.reason}",
+            return (
+                PolicyDecision(
+                    allowed=False,
+                    action="deny",
+                    matched_rule=decision.matched_rule,
+                    policy_name=decision.policy_name,
+                    policy_version=decision.policy_version,
+                    reason=f"Approval rejected by {approval.approver}: {approval.reason}",
+                ),
+                None,
+                None,
             )
 
     def _handle_approval_via_coordinator(
         self, decision: PolicyDecision, context: dict
-    ) -> PolicyDecision:
+    ) -> tuple[PolicyDecision, Optional[str], Optional[datetime]]:
         """Route require_approval through the action-bound coordinator (ADR-0030).
 
         The decision is bound to the exact action (digest), an approval request
@@ -505,7 +540,8 @@ class GovernedCallable:
                 action=context.get("action", {}).get("type", "unknown"),
                 outcome="approved" if allowed else "rejected",
                 arguments_hash=binding.digest(),
-                approver_did=approval.approver or None,
+                # approver_did means "authorized this action" (spec 4.3).
+                approver_did=(approval.approver or None) if allowed else None,
                 policy_version=self._policy_version,
                 data={
                     "rule": decision.matched_rule or "",
@@ -521,25 +557,35 @@ class GovernedCallable:
             )
 
         if allowed:
-            return PolicyDecision(
-                allowed=True,
-                action="allow",
+            return (
+                PolicyDecision(
+                    allowed=True,
+                    action="allow",
+                    matched_rule=decision.matched_rule,
+                    policy_name=decision.policy_name,
+                    policy_version=decision.policy_version,
+                    reason=(
+                        f"Approved by {approval.approver} "
+                        f"(request {request.approval_request_id})"
+                    ),
+                ),
+                approval.approver or None,
+                datetime.now(timezone.utc),
+            )
+        return (
+            PolicyDecision(
+                allowed=False,
+                action="deny",
                 matched_rule=decision.matched_rule,
                 policy_name=decision.policy_name,
+                policy_version=decision.policy_version,
                 reason=(
-                    f"Approved by {approval.approver} "
-                    f"(request {request.approval_request_id})"
+                    f"Approval denied ({reason_code}) for request "
+                    f"{request.approval_request_id}"
                 ),
-            )
-        return PolicyDecision(
-            allowed=False,
-            action="deny",
-            matched_rule=decision.matched_rule,
-            policy_name=decision.policy_name,
-            reason=(
-                f"Approval denied ({reason_code}) for request "
-                f"{request.approval_request_id}"
             ),
+            None,
+            None,
         )
 
     def _build_action_binding(self, context: dict) -> ActionBinding:

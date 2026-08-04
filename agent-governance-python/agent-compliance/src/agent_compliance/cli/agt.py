@@ -1,6 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
-
 """
 AGT — Unified CLI for the Agent Governance Toolkit.
 
@@ -27,6 +24,7 @@ import click
 
 from agent_compliance.cli.red_team import red_team
 from agent_compliance.cli.cred import cred
+from agent_compliance.cli.zk import zk
 
 _logger = logging.getLogger(__name__)
 
@@ -199,6 +197,8 @@ def cli(
 cli.add_command(red_team)
 # Register the credential vault subcommand group (issue #2481)
 cli.add_command(cred)
+# Register the zk compliance proof subcommand group (ADR 0033)
+cli.add_command(zk)
 
 
 @cli.command()

@@ -1,5 +1,4 @@
-<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
-<!-- Status: DRAFT | Version: 1.0 | Last updated: 2025-05-17 -->
+<!-- Status: DRAFT | Version: 1.1 | Last updated: 2026-07-18 -->
 
 # AGT Audit and Compliance Specification
 
@@ -11,7 +10,14 @@ Agent Governance Toolkit -- Audit and Compliance System Specification
 
 ### 1.2 Version
 
-1.0-DRAFT
+1.1-DRAFT
+
+The canonical entry hash (§4.4) is versioned by content, not by a per-entry
+field. Version 1.1 widens the hashed field set from nine fields to sixteen; see
+§4.3.1 for the migration and the version-binding rule. The document filename is
+retained at `AUDIT-COMPLIANCE-1.0.md` to preserve historical cross-references
+(ADRs, nav, golden vectors); the normative version is the one in the header and
+in §25.
 
 ### 1.3 Abstract
 
@@ -97,8 +103,35 @@ and only when, they appear in ALL CAPITALS, as shown here.
 |---------|-------------|
 | **allow** | The requested action is permitted by all evaluated policies. |
 | **deny** | The requested action is blocked by one or more policies. |
-| **escalate** | The action requires human approval before proceeding. |
-| **warn** | The action is permitted but flagged for review. |
+| **warn** | The action matched a warn rule and is flagged for review. |
+| **require_approval** | The action requires human approval before proceeding. |
+| **log** | The action matched a log rule and is recorded without a review flag. |
+
+These five values are the Agent Mesh policy engine's decision vocabulary
+(`PolicyDecision.action`) and the closed value domain of the audit entry's
+`policy_decision` field (§4.3). Earlier revisions of this table listed
+`escalate` for the approval-gated outcome, a value the engine has never
+emitted; the table now records the implemented vocabulary, and writers MUST
+carry it into the audit record verbatim — translating or aliasing engine
+decisions at the audit boundary is prohibited, because a verifier reading
+the record must be able to cross-reference the policy bundle that produced
+it. Agent OS advisory verdicts and the event-kind severity mappings (§17)
+retain `escalate`/`ESCALATION_REQUESTED` as that layer's terms for the same
+concept; those schemas are distinct from this field. (The event-kind
+severity mappings live in Appendix B.1.)
+
+Two boundaries verifiers MUST respect when reading these values:
+
+- They describe the recorded decision, never an execution guarantee.
+  Whether a `warn` or `log` decision permits execution is an
+  enforcement-layer property — the current engine executes only `allow`
+  decisions and authorized `require_approval` flows — so permission
+  semantics MUST NOT be inferred from a decision value alone.
+- The closed domain governs the Agent Mesh policy engine's writers. The
+  legacy Agent OS v4 policy evaluator writes its own vocabulary (`audit`,
+  `block`) into this field through the MAF adapter; those records are
+  outside the domain, fail closed under a conforming verifier, and remain
+  a known non-conforming writer until that path migrates.
 
 ---
 
@@ -227,7 +260,7 @@ The Agent Mesh audit entry extends the base schema with mesh-specific fields:
 | `approver_did` | string | OPTIONAL | DID of the principal whose approval authorized this action. Surfaces approval-chain identity in the audit row itself. See §4.3.1. |
 | `data` | dict | OPTIONAL | Additional structured data. |
 | `outcome` | string | OPTIONAL | Result of the action. Default: "success". |
-| `policy_decision` | string | OPTIONAL | Policy engine decision. |
+| `policy_decision` | string | OPTIONAL | Policy engine decision. When present MUST be one of the §2.4 values: `allow`, `deny`, `warn`, `require_approval`, `log`. |
 | `matched_rule` | string | OPTIONAL | Rule that matched. |
 | `policy_version` | string | OPTIONAL | Version identifier of the policy bundle that produced this decision. Defends against silent policy downgrade. See §4.3.1. |
 | `previous_hash` | string | OPTIONAL | Hash of the previous entry in the chain. |
@@ -238,33 +271,111 @@ The Agent Mesh audit entry extends the base schema with mesh-specific fields:
 | `environment` | string | OPTIONAL | Deployment environment name. |
 | `compute_driver` | string | OPTIONAL | Compute driver identifier. |
 
-### 4.3.1 Additive Tamper-Evidence Fields [Pure Specification]
+### 4.3.1 Decision and Approval Fields in the Canonical Hash [Pure Specification]
 
-The fields `arguments_hash`, `approver_did`, `policy_version`, `issued_at`, and
-`completed_at` are OPTIONAL in spec v1.0 and serve verifiability purposes that
-are not yet covered by the canonical entry hash defined in §4.4. In spec v1.0:
+Spec v1.1 binds seven fields into the canonical entry hash (§4.4) that spec v1.0
+left outside it: `policy_decision`, `matched_rule`, `arguments_hash`,
+`approver_did`, `policy_version`, `issued_at`, and `completed_at`. A proof over
+the Merkle root can only constrain fields the hash binds, so binding these is a
+prerequisite for attesting a recorded policy decision, approval identity, policy
+version, argument digest, or execution latency.
 
-- Implementations MAY populate these fields. Verifiers MUST NOT treat their
-  presence or absence as a conformance signal.
-- The canonical hash field set in §4.4 is intentionally unchanged from spec
-  v1.0.0 to preserve chain verification of previously-persisted entries.
-- Because these fields are not in the canonical hash, a tampering party can
-  mutate them without invalidating `entry_hash`. Implementations and verifiers
-  MUST NOT rely on these fields for tamper detection in v1.0.
+- Implementations MUST include all seven fields in the §4.4 field set, using the
+  serialization each field's type dictates (a `null` for an unset field, so an
+  entry that populates none of them is still well-defined).
+- Because these fields are now in the canonical hash, mutating any of them after
+  the fact invalidates `entry_hash`. Verifiers MAY rely on them for tamper
+  detection under v1.1.
+- `policy_decision`, when non-null, MUST carry the §2.4 vocabulary verbatim;
+  writers MUST NOT translate or alias engine decisions at the audit boundary,
+  and verifiers and proof predicates MUST reject values outside that domain.
+- A `require_approval` entry records an approval-gated action that was
+  **authorized**: it MUST carry the approving principal in `approver_did` (a
+  non-empty string) on the same entry, and SHOULD set `issued_at` to the
+  authorization time. Compliance predicates reject `require_approval`
+  entries without non-empty approver evidence.
+- A gated action whose approval was rejected — or could not be resolved at
+  all — MUST be recorded with the resolved decision `deny`: the gate's
+  denial is the enforcement outcome, and a denial is a compliant record.
+  The gate context stays in the `approval_decision` event and entry data.
+  This is resolution, not the prohibited aliasing: the no-translation rule
+  bars renaming a decision value, not recording the final decision of the
+  approval pipeline.
+- Decisions produced outside versioned YAML policy documents (the authority
+  resolver, Rego, and Cedar paths) carry no `policy_version` and are
+  therefore outside the version-binding claim until those layers gain a
+  version concept; they fail closed under a version-binding predicate.
 
-Spec v1.1 will extend the §4.4 canonical field set to include these fields under
-an explicit schema-version selector, providing tamper-evident coverage while
-preserving v1.0 verification semantics for legacy chains.
+The v1.1 field set is deliberately bounded to the decision and approval fields.
+`target_did`, `trace_id`, `session_id`, `sandbox_id`, `environment`, and
+`compute_driver` are **intentionally left outside** the canonical hash: they are
+routing, correlation, and environment-context fields, not inputs to a compliance
+predicate, so a prover MAY vary them without invalidating `entry_hash`. In
+particular a proof does not bind the action's target principal (`target_did`);
+target integrity is not a v1.1 claim. This is a boundary decision, not an
+omission. Binding any of these later is a further breaking change to the byte
+form — acceptable under the same Public-Preview reasoning as this one (see the
+migration note), but note that the window to add a field "for free" closes once a
+proof is issued over the Merkle root, after which the hashed field set is fixed.
+
+#### Migration from v1.0 (breaking)
+
+This is a breaking change to the canonical byte form. An `entry_hash` computed
+under the v1.0 nine-field schema does not verify under v1.1: recomputation over
+the sixteen-field set yields a different digest, so a legacy entry is detected by
+verification *failure*. AGT is Public Preview and no durable corpus of v1.0 logs
+is guaranteed to remain verifiable across this change; the same class of breaking
+change was already made to the Merkle root construction. A consumer that must
+still read v1.0 logs pins the v1.0 revision of this section and verifies against
+the nine-field form; it MUST NOT feed a v1.0 log to a v1.1 verifier and interpret
+the resulting failure as tampering.
+
+#### Version-binding rule (no downgrade)
+
+The hash schema version is **not** a per-entry field. There is deliberately no
+schema-version selector inside the entry and no dual verification path. This
+removes the downgrade surface a per-entry version would create: an attacker
+cannot take a v1.1 entry, set a version marker back to v1.0, and recompute a hash
+over only the nine fields to unbind the extra seven, because there is no marker
+to set and no weaker path to select. The expected coverage is fixed by the
+verifier's own version, never read from the entry. Downstream artifacts that must
+record which schema a proof was produced under (e.g. a ZK proof bundle) MUST
+carry that version themselves; it does not belong in the audit entry.
 
 ### 4.4 Entry Hash Computation [Pure Specification]
 
 Implementations MUST compute entry hashes using the following algorithm:
 
-1. Construct a dictionary containing exactly: `entry_id`, `timestamp` (ISO format string),
-   `event_type`, `agent_did`, `action`, `resource`, `data`, `outcome`, `previous_hash`.
-2. Serialize to JSON with keys sorted alphabetically and no extra whitespace.
-3. Compute SHA-256 hash of the UTF-8 encoded JSON bytes.
+1. Construct a dictionary containing exactly these sixteen keys (spec v1.1): `entry_id`,
+   `timestamp`, `event_type`, `agent_did`, `action`, `resource`, `data`, `outcome`,
+   `previous_hash`, and the seven fields bound by v1.1 (§4.3.1) — `policy_decision`,
+   `matched_rule`, `arguments_hash`, `approver_did`, `policy_version`, `issued_at`,
+   `completed_at`. The `timestamp`, `issued_at`, and `completed_at` values are the strings
+   returned by `datetime.isoformat()`, which omits the microsecond component when it is zero
+   and emits six digits when it is not; an unset `issued_at`/`completed_at` (and any unset
+   string field) is `None`, serialized as JSON `null`. (Spec v1.0 constructed only the first
+   nine keys; see the §4.3.1 migration note.)
+2. Serialize that dictionary with `json.dumps(data, sort_keys=True)`. The canonical bytes
+   are, by definition, the exact output of that call; the properties below are the ones a
+   reimplementation most often gets wrong, not an exhaustive list.
+   - Keys are sorted alphabetically at every level. `sort_keys` recurses, so keys nested
+     inside `data` are sorted too, not only the sixteen top-level keys.
+   - The default separators put a space after every `:` and every `,` (the separator pair
+     `(", ", ": ")`). Compact separators (`(",", ":")`) MUST NOT be used.
+   - `ensure_ascii` (the default) escapes non-ASCII code points to `\uXXXX`, so `café`
+     serializes to the ASCII bytes `caf\u00e9`.
+   - Numbers use Python's `json` formatting: integers without a decimal point, floats in
+     their `repr` form.
+3. Compute the SHA-256 hash of the UTF-8 encoded JSON bytes.
 4. Encode the hash as a lowercase hexadecimal string.
+
+These bytes are the normative cross-implementation contract. The zkVM design hashes the bytes
+CPython emits rather than re-serializing them, but any implementation that reconstructs the
+canonical form from field values MUST reproduce it byte for byte, and other JSON encoders
+differ by default: Rust's `serde_json`, for example, uses compact separators and does not
+escape non-ASCII. The byte form is pinned by
+`agent-governance-python/agent-mesh/tests/test_canonical_json_byte_form.py`; where this prose
+and those hand-written byte literals disagree, the literals govern.
 
 Hash verification MUST use timing-safe comparison (e.g., `hmac.compare_digest`) to prevent
 timing side-channel attacks.
@@ -582,6 +693,68 @@ entry hashes for efficient proof generation:
 - Leaf nodes correspond to individual entry hashes.
 - Internal nodes are computed as `SHA-256(left_child_hash || right_child_hash)`.
 - The tree MUST be built incrementally as entries are added.
+
+#### 9.3.1 Hash Input Encoding [Pure Specification]
+
+`||` denotes concatenation of the two child hashes **in their lowercase hex string
+form**, hashed as ASCII text. Each child contributes 64 ASCII characters, so every
+internal node hashes a 128-byte input. Implementations MUST NOT decode the hex to 32
+raw bytes before hashing. Node hashes are lowercase hex SHA-256 digests.
+
+#### 9.3.2 Padding Rule [Pure Specification]
+
+The tree is a perfect binary tree. When the entry count `n` is not a power of two,
+the leaf level MUST be padded to the next power of two.
+
+- An absent leaf has the value `EMPTY`, defined as the 64-character string `"0" * 64`.
+- The value of an all-empty subtree at height `k` above the leaves, written `Z(k)`, is
+  defined recursively: `Z(0) = EMPTY`, and `Z(k+1) = SHA-256(Z(k) || Z(k))`.
+- Padding at height `k` MUST use `Z(k)`. `EMPTY` is the correct padding value **only at
+  the leaf level**.
+- When `n == 1`, the root is the sole leaf hash; no hashing is performed.
+
+`Z(k)` is not a special case layered on top of the tree — it is what the rules above
+already produce for a subtree whose leaves are all `EMPTY`. An implementation that pads
+the leaf level and then applies the internal-node rule uniformly obtains `Z(k)` without
+computing it explicitly. Incremental implementations, which do not materialize empty
+subtrees, MUST compute `Z(k)` to obtain the same root.
+
+Using `EMPTY` at a height above the leaves contradicts §9.3: such a node is not the
+SHA-256 of its children. It also diverges from the padded-leaf construction at every `n`
+that is neither a power of two nor one less than a power of two — that is, at 52 of the
+first 64 entry counts.
+
+#### 9.3.3 Root Stability [Pure Specification]
+
+The root is a function of the ordered entry hashes alone. Implementations MUST produce
+identical roots for identical entries regardless of whether the tree was built
+incrementally or in a single batch. Reference vectors for `n = 1..64` are published at
+`agent-governance-python/agent-mesh/tests/snapshots/merkle_golden_vectors.json`, keyed by
+entry count over a documented synthetic leaf derivation, and are the normative
+cross-implementation contract for this section.
+
+> The root commits to the ordered entry hashes, not to `n`. Because padding is
+> indistinguishable from absent data, a verifier that needs to constrain the entry count
+> MUST carry `n` alongside the root rather than infer it. This specification does not
+> domain-separate leaf hashes from internal-node hashes.
+
+A root corresponds to a whole chain, never to a subset of it. A consumer that recomputes a root
+MUST do so over every entry in the chain, in insertion order.
+
+An export payload is not self-verifying, and MUST NOT be assumed to be. An export carries the
+root of the full chain alongside whatever entries its window holds, and that window may be
+narrower than the chain for more than one reason. In the default implementation
+`AuditLog.export()` bounds its result both by the optional `start_time`/`end_time` filter and by
+an unconditional cap of 10000 entries, so even an unfiltered export of a longer chain carries the
+full-chain root beside a truncated entry set. `entry_count` reports the number of entries
+exported, not the length of the chain the root commits to, so the payload does not carry the `n`
+that §9.3.2 requires for reasoning about a root.
+
+A verifier that recomputes a root from an export's own entries and finds a mismatch has learned
+nothing about tampering — it has compared a whole-chain commitment against a subset, which is a
+category error rather than evidence. Such a verifier MUST NOT report tampering on that basis, and
+MUST instead obtain the complete ordered entry set and the chain length before recomputing. This
+is a property of the export shape, not of the construction in this section.
 
 ### 9.4 Merkle Node Schema [Pure Specification]
 
@@ -1779,7 +1952,7 @@ real events.
 
 - All hash computations MUST use SHA-256.
 - All hash comparisons MUST be timing-safe.
-- JSON canonicalization for hashing MUST use sorted keys with no extra whitespace.
+- JSON canonicalization for hashing MUST follow §4.4 (recursively sorted keys, `json.dumps` default separators with spaces, `ensure_ascii` escaping, UTF-8).
 - Implementations MUST NOT use MD5, SHA-1, or other deprecated hash algorithms
   for audit integrity purposes.
 
@@ -2280,6 +2453,7 @@ the other -- they serve different consumption patterns.
 | Version | Date | Author | Changes |
 |---------|------|--------|---------|
 | 1.0-DRAFT | 2025-05-17 | AGT Team | Initial specification draft. |
+| 1.1-DRAFT | 2026-07-18 | AGT Team | Bind seven decision/approval fields (`policy_decision`, `matched_rule`, `arguments_hash`, `approver_did`, `policy_version`, `issued_at`, `completed_at`) into the §4.4 canonical entry hash. Breaking change to the byte form; no per-entry schema-version selector; legacy v1.0 hashes are detected by verification failure. See §4.3.1 for the migration and the version-binding rule. |
 
 ---
 

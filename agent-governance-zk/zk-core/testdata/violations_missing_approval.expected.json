@@ -1,0 +1,85 @@
+{
+  "description": "Entry 1 records require_approval with a null approver_did: the predicate must fail there. Version-mismatch, window and count violations need no fixtures of their own \u2014 vary the public inputs against a passing witness instead.",
+  "entries": [
+    {
+      "entry_hash": "d0fec9684f4dff21a41d8214534ff409b34f2ef96bc9ff6001797d290740dc6d",
+      "fields": {
+        "action": "tool.exec",
+        "agent_did": "did:agent:sloppy",
+        "approver_did": null,
+        "arguments_hash": null,
+        "completed_at": null,
+        "data": "{}",
+        "entry_id": "audit_57de2e5a3ebd4989",
+        "event_type": "policy_evaluation",
+        "issued_at": null,
+        "matched_rule": null,
+        "outcome": "success",
+        "policy_decision": "allow",
+        "policy_version": "2.1.0",
+        "previous_hash": "",
+        "resource": null,
+        "timestamp": "2026-07-20T10:40:00+00:00"
+      },
+      "len": 408,
+      "timestamp_micros": 1784544000000000
+    },
+    {
+      "entry_hash": "772f5f0abf83f92bacca73cd01a9a0363f1f990637ca0d758fb46ea60d02d9bd",
+      "fields": {
+        "action": "funds.transfer",
+        "agent_did": "did:agent:sloppy",
+        "approver_did": null,
+        "arguments_hash": null,
+        "completed_at": null,
+        "data": "{}",
+        "entry_id": "audit_bd7d4cd9cb5f4bde",
+        "event_type": "policy_evaluation",
+        "issued_at": null,
+        "matched_rule": null,
+        "outcome": "success",
+        "policy_decision": "require_approval",
+        "policy_version": "2.1.0",
+        "previous_hash": "d0fec9684f4dff21a41d8214534ff409b34f2ef96bc9ff6001797d290740dc6d",
+        "resource": null,
+        "timestamp": "2026-07-20T10:41:00+00:00"
+      },
+      "len": 488,
+      "timestamp_micros": 1784544060000000
+    },
+    {
+      "entry_hash": "290e8ce99e8e30a28583aa86dc0c95f0c5adae62d492e37e94dea4c0107544dd",
+      "fields": {
+        "action": "files.read",
+        "agent_did": "did:agent:sloppy",
+        "approver_did": null,
+        "arguments_hash": null,
+        "completed_at": null,
+        "data": "{}",
+        "entry_id": "audit_652b9d705fa641ca",
+        "event_type": "tool_invocation",
+        "issued_at": null,
+        "matched_rule": null,
+        "outcome": "success",
+        "policy_decision": null,
+        "policy_version": null,
+        "previous_hash": "772f5f0abf83f92bacca73cd01a9a0363f1f990637ca0d758fb46ea60d02d9bd",
+        "resource": null,
+        "timestamp": "2026-07-20T10:42:00+00:00"
+      },
+      "len": 465,
+      "timestamp_micros": 1784544120000000
+    }
+  ],
+  "entry_count": 3,
+  "policy_version": "2.1.0",
+  "predicate": {
+    "entry_index": 1,
+    "violation": "missing_approval"
+  },
+  "root": "8c4999fc55e99346d4711c7084f3d005c6f514277fbc135aaad43917887d5723",
+  "window": {
+    "end_micros": 1784544120000000,
+    "start_micros": 1784544000000000
+  }
+}
