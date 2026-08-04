@@ -38,5 +38,6 @@ from agent_compliance.zk.witness import (  # noqa: F401
     build_witness,
     derive_public_inputs,
     preflight_policy_check,
+    public_inputs_for,
     timestamp_micros,
 )

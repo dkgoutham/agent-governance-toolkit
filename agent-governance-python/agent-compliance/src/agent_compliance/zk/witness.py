@@ -171,6 +171,20 @@ def derive_public_inputs(
             represent (backslash or double quote).
     """
     entries, root = chain_entries(log)
+    return public_inputs_for(entries, root, policy_version)
+
+
+def public_inputs_for(
+    entries: Sequence["AuditEntry"],
+    root: str,
+    policy_version: str | None = None,
+) -> PublicInputs:
+    """:func:`derive_public_inputs` over an already-read entry list.
+
+    For callers that read the chain once and reuse the list (the runner's
+    ``prove_log``), so the witness and the public inputs can never be
+    derived from two different snapshots of a growing log.
+    """
     if policy_version is None:
         versions = {
             e.policy_version

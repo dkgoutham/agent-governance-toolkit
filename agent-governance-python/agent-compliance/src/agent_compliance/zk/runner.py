@@ -23,8 +23,8 @@ from agent_compliance.zk.witness import (
     PublicInputs,
     build_witness,
     chain_entries,
-    derive_public_inputs,
     preflight_policy_check,
+    public_inputs_for,
 )
 
 if TYPE_CHECKING:
@@ -104,7 +104,7 @@ class ProofBundle:
 def _run(argv: list[str], config: ZkProverConfig, error_cls: type[ZkError]) -> str:
     """Run one binary; return stdout or raise with a clear diagnostic."""
     try:
-        result = subprocess.run(  # noqa: S603 — fixed argument list, no shell
+        result = subprocess.run(  # fixed argument list, never a shell
             argv,
             capture_output=True,
             text=True,
@@ -211,7 +211,7 @@ def prove_log(
             policy_version — the fail-closed scope limit, diagnosed here
             instead of surfacing as an opaque prover failure.
     """
-    entries, _ = chain_entries(log)
+    entries, root = chain_entries(log)
     preflight_policy_check(entries)
-    public = derive_public_inputs(log, policy_version)
+    public = public_inputs_for(entries, root, policy_version)
     return run_prover(build_witness(entries), public, out_path, config)
