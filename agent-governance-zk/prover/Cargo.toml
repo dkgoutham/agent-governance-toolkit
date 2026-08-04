@@ -1,8 +1,8 @@
 #
-# The zkVM prover workspace (ADR 0033, build-plan PR 2). Separate from the
+# The zkVM prover workspace (ADR 0033). Separate from the
 # stable agent-governance-zk workspace above it so the RISC Zero toolchain is
 # never a prerequisite for building or testing zk-core: a prover-toolchain
-# failure must not block the stable crates or the PR 3 verifier.
+# failure must not block the stable crates or the verifier.
 [workspace]
 members = ["host", "methods"]
 resolver = "2"

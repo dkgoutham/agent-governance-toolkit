@@ -55,14 +55,14 @@ pub struct PublicInputs {
     /// identical. Verifiers MUST NOT put backslashes or quotes here: a
     /// backslash-containing input can byte-collide with the escaped spelling
     /// of a different logical value (a recorded backspace control spells
-    /// `\b`, colliding with a literal backslash-b input). The PR 3 verifier
+    /// `\b`, colliding with a literal backslash-b input). The verifier
     /// CLI rejects such inputs before they reach this comparison.
     pub policy_version: String,
 }
 
 /// Evaluate the compliance predicate.
 ///
-/// Deterministic, allocation-light, no I/O: the PR 2 guest runs exactly this
+/// Deterministic, allocation-light, no I/O: the guest runs exactly this
 /// function over the private witness and commits the public inputs.
 ///
 /// # Errors
@@ -71,7 +71,7 @@ pub struct PublicInputs {
 /// order. Order of checks per entry: canonical parse, chain linkage,
 /// timestamp window, decision rules. The root comparison runs last because
 /// it needs every leaf.
-// The error carries both roots (128 bytes of hex text) because the PR 3
+// The error carries both roots (128 bytes of hex text) because the
 // verifier surfaces them; it is constructed at most once per evaluation.
 #[allow(clippy::result_large_err)]
 pub fn evaluate(witness: &Witness<'_>, public: &PublicInputs) -> Result<(), Violation> {

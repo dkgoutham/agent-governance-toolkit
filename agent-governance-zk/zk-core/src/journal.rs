@@ -1,7 +1,7 @@
 //! Journal framing: the public-input codec of the proof.
 //!
 //! The zkVM guest commits exactly one journal to the receipt; the host
-//! embeds the same bytes in the proof bundle; the standalone verifier (PR 3)
+//! embeds the same bytes in the proof bundle; the standalone verifier
 //! decodes them to learn what was attested. All three sides use this module,
 //! so the encoded form can never drift between the party producing it and
 //! the party checking it.

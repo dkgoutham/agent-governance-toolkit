@@ -1,10 +1,10 @@
 # zkVM prover workspace
 
 Guest and host prover for the zk-attested compliance proof (ADR 0033,
-build-plan PR 2). This workspace is **excluded** from the stable
+ADR 0033). This workspace is **excluded** from the stable
 `agent-governance-zk` workspace: everything here needs the RISC Zero
 toolchain, and nothing outside it may inherit that requirement. The
-standalone verifier (PR 3) lives with the stable crates and never builds
+standalone verifier lives with the stable crates and never builds
 this workspace.
 
 ## Crates
@@ -46,7 +46,7 @@ committed journal (base64), the bincode poseidon2 succinct receipt
 (base64), the guest image id, the hash schema version (`1.1`), and
 timestamps.
 
-**The verifier contract (PR 3): check the receipt against a pinned image id
+**The verifier contract: check the receipt against a pinned image id
 held out-of-band. The bundle's `image_id` field is informational only.** A
 receipt is evidence of *this* predicate only when verified against this
 build's image id; a verifier that trusts the id carried inside the bundle
@@ -58,7 +58,7 @@ image id, not a journal field, pins the schema the guest enforces).
 ## Witness and journal
 
 Both codecs live in `zk-core` (`witness.rs`, `journal.rs`) and are shared
-byte-for-byte by the guest, this host, and the PR 3 verifier. The witness
+byte-for-byte by the guest, this host, and the verifier. The witness
 carries only the canonical entry bytes Python emitted; every predicate
 field is re-derived inside the guest from the same bytes whose SHA-256 the
 Merkle root binds.
@@ -73,7 +73,7 @@ Reproduce with `zk-prover cycles <witness> <root> <count> <start> <end>
 | 100 | 1,354,012 | 1,572,864 | 2 |
 | 10,000 | 142,530,372 | 160,956,416 | 154 |
 
-Two calibration points against the spike (`.claude/zk/SPIKE-FINDINGS.md`):
+Two calibration points against the spike:
 
 - **The accelerated sha2 patch is active and verified.** The guest builds
   `sha2` from RISC Zero's fork (pinned by rev in `methods/guest/Cargo.toml`),
@@ -84,14 +84,14 @@ Two calibration points against the spike (`.claude/zk/SPIKE-FINDINGS.md`):
   stopped taking.
 - **10k entries cost 161M total cycles vs the spike's 94.9M.** The spike's
   format (b) guest read predicate fields from a fixed side record and did
-  not check chain linkage. The landed witness design (PR #5) is bytes-only —
+  not check chain linkage. The landed witness design is bytes-only —
   soundness-motivated: there is no second copy of any field to disagree
   with the hashed bytes — so the guest additionally runs the canonical
   scanner, timestamp parse, and per-entry chain-linkage check
   (~7.4k extra user cycles/entry over the spike's ~6.9k). At published
   commodity-GPU throughput (~250k–1M cycles/s) 10k entries remain minutes
   of proving, inside the kill criterion; re-measure on the target GPU
-  before quoting a benchmark (PR 7).
+  before quoting a benchmark.
 
 ## Dependency licenses and patents
 
@@ -110,4 +110,4 @@ patent-adjacent step — is on this off-chain verification path.
   null — today that is every entry written by the Rego, Cedar, authority,
   and no-policies-loaded paths. This is fail-closed and correct: such logs
   cannot support a policy-version claim. It is documented as a scope limit
-  (PR 7), not patched in the predicate.
+  not patched in the predicate.

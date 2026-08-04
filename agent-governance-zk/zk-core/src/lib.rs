@@ -1,8 +1,8 @@
 //! Deterministic core of the AGT zk-attested compliance proof (ADR 0033).
 //!
 //! This crate is the host-side and guest-side shared logic: the zkVM guest
-//! (PR 2) executes exactly these functions inside the proof, and the
-//! standalone verifier (PR 3) reuses them outside it. Everything here is
+//! executes exactly these functions inside the proof, and the
+//! standalone verifier reuses them outside it. Everything here is
 //! `#![forbid(unsafe_code)]`, allocation-light, deterministic, and free of
 //! I/O, time, and randomness, so it compiles unchanged for the RISC Zero
 //! guest target.

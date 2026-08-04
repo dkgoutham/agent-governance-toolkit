@@ -1,5 +1,5 @@
-//! Minimal prover CLI. The operator-facing surface arrives with `agt zk`
-//! (build-plan PR 5); this binary exists so proving and the spike's
+//! Minimal prover CLI. The operator-facing surface arrives with `agt zk`;
+//! this binary exists so proving and the spike's
 //! cycle-count check are runnable today.
 
 use std::fs;

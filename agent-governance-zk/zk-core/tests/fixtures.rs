@@ -22,7 +22,7 @@ use zk_core::scan::{parse_entry, EntryView};
 use zk_core::witness::{Witness, MAGIC, VERSION};
 
 /// Every frozen scenario in `testdata/`, including the 5- and 6-entry
-/// padded-tree boundary sizes the build plan calls out.
+/// padded-tree boundary sizes.
 const FIXTURES: [&str; 7] = [
     "n1_minimal",
     "n2_escapes",

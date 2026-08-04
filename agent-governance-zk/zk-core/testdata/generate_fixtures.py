@@ -8,12 +8,12 @@ production zk bridge itself — ``AuditEntry.canonical_bytes()`` and
 by asserting its SHA-256 equals the production ``entry_hash``, so the
 captured bytes can never be a parallel serializer's output. (This helper
 originally carried its own copy of the preimage reconstruction and the
-AGZW framing, predating the bridge; build-plan PR 4 consolidated it onto
+AGZW framing, predating the bridge; a later change consolidated it onto
 the one production emitter.)
 
 Outputs, per scenario, into this directory:
 
-- ``<name>.witness.bin``  — the PR 1 witness layout (little-endian):
+- ``<name>.witness.bin``  — the witness layout (little-endian):
   ``b"AGZW"``, ``u16`` version = 1, ``u32`` entry count, then per entry a
   ``u32`` length and that many canonical bytes.
 - ``<name>.expected.json`` — capture metadata::

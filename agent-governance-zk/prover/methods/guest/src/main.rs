@@ -3,9 +3,9 @@
 //! Everything of substance is a `zk-core` call — the witness framing, the
 //! canonical scan, the entry hashing, the §9.3 Merkle rebuild, and the
 //! compliance predicate are the exact functions the stable workspace tests
-//! and the PR 3 verifier reuse. This file only moves bytes: read the two
+//! and the verifier reuse. This file only moves bytes: read the two
 //! frames, evaluate, commit. Reimplementing any of that here would reopen
-//! the divergence PRs A/B and #5 closed.
+//! the divergence the merkle, canonicalization, and witness-layout fixes closed.
 //!
 //! A predicate violation panics, so no receipt exists for a non-compliant
 //! witness. On success the guest commits the public-input journal bytes it

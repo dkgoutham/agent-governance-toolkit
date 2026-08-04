@@ -1,5 +1,5 @@
 //! The full standalone path: prove a frozen fixture here, hand the bundle
-//! JSON to the PR 3 verifier exactly as an offline auditor would receive
+//! JSON to the verifier exactly as an offline auditor would receive
 //! it, and require the journal-derived public inputs back.
 //!
 //! This is also where the verifier's out-of-band pin is held to the truth:

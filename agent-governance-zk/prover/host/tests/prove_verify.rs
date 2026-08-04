@@ -6,7 +6,7 @@
 //! panics (no receipt) on a tampered witness or wrong public inputs. The
 //! prove test exercises the full path once: poseidon2 succinct receipt out,
 //! risc0 verification against the compile-time image id, journal decode
-//! back to the attested inputs. The standalone verifier is PR 3.
+//! back to the attested inputs. The standalone verifier is a separate crate.
 
 use base64::engine::general_purpose::STANDARD as BASE64;
 use base64::Engine as _;
@@ -82,7 +82,7 @@ fn prove_then_verify_round_trips_the_minimal_fixture() {
     assert_eq!(bundle.public_inputs.entry_count, public.entry_count);
     assert_eq!(bundle.public_inputs.policy_version, public.policy_version);
 
-    // What PR 3 will do: deserialize the receipt, verify it against a PINNED
+    // What the verifier does: deserialize the receipt, verify it against a PINNED
     // image id (the compile-time one here — never the bundle's own field),
     // then decode the journal to learn what was attested.
     let receipt_bytes = BASE64.decode(&bundle.receipt_b64).unwrap();

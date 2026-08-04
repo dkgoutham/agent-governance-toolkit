@@ -1,5 +1,5 @@
 //! Standalone offline verifier for AGT zk-compliance proof bundles
-//! (ADR 0033, build-plan PR 3).
+//! (ADR 0033).
 //!
 //! This crate is the trust anchor of the feature: an auditor runs it on a
 //! clean machine, offline, without AGT, without the prover toolchain, and

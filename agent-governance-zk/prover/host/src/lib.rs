@@ -1,4 +1,4 @@
-//! Host prover for the AGT zk-attested compliance proof (ADR 0033, PR 2).
+//! Host prover for the AGT zk-attested compliance proof (ADR 0033).
 //!
 //! Runs the [`zk_methods::ZK_GUEST_ELF`] guest over a witness blob and a set
 //! of public inputs, and packages the result as a [`ProofBundle`]: the
@@ -10,7 +10,7 @@
 //! The bundle embeds the guest's image id so humans can see which predicate
 //! build produced it, but a verifier MUST NOT trust that field: a receipt
 //! only attests this predicate when checked against an image id the verifier
-//! pins out-of-band (the PR 3 verifier ships with its expected id compiled
+//! pins out-of-band (the verifier ships with its expected id compiled
 //! in). Trusting the bundle's self-reported id would let an attacker prove a
 //! do-nothing guest and label it with its own id — the same downgrade shape
 //! the v1.1 hash work closed: the thing that pins the schema cannot be the

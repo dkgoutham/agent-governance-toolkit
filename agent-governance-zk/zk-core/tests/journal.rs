@@ -1,7 +1,7 @@
 //! Round-trip and strict-rejection tests for the journal codec.
 //!
 //! The journal is the shared public-input encoding: the guest commits it,
-//! the host embeds it in the proof bundle, and the PR 3 verifier decodes it.
+//! the host embeds it in the proof bundle, and the verifier decodes it.
 //! Every ambiguous or malformed blob must be rejected loudly — a journal
 //! with two readings would let the bundle and the receipt disagree about
 //! what was attested.

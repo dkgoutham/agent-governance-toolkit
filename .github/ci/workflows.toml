@@ -184,7 +184,7 @@ run = "cargo run --release --locked -p zk-verifier -- verify zk-verifier/testdat
 
 # Separate job for the zkVM prover workspace: it needs the RISC Zero guest
 # toolchain (rzup-managed Rust 1.88 + r0vm), so a prover-toolchain failure
-# must never block the stable zk-core job above or the PR 3 verifier.
+# must never block the stable zk-core job above or the verifier.
 [[workflow.job]]
 id = "prover"
 name = "Prover build and test (zkVM toolchain)"

@@ -11,7 +11,7 @@
 //!   `"0" * 64`, and the parent rule is then applied uniformly. That yields
 //!   the spec's `Z(k)` empty-subtree values without computing them
 //!   specially; padding a higher level with the raw zero string instead of
-//!   `Z(k)` is the historical bug PR A fixed.
+//!   `Z(k)` is the historical bug the padding fix corrected.
 //! - §9.3.2: with a single leaf the root is that leaf itself; nothing is
 //!   hashed.
 //!

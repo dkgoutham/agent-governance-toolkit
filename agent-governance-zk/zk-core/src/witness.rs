@@ -24,7 +24,7 @@
 //! hashes and fails the public Merkle root — but strict decoding keeps
 //! malformed blobs loud instead of quietly reinterpreted.
 //!
-//! Python is the only emitter of this layout (the PR 4 witness builder);
+//! Python is the only emitter of this layout (the witness builder);
 //! there is intentionally no Rust encoder to drift against it.
 
 use core::fmt;

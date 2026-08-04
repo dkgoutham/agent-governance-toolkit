@@ -1,7 +1,7 @@
 # Dependency Audit: agent-governance-zk prover workspace (RISC Zero 3.0.6)
 
 **Date:** 2026-08-03
-**PR:** feat/zk-guest-prover (build-plan PR 2)
+**Component:** zk prover workspace (guest + host)
 **Lockfiles changed:** `agent-governance-zk/prover/Cargo.lock` (new),
 `agent-governance-zk/prover/methods/guest/Cargo.lock` (new)
 
@@ -61,7 +61,7 @@ grant covers the RISC Zero code that does run.
 
 No RustSec advisories against `risc0-zkvm` 3.0.6 or the pinned transitives
 at audit time. `bincode` 1.x is used only to serialize/deserialize receipts
-we produce ourselves; untrusted-bundle hardening is the PR 3 verifier's
+we produce ourselves; untrusted-bundle hardening is the verifier's
 concern and is noted there.
 
 ## Breaking change risk

@@ -8,7 +8,7 @@ executes inside the proof and that the standalone verifier reuses outside it.
 
 - `agent-governance-rust`'s `build-rust` CI job runs
   `cargo build --release --workspace`. The zk crates must never be pulled into
-  that job: the prover side (PR 2) needs the RISC Zero guest toolchain, which
+  that job: the prover side needs the RISC Zero guest toolchain, which
   the repo toolchain does not provide.
 - The zkVM guest builds with RISC Zero's pinned Rust 1.88, so this workspace
   pins `rust-version = "1.88"` to keep every crate here guest-compatible.
@@ -23,7 +23,7 @@ executes inside the proof and that the standalone verifier reuses outside it.
 | `zk-core` | Witness framing, public-input journal codec, canonical audit-entry scanner, entry hash and chain linkage, spec §9.3 Merkle root, and the compliance predicate — as pure functions with no zkVM dependency. |
 | `zk-verifier` | The standalone offline verifier and its `verify` CLI: checks a proof bundle's receipt against a pinned image id held out-of-band and reports only journal-derived public inputs. Uses `risc0-zkvm`'s verification path (`default-features = false`), which builds on plain stable Rust with no zkVM toolchain. |
 
-`zk-core`'s sole dependency is the `sha2` crate. The PR 2 guest swaps it for
+`zk-core`'s sole dependency is the `sha2` crate. The guest swaps it for
 RISC Zero's accelerated SHA-256 precompile via a `[patch]`, which only works
 because all hashing in this workspace goes through `sha2`.
 
@@ -46,12 +46,9 @@ argument lives in `zk-core`'s crate docs and `scan` module docs.
 
 ## References
 
-- Build plan: [ZK-FORK-BUILD-PLAN.md](../.claude/zk/ZK-FORK-BUILD-PLAN.md)
-  (PR 1 section).
-- Spike measurements and backend choice: `.claude/zk/SPIKE-FINDINGS.md` and
-  the backend-decision section of `docs/adr/0033-zk-attested-compliance-proof.md`
-  (both land via the `chore/zk-groundwork` PR; plain paths here so stacked
-  link checks stay green until it merges).
+- Backend choice and rationale: the backend-decision section of
+  `docs/adr/0033-zk-attested-compliance-proof.md` (a plain path, not a link:
+  the ADR lands on its own branch, so a link check on this branch stays green).
 - Byte-form and Merkle contract:
   [AUDIT-COMPLIANCE-1.0.md](../docs/specs/AUDIT-COMPLIANCE-1.0.md) §4.4,
   §9.3.
