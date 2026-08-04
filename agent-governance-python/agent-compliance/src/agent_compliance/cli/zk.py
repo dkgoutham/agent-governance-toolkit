@@ -329,3 +329,69 @@ def verify(
         click.echo("PASS")
     else:
         click.echo(report, nl=False)
+
+
+@zk.command(name="inspect")
+@click.argument("bundle_path", type=click.Path(exists=True, dir_okay=False))
+@click.pass_obj
+def inspect(ctx_obj: Any, bundle_path: str) -> None:
+    """Print a bundle's claims WITHOUT verifying the receipt.
+
+    \b
+    BUNDLE_PATH  Proof bundle JSON written by 'agt zk prove'.
+
+    Shows the public inputs, hash schema version, image id, and risc0
+    version exactly as the bundle states them. Nothing is checked: every
+    printed value is an UNVERIFIED claim, and a tampered bundle prints
+    just as happily as a genuine one. Run 'agt zk verify' to check the
+    receipt. Needs no zk binaries.
+    """
+    from agent_compliance.zk import ProofBundle, ZkError
+
+    try:
+        bundle = ProofBundle.load(bundle_path)
+    except ZkError as exc:
+        raise click.ClickException(str(exc)) from exc
+    except OSError as exc:
+        raise click.ClickException(str(exc)) from exc
+
+    public = bundle.public_inputs
+    if ctx_obj is not None and ctx_obj.output_json:
+        click.echo(
+            json.dumps(
+                {
+                    "receipt_checked": False,
+                    "bundle_path": bundle_path,
+                    "bundle_version": bundle.bundle_version,
+                    "hash_schema_version": bundle.hash_schema_version,
+                    "image_id": bundle.image_id,
+                    "risc0_version": bundle.risc0_version,
+                    "created_at_unix": bundle.created_at_unix,
+                    "public_inputs": {
+                        "root": public.root,
+                        "entry_count": public.entry_count,
+                        "window_start_micros": public.window_start_micros,
+                        "window_end_micros": public.window_end_micros,
+                        "policy_version": public.policy_version,
+                    },
+                },
+                indent=2,
+            )
+        )
+        return
+
+    click.echo(f"bundle:              {bundle_path}")
+    click.echo(f"  bundle_version:    {bundle.bundle_version}")
+    click.echo(f"  hash_schema:       {bundle.hash_schema_version}")
+    click.echo(f"  image_id:          {bundle.image_id}")
+    click.echo(f"  risc0_version:     {bundle.risc0_version}")
+    click.echo(f"  created_at_unix:   {bundle.created_at_unix}")
+    click.echo("  public_inputs:")
+    click.echo(f"    root:            {public.root}")
+    click.echo(f"    entry_count:     {public.entry_count}")
+    click.echo(f"    window_micros:   [{public.window_start_micros}, {public.window_end_micros}]")
+    click.echo(f"    policy_version:  {public.policy_version}")
+    click.echo(
+        "NOT VERIFIED: these are the bundle's own claims; the receipt was "
+        "not checked. Run 'agt zk verify' before trusting any of them."
+    )
