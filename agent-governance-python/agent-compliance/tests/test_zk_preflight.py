@@ -69,6 +69,33 @@ def test_prove_log_diagnoses_before_invoking_prover() -> None:
         prove_log(log, "/tmp/never-written.json")
 
 
+def test_sub_minute_offset_timestamp_gets_clear_diagnostic() -> None:
+    """Offsets isoformat renders as +HH:MM:SS are outside the guest grammar.
+
+    The guest would reject the entry fail-closed (BadTimestamp); the
+    Python side must say so instead of surfacing an opaque prover panic.
+    """
+    from datetime import datetime, timedelta, timezone
+
+    from agentmesh.governance.audit import AuditEntry, MerkleAuditChain
+
+    from agent_compliance.zk import derive_public_inputs
+
+    chain = MerkleAuditChain()
+    chain.add_entry(
+        AuditEntry(
+            timestamp=datetime(
+                2026, 7, 20, 10, 0, tzinfo=timezone(timedelta(seconds=30))
+            ),
+            event_type="tool_invocation",
+            agent_did="did:agent:exotic",
+            action="files.read",
+        )
+    )
+    with pytest.raises(ValueError, match="sub-minute UTC offset"):
+        derive_public_inputs(chain, policy_version="2.1.0")
+
+
 def test_preflight_passes_versioned_and_decision_free_logs() -> None:
     log = AuditLog()
     log.log("tool_invocation", "did:agent:a", "files.read")

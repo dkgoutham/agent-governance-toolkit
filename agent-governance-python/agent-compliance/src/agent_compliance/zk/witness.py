@@ -20,6 +20,7 @@ so there is no second encoder to drift against.
 
 from __future__ import annotations
 
+import re
 import struct
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
@@ -59,9 +60,23 @@ def timestamp_micros(dt: datetime) -> int:
 
     Matches zk-core's ``parse_isoformat`` convention: an aware datetime is
     converted through its offset, a naive one is taken as UTC.
+
+    Raises:
+        ValueError: When the offset has a sub-minute component. For such
+            datetimes ``isoformat()`` emits an ``+HH:MM:SS`` offset, which
+            the zk guest's timestamp parser rejects (fail-closed) — so the
+            entry cannot be attested, and this diagnostic beats an opaque
+            prover failure.
     """
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
+    offset = dt.utcoffset()
+    if offset is not None and offset % timedelta(minutes=1):
+        raise ValueError(
+            f"timestamp {dt.isoformat()} has a sub-minute UTC offset; its "
+            "isoformat text is outside the grammar the zk guest accepts, "
+            "so an entry stamped with it cannot be proven"
+        )
     return (dt - _EPOCH) // timedelta(microseconds=1)
 
 
@@ -185,6 +200,8 @@ def public_inputs_for(
     ``prove_log``), so the witness and the public inputs can never be
     derived from two different snapshots of a growing log.
     """
+    if not re.fullmatch(r"[0-9a-f]{64}", root):
+        raise ValueError(f"root is not 64 lowercase hex characters: {root!r}")
     if policy_version is None:
         versions = {
             e.policy_version
