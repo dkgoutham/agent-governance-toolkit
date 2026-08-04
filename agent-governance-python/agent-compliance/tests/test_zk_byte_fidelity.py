@@ -35,13 +35,30 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import struct
 from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
 
-pytest.importorskip("agentmesh", reason="byte-fidelity tests need agent-mesh")
+# In environments without agent-mesh these tests skip — EXCEPT where
+# AGT_ZK_REQUIRE_AGENTMESH is set (the agent-compliance CI job, which
+# installs agent-mesh precisely so this suite runs). There a missing or
+# broken agentmesh import is a hard failure: the byte-fidelity suite is the
+# load-bearing guard of the witness contract and must never skip silently
+# in CI.
+try:
+    import agentmesh  # noqa: F401
+except ImportError as exc:
+    if os.environ.get("AGT_ZK_REQUIRE_AGENTMESH"):
+        raise RuntimeError(
+            "AGT_ZK_REQUIRE_AGENTMESH is set but agentmesh cannot be "
+            f"imported — the byte-fidelity suite would silently skip: {exc}"
+        ) from exc
+    pytest.skip(
+        f"byte-fidelity tests need agent-mesh: {exc}", allow_module_level=True
+    )
 
 from agentmesh.governance.audit import AuditEntry, AuditLog, MerkleAuditChain  # noqa: E402
 
@@ -50,6 +67,12 @@ from agent_compliance.zk.witness import build_witness, derive_public_inputs  # n
 TESTDATA = (
     Path(__file__).resolve().parents[3] / "agent-governance-zk" / "zk-core" / "testdata"
 )
+
+if os.environ.get("AGT_ZK_REQUIRE_AGENTMESH") and not TESTDATA.is_dir():
+    raise RuntimeError(
+        "AGT_ZK_REQUIRE_AGENTMESH is set but the zk-core testdata fixtures "
+        f"are missing at {TESTDATA} — the fixture oracle would silently skip"
+    )
 
 pytestmark = pytest.mark.skipif(
     not TESTDATA.is_dir(),
