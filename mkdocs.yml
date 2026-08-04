@@ -245,6 +245,8 @@ nav:
     - "ADR-0023: Hypervisor Delta Engine": adr/0023-append-only-delta-engine-for-hypervisor-audit.md
     - "ADR-0024: RL Training Governance": adr/0024-rl-training-governance-with-violation-penalties.md
     - "ADR-0025: Structural Typing Protocols": adr/0025-structural-typing-for-sink-and-source-protocols.md
+    - "ADR-0033: ZK Compliance Proof": adr/0033-zk-attested-compliance-proof.md
+    - "ADR-0034: zkTLS Outcome Attestation": adr/0034-zktls-outcome-attestation.md
   - Reference:
     - Benchmarks: reference/benchmarks.md
     - Comparison: reference/comparison.md

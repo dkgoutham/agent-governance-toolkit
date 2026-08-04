@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, zk ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, zk ]
   schedule:
     - cron: "0 6 * * *" # Daily at 06:00 UTC
 
@@ -919,9 +919,12 @@ jobs:
           use-verbose-mode: 'no'
           config-file: '.github/linters/markdown-link-check.json'
           # Only check links in files changed by the PR/push to avoid
-          # pre-existing broken links blocking unrelated work.
+          # pre-existing broken links blocking unrelated work. The base must
+          # follow the PR base, or a PR into a non-main branch diffs against
+          # main and picks up every file the two branches differ by.
+          # base_ref is empty on push and schedule, where main is correct.
           check-modified-files-only: 'yes'
-          base-branch: main
+          base-branch: ${{ github.base_ref || 'main' }}
 
   # ── Workflow security audit (only when workflows change) ─────────────
   workflow-security:
