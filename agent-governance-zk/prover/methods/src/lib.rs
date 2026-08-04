@@ -1,6 +1,3 @@
-// Copyright (c) Microsoft Corporation.
-// Licensed under the MIT License.
-
 //! Compiled zkVM guest artifacts: `ZK_GUEST_ELF` (the guest binary the host
 //! executes and proves) and `ZK_GUEST_ID` (its image id).
 //!

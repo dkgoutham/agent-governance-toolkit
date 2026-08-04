@@ -1,6 +1,3 @@
-// Copyright (c) Microsoft Corporation.
-// Licensed under the MIT License.
-
 //! Black-box acceptance vectors for the standalone proof-bundle verifier.
 //!
 //! Written from the verifier contract (prover/README.md, "The proof bundle,

@@ -1,5 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
 """Tests for human-in-the-loop approval workflows."""
 
 import pytest

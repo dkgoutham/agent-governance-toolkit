@@ -1,6 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
-
 """
 AGT — Unified CLI for the Agent Governance Toolkit.
 

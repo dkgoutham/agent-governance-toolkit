@@ -1,5 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
 """Conformance tests pinning Merkle tree construction for the audit chain.
 
 These tests are written from AUDIT-COMPLIANCE-1.0 Section 9.3 (Merkle tree

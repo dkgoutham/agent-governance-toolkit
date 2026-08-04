@@ -1,5 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
 """Tests for the ``agt zk`` CLI group.
 
 Layered so CI needs no zk binary:

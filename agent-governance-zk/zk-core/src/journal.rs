@@ -1,6 +1,3 @@
-// Copyright (c) Microsoft Corporation.
-// Licensed under the MIT License.
-
 //! Journal framing: the public-input codec of the proof.
 //!
 //! The zkVM guest commits exactly one journal to the receipt; the host

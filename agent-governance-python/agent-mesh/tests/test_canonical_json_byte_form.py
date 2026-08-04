@@ -1,5 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
 """Pin the canonical-JSON byte form that ``AuditEntry.compute_hash`` hashes.
 
 ``compute_hash`` (audit.py) builds a sixteen-field dict and serializes it with

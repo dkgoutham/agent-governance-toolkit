@@ -1,5 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
 """Witness and public-input construction from a live audit chain.
 
 The witness layout is the zk-core format (b) framing (``witness.rs``):

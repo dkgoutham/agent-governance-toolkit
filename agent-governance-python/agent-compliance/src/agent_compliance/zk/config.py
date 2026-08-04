@@ -1,5 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
 """Configuration for invoking the Rust prover and verifier binaries."""
 
 from __future__ import annotations

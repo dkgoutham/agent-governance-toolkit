@@ -1,6 +1,3 @@
-// Copyright (c) Microsoft Corporation.
-// Licensed under the MIT License.
-
 //! Standalone offline verifier for AGT zk-compliance proof bundles
 //! (ADR 0033, build-plan PR 3).
 //!

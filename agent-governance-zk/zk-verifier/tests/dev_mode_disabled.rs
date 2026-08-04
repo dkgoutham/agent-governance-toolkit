@@ -1,6 +1,3 @@
-// Copyright (c) Microsoft Corporation.
-// Licensed under the MIT License.
-
 //! `RISC0_DEV_MODE` must be incapable of downgrading the verifier.
 //!
 //! Without the `disable-dev-mode` feature, this environment variable makes

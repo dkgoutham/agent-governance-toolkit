@@ -1,4 +1,3 @@
-# Copyright (c) Microsoft Corporation. Licensed under the MIT License.
 """Conformance tests for the AGT ZK Compliance Proof specification.
 
 Covers docs/specs/ZK-COMPLIANCE-PROOF-1.0.md: public inputs (S4), the

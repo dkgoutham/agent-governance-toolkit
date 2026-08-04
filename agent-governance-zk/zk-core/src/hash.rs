@@ -1,6 +1,3 @@
-// Copyright (c) Microsoft Corporation.
-// Licensed under the MIT License.
-
 //! Entry hashing (spec §4.4 steps 3–4) and the 64-character lowercase-hex
 //! digest text form that the whole audit chain works in.
 //!

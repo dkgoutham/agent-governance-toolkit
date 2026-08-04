@@ -1,5 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
 """Coverage for the seven fields newly bound into the v1.1 audit entry hash.
 
 Spec v1.1 (AUDIT-COMPLIANCE-1.0.md) S4.3.1/S4.4 widens the canonical entry hash from the

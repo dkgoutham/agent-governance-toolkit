@@ -1,5 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
 """
 High-level governance wrapper — 2-line integration for any agent framework.
 

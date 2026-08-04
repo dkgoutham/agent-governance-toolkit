@@ -1,6 +1,3 @@
-// Copyright (c) Microsoft Corporation.
-// Licensed under the MIT License.
-
 //! The zkVM guest: the ADR 0033 proof statement, executed inside the proof.
 //!
 //! Everything of substance is a `zk-core` call — the witness framing, the

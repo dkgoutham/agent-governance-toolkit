@@ -1,6 +1,3 @@
-// Copyright (c) Microsoft Corporation.
-// Licensed under the MIT License.
-
 //! Host prover for the AGT zk-attested compliance proof (ADR 0033, PR 2).
 //!
 //! Runs the [`zk_methods::ZK_GUEST_ELF`] guest over a witness blob and a set

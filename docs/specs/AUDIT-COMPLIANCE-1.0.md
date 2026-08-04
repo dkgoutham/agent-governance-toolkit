@@ -1,4 +1,3 @@
-<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
 <!-- Status: DRAFT | Version: 1.1 | Last updated: 2026-07-18 -->
 
 # AGT Audit and Compliance Specification

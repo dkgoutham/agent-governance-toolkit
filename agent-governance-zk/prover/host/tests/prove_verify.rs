@@ -1,6 +1,3 @@
-// Copyright (c) Microsoft Corporation.
-// Licensed under the MIT License.
-
 //! Guest wiring and prove→verify smoke tests over the frozen zk-core
 //! fixtures (real captures from the Python audit chain).
 //!

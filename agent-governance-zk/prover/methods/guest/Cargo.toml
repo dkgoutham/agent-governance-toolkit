@@ -1,5 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
 [package]
 name = "zk-guest"
 description = "RISC Zero guest running the zk-core compliance predicate (ADR 0033)"

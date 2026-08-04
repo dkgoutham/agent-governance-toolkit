@@ -1,6 +1,3 @@
-// Copyright (c) Microsoft Corporation.
-// Licensed under the MIT License.
-
 //! Deterministic core of the AGT zk-attested compliance proof (ADR 0033).
 //!
 //! This crate is the host-side and guest-side shared logic: the zkVM guest

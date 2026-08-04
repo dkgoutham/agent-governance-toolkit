@@ -1,6 +1,3 @@
-// Copyright (c) Microsoft Corporation.
-// Licensed under the MIT License.
-
 //! Witness framing: length-prefixed canonical entry bytes.
 //!
 //! This is the fixed-layout binary witness the spike selected (format (b)):

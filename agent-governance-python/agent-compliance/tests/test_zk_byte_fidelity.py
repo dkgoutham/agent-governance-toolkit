@@ -1,5 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
 """Byte-fidelity triangulation for the zk witness builder.
 
 The proof pipeline stands on one property: the per-entry bytes the witness

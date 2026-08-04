@@ -1,5 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
 #
 # The zkVM prover workspace (ADR 0033, build-plan PR 2). Separate from the
 # stable agent-governance-zk workspace above it so the RISC Zero toolchain is

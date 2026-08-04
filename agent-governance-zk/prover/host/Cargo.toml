@@ -1,5 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
 [package]
 name = "zk-prover"
 description = "Host prover for the AGT zk-attested compliance proof: runs the zkVM guest and emits a proof bundle"

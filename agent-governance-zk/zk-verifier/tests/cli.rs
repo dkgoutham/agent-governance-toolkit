@@ -1,6 +1,3 @@
-// Copyright (c) Microsoft Corporation.
-// Licensed under the MIT License.
-
 //! Arg-wiring tests for the `verify` binary. The cryptographic contract is
 //! pinned by the black-box `bundle_vectors` suite against the library;
 //! these only prove the CLI routes its arguments into that library — the

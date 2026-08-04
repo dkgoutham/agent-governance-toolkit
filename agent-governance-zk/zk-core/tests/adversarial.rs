@@ -1,5 +1,3 @@
-// Copyright (c) Microsoft Corporation.
-// Licensed under the MIT License.
 //! Adversarial black-box tests for `zk-core`: the soundness property.
 //!
 //! No witness may make the predicate observe a field value inconsistent with

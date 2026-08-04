@@ -1,6 +1,3 @@
-// Copyright (c) Microsoft Corporation.
-// Licensed under the MIT License.
-
 //! Offline bundle verification CLI. Exit code 0 means the receipt verified
 //! against the pinned image id and the printed values are the ones the
 //! receipt commits; anything else is a rejection.

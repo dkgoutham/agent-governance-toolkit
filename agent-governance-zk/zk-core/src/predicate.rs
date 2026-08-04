@@ -1,6 +1,3 @@
-// Copyright (c) Microsoft Corporation.
-// Licensed under the MIT License.
-
 //! The compliance predicate — the ADR 0033 proof statement as one pure
 //! function.
 //!

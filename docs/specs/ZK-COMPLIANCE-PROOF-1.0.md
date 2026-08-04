@@ -1,4 +1,3 @@
-<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT License. -->
 <!-- Status: DRAFT | Version: 1.0 | Last updated: 2026-08-04 -->
 
 # AGT ZK Compliance Proof Specification

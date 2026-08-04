@@ -1,5 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
 """Capture frozen zk-core fixtures from the real Python audit implementation.
 
 Every witness here is produced by the production ``MerkleAuditChain`` /

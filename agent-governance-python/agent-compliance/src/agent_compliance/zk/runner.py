@@ -1,5 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
 """Invoke the Rust prover and verifier binaries as subprocesses.
 
 The bundle JSON is authored by the Rust prover and checked by the Rust

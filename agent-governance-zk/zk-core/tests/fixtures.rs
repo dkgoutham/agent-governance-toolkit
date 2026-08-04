@@ -1,5 +1,3 @@
-// Copyright (c) Microsoft Corporation.
-// Licensed under the MIT License.
 //! Frozen-fixture conformance for `zk-core`.
 //!
 //! Black-box per CONTRIBUTING.md: every expectation here is authored from

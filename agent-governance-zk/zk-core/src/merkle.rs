@@ -1,6 +1,3 @@
-// Copyright (c) Microsoft Corporation.
-// Licensed under the MIT License.
-
 //! Merkle root per AUDIT-COMPLIANCE-1.0 §9.3: a perfect binary tree over
 //! 64-character hex text nodes.
 //!

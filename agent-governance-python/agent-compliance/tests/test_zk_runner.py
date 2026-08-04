@@ -1,5 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
 """Runner error paths, and the local end-to-end prove→verify test.
 
 The e2e test is the only one that proves the actual Rust prover decodes a

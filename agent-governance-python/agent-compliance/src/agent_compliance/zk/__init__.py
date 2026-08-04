@@ -1,5 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
 """zk-attested compliance proofs over agent-mesh audit logs (ADR 0033).
 
 Python side of the proving pipeline: build the binary witness and the

@@ -1,4 +1,3 @@
-# Copyright (c) Microsoft Corporation. Licensed under the MIT License.
 name: Dependency Review
 on:
   pull_request:

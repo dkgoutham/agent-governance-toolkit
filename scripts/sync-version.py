@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
 """Synchronise every package manifest in the repo to the version in ./VERSION.
 
 Usage:

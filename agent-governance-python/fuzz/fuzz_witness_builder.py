@@ -1,6 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
-
 """Fuzz target for the zk witness builder and public-input derivation.
 
 Drives adversarial field content through the production audit chain into

@@ -1,5 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
 [package]
 name = "zk-methods"
 description = "Embeds the compiled zkVM guest: exports ZK_GUEST_ELF and ZK_GUEST_ID (the image id verifiers must pin)"

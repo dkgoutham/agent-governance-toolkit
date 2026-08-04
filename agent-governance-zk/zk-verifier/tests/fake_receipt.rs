@@ -1,6 +1,3 @@
-// Copyright (c) Microsoft Corporation.
-// Licensed under the MIT License.
-
 //! A forged `InnerReceipt::Fake` bundle must never verify.
 //!
 //! risc0's fake receipts carry no cryptographic content and pass

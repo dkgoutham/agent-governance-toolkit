@@ -1,6 +1,3 @@
-// Copyright (c) Microsoft Corporation.
-// Licensed under the MIT License.
-
 //! Canonical v1.1 entry scanner — the field-binding core of the proof.
 //!
 //! # Why fields are scanned, not carried

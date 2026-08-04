@@ -1,6 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
-
 """``agt zk`` — prove, verify, and inspect zk compliance proof bundles.
 
 Subcommands:

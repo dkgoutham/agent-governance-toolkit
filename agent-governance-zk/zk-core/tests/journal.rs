@@ -1,6 +1,3 @@
-// Copyright (c) Microsoft Corporation.
-// Licensed under the MIT License.
-
 //! Round-trip and strict-rejection tests for the journal codec.
 //!
 //! The journal is the shared public-input encoding: the guest commits it,

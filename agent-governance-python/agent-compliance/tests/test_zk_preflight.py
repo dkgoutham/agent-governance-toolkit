@@ -1,5 +1,3 @@
-# Copyright (c) Microsoft Corporation.
-# Licensed under the MIT License.
 """The null-policy_version pre-flight diagnostic (fail-closed scope limit).
 
 Logs whose decision-bearing entries come from the Rego/Cedar/authority/
