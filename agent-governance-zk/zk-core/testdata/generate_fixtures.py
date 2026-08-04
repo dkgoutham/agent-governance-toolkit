@@ -4,11 +4,14 @@
 
 Every witness here is produced by the production ``MerkleAuditChain`` /
 ``AuditLog`` code on this branch (the v1.1 sixteen-field canonical hash and
-the spec §9.3 Merkle construction). The canonical preimage of each entry is
-reconstructed exactly as ``AuditEntry.compute_hash`` builds it and then
-*proved* to be the true preimage by asserting its SHA-256 equals the
-production ``entry_hash`` — so the captured bytes are verified-equal to what
-the chain actually hashed, never a parallel serializer's output.
+the spec §9.3 Merkle construction). Preimages and framing come from the
+production zk bridge itself — ``AuditEntry.canonical_bytes()`` and
+``agent_compliance.zk.build_witness`` — and each preimage is *proved* true
+by asserting its SHA-256 equals the production ``entry_hash``, so the
+captured bytes can never be a parallel serializer's output. (This helper
+originally carried its own copy of the preimage reconstruction and the
+AGZW framing, predating the bridge; build-plan PR 4 consolidated it onto
+the one production emitter.)
 
 Outputs, per scenario, into this directory:
 
@@ -41,7 +44,7 @@ that is a breaking change to the audit chain — and hand-review the diff.
 
 Run from the repository root:
 
-    PYTHONPATH=agent-governance-python/agent-mesh/src \
+    PYTHONPATH=agent-governance-python/agent-mesh/src:agent-governance-python/agent-compliance/src \
         python3 agent-governance-zk/zk-core/testdata/generate_fixtures.py
 """
 
@@ -52,15 +55,14 @@ from __future__ import annotations
 
 import hashlib
 import json
-import struct
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 
+from agent_compliance.zk import build_witness, timestamp_micros
 from agentmesh.governance.audit import AuditEntry, AuditLog, MerkleAuditChain
 
 OUT_DIR = Path(__file__).resolve().parent
-EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
 POLICY_VERSION = "2.1.0"
 
 FIELD_ORDER = [
@@ -83,40 +85,11 @@ FIELD_ORDER = [
 ]
 
 
-def canonical_preimage(entry: AuditEntry) -> bytes:
-    """The §4.4 preimage, reconstructed the way ``compute_hash`` builds it."""
-    data = {
-        "entry_id": entry.entry_id,
-        "timestamp": entry.timestamp.isoformat(),
-        "event_type": entry.event_type,
-        "agent_did": entry.agent_did,
-        "action": entry.action,
-        "resource": entry.resource,
-        "data": entry.data,
-        "outcome": entry.outcome,
-        "previous_hash": entry.previous_hash,
-        "policy_decision": entry.policy_decision,
-        "matched_rule": entry.matched_rule,
-        "arguments_hash": entry.arguments_hash,
-        "approver_did": entry.approver_did,
-        "policy_version": entry.policy_version,
-        "issued_at": entry.issued_at.isoformat() if entry.issued_at is not None else None,
-        "completed_at": entry.completed_at.isoformat() if entry.completed_at is not None else None,
-    }
-    return json.dumps(data, sort_keys=True).encode()
-
-
 def escaped_body(value: str | None) -> str | None:
     """The escaped string body as it appears between the canonical quotes."""
     if value is None:
         return None
     return json.dumps(value, ensure_ascii=True)[1:-1]
-
-
-def micros_since_epoch(dt: datetime) -> int:
-    if dt.tzinfo is None:
-        dt = dt.replace(tzinfo=timezone.utc)
-    return (dt - EPOCH) // timedelta(microseconds=1)
 
 
 def field_bodies(entry: AuditEntry) -> dict[str, str | None]:
@@ -148,20 +121,17 @@ def freeze(name: str, description: str, chain: MerkleAuditChain, predicate) -> N
     entries = chain._entries
     preimages = []
     for entry in entries:
-        preimage = canonical_preimage(entry)
+        preimage = entry.canonical_bytes()
         digest = hashlib.sha256(preimage).hexdigest()
         assert digest == entry.entry_hash, (
-            f"{name}: reconstructed preimage does not hash to the production "
+            f"{name}: canonical_bytes does not hash to the production "
             f"entry_hash for {entry.entry_id}"
         )
         preimages.append(preimage)
 
-    blob = b"AGZW" + struct.pack("<HI", 1, len(entries))
-    for preimage in preimages:
-        blob += struct.pack("<I", len(preimage)) + preimage
-    (OUT_DIR / f"{name}.witness.bin").write_bytes(blob)
+    (OUT_DIR / f"{name}.witness.bin").write_bytes(build_witness(entries))
 
-    stamps = [micros_since_epoch(e.timestamp) for e in entries]
+    stamps = [timestamp_micros(e.timestamp) for e in entries]
     expected = {
         "description": description,
         "root": chain.get_root_hash(),
