@@ -21,6 +21,17 @@ package works without it, and only the functions that take live audit
 objects need it installed.
 """
 
+from agent_compliance.zk.config import ZkProverConfig  # noqa: F401
+from agent_compliance.zk.runner import (  # noqa: F401
+    ProofBundle,
+    ZkBinaryNotFoundError,
+    ZkError,
+    ZkProofError,
+    ZkVerificationError,
+    prove_log,
+    run_prover,
+    run_verifier,
+)
 from agent_compliance.zk.witness import (  # noqa: F401
     PublicInputs,
     build_witness,
