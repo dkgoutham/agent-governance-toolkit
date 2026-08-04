@@ -48,6 +48,15 @@ def test_missing_binary_raises_clear_error(tmp_path: Path) -> None:
         run_verifier(tmp_path / "bundle.json", config=config)
 
 
+def test_unrunnable_binary_raises_clear_error(tmp_path: Path) -> None:
+    # The path exists but is not a runnable binary (a directory): the
+    # launch-time OSError must surface as ZkBinaryNotFoundError, not a
+    # raw PermissionError.
+    config = ZkProverConfig(verifier_path=str(tmp_path))
+    with pytest.raises(ZkBinaryNotFoundError, match="cannot be executed"):
+        run_verifier(tmp_path / "bundle.json", config=config)
+
+
 def test_bundle_reader_rejects_non_bundle_documents() -> None:
     with pytest.raises(ZkError, match="not a zk proof bundle"):
         ProofBundle.from_json("{}")

@@ -201,6 +201,15 @@ class TestInspect:
         assert "not a zk proof bundle" in _all_output(result)
         assert "Traceback" not in _all_output(result)
 
+    def test_undecodable_bundle_is_a_clean_error(
+        self, runner: CliRunner, tmp_path: Path
+    ) -> None:
+        bad = tmp_path / "bad.json"
+        bad.write_bytes(b"\xff\xfe{}")
+        result = runner.invoke(cli, ["zk", "inspect", str(bad)])
+        assert result.exit_code == 1
+        assert "Traceback" not in _all_output(result)
+
 
 # ── prove: root fidelity of the export round-trip (no binary) ────────────
 
@@ -408,6 +417,31 @@ class TestProveWiring:
         assert "not found" in out
         assert "Traceback" not in out
 
+    def test_unrunnable_prover_path_surfaces_cleanly(
+        self, runner: CliRunner, tmp_path: Path
+    ) -> None:
+        # A path that exists but cannot be executed (here: a directory)
+        # must not leak a PermissionError traceback.
+        export = _export_file(tmp_path, _make_v11_log())
+        result = runner.invoke(
+            cli, ["zk", "prove", str(export), "--prover-path", str(tmp_path)]
+        )
+        assert result.exit_code == 1
+        out = _all_output(result)
+        assert "cannot be executed" in out
+        assert "Traceback" not in out
+
+    def test_undecodable_export_is_a_clean_error(
+        self, runner: CliRunner, tmp_path: Path
+    ) -> None:
+        bad = tmp_path / "export.json"
+        bad.write_bytes(b"\xff\xfe{}")
+        result = runner.invoke(cli, ["zk", "prove", str(bad)])
+        assert result.exit_code == 1
+        out = _all_output(result)
+        assert "is not JSON" in out
+        assert "Traceback" not in out
+
 
 # ── verify: wiring, image-id pinning, exit codes (runner mocked) ─────────
 
@@ -469,6 +503,17 @@ class TestVerifyWiring:
         emitted = json.loads(result.output)
         assert emitted["status"] == "fail"
         assert "receipt invalid" in emitted["error"]
+
+    def test_unrunnable_verifier_path_surfaces_cleanly(
+        self, runner: CliRunner, tmp_path: Path
+    ) -> None:
+        result = runner.invoke(
+            cli, ["zk", "verify", str(BUNDLE_FIXTURE), "--verifier-path", str(tmp_path)]
+        )
+        assert result.exit_code == 1
+        out = _all_output(result)
+        assert "cannot be executed" in out
+        assert "Traceback" not in out
 
     def test_pass_emits_the_verifier_report(self, runner: CliRunner) -> None:
         report = "PASS: receipt verified\n  root: abc\n"

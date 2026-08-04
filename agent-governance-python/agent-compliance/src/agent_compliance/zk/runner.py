@@ -115,6 +115,12 @@ def _run(argv: list[str], config: ZkProverConfig, error_cls: type[ZkError]) -> s
             f"{argv[0]!r} not found. Build the agent-governance-zk binaries "
             "(see ZkProverConfig) or point ZkProverConfig at them."
         ) from exc
+    except OSError as exc:
+        # PermissionError, IsADirectoryError, exec-format errors: the
+        # configured path exists but is not a runnable binary.
+        raise ZkBinaryNotFoundError(
+            f"{argv[0]!r} cannot be executed: {exc}"
+        ) from exc
     except subprocess.TimeoutExpired as exc:
         raise error_cls(
             f"{argv[0]!r} exceeded the {config.timeout_seconds:g}s timeout"

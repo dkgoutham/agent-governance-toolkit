@@ -92,8 +92,10 @@ def _load_exported_chain(path: str) -> "MerkleAuditChain":
 
     try:
         doc = json.loads(click.open_file(path).read())
-    except json.JSONDecodeError as exc:
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
         raise click.ClickException(f"{path} is not JSON: {exc}") from exc
+    except OSError as exc:
+        raise click.ClickException(str(exc)) from exc
 
     if not isinstance(doc, dict) or "entries" not in doc or "merkle_root" not in doc:
         raise click.ClickException(
@@ -352,7 +354,7 @@ def inspect(ctx_obj: Any, bundle_path: str) -> None:
         bundle = ProofBundle.load(bundle_path)
     except ZkError as exc:
         raise click.ClickException(str(exc)) from exc
-    except OSError as exc:
+    except (OSError, UnicodeDecodeError) as exc:
         raise click.ClickException(str(exc)) from exc
 
     public = bundle.public_inputs
