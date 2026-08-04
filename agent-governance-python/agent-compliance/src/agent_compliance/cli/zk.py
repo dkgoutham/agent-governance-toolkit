@@ -61,16 +61,21 @@ def _zk_config(
 def _load_exported_chain(path: str) -> "MerkleAuditChain":
     """Rebuild a Merkle audit chain from an ``AuditLog.export()`` document.
 
-    The export document is the one persisted audit form that is provably
-    lossless: its entries are full ``AuditEntry`` dumps (every v1.1
-    hash-covered field survives the JSON round-trip) and it records the
-    original ``merkle_root``. Rebuilding replays the entries through
-    ``MerkleAuditChain.add_entry``, which recomputes every ``entry_hash``
-    and ``previous_hash`` from scratch — so requiring the rebuilt root to
-    equal the recorded root fails closed on ANY divergence: a truncated or
-    window-filtered export, a reordered or edited entry, or a log written
-    under the pre-v1.1 hash schema. Without that equality, a proof would
-    silently attest a different chain than the one recorded.
+    The export document is the one persisted audit form whose entries are
+    full ``AuditEntry`` dumps (every v1.1 hash-covered field survives the
+    JSON round-trip) and which records the original ``merkle_root``.
+    Rebuilding replays the entries through ``MerkleAuditChain.add_entry``,
+    which recomputes every ``entry_hash`` and ``previous_hash`` from
+    scratch — so requiring the rebuilt root to equal the recorded root
+    fails closed on any divergence in hash-covered content: a truncated or
+    window-filtered export, a reordered entry, an edit to any of the 16
+    hash-covered fields, or a log written under the pre-v1.1 hash schema.
+    Fields outside the hash schema (``trace_id``, ``session_id``,
+    ``target_did``, and the sandbox context) are NOT bound by the root and
+    an edit to them passes — but they also never reach the witness bytes
+    or the public inputs, so nothing the proof consumes escapes the check.
+    Without the root equality, a proof would silently attest a different
+    chain than the one recorded.
 
     (``FileAuditSink`` files are deliberately not accepted:
     ``SignedAuditEntry`` does not carry the v1.1 decision/approval fields
