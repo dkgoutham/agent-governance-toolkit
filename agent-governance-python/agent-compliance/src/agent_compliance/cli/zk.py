@@ -251,3 +251,81 @@ def prove(
         click.echo(f"  hash_schema:    {bundle.hash_schema_version}")
         click.echo(f"  image_id:       {bundle.image_id}")
         click.echo(f"  risc0_version:  {bundle.risc0_version}")
+
+
+@zk.command(name="verify")
+@click.argument("bundle_path", type=click.Path(exists=True, dir_okay=False))
+@click.option(
+    "--image-id",
+    default=None,
+    help=(
+        "Explicit 64-hex guest image id to verify against, for bundles "
+        "produced by a different published guest release. Defaults to the "
+        "id compiled into the verifier binary. The bundle's own image_id "
+        "field is never used — trusting it would let a forged bundle name "
+        "the guest that should vouch for it."
+    ),
+)
+@click.option(
+    "--verifier-path",
+    default=None,
+    help="Path to the zk-verifier binary (default: resolved from PATH).",
+)
+@click.option(
+    "--timeout",
+    "timeout_seconds",
+    type=float,
+    default=None,
+    help="Verifier subprocess timeout in seconds (default: 3600).",
+)
+@click.pass_obj
+def verify(
+    ctx_obj: Any,
+    bundle_path: str,
+    image_id: Optional[str],
+    verifier_path: Optional[str],
+    timeout_seconds: Optional[float],
+) -> None:
+    """Verify a proof bundle offline with the zk-verifier binary.
+
+    \b
+    BUNDLE_PATH  Proof bundle JSON written by 'agt zk prove'.
+
+    The receipt is checked against the guest image id pinned in the
+    verifier binary (or an explicit --image-id), never against the
+    bundle's own image_id field. Exit code 0 on PASS, 1 on any failure.
+    """
+    from agent_compliance.zk import (
+        ZkBinaryNotFoundError,
+        ZkVerificationError,
+        run_verifier,
+    )
+
+    config = _zk_config(verifier_path=verifier_path, timeout_seconds=timeout_seconds)
+    try:
+        report = run_verifier(bundle_path, config, image_id)
+    except ZkBinaryNotFoundError as exc:
+        raise click.ClickException(str(exc)) from exc
+    except ZkVerificationError as exc:
+        if ctx_obj is not None and ctx_obj.output_json:
+            click.echo(
+                json.dumps(
+                    {"status": "fail", "bundle_path": bundle_path, "error": str(exc)},
+                    indent=2,
+                )
+            )
+        else:
+            click.echo(f"FAIL: {exc}", err=True)
+        raise SystemExit(1)
+
+    if ctx_obj is not None and ctx_obj.output_json:
+        click.echo(
+            json.dumps(
+                {"status": "pass", "bundle_path": bundle_path, "report": report},
+                indent=2,
+            )
+        )
+    elif ctx_obj is not None and ctx_obj.quiet:
+        click.echo("PASS")
+    else:
+        click.echo(report, nl=False)
