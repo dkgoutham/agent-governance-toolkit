@@ -11,9 +11,21 @@ failure.
 
 from __future__ import annotations
 
+import os
+
 import pytest
 
-pytest.importorskip("agentmesh", reason="pre-flight tests need agent-mesh")
+# Mirror of the byte-fidelity suite's guard: skippable locally, a hard
+# failure where AGT_ZK_REQUIRE_AGENTMESH says agent-mesh must be present.
+try:
+    import agentmesh  # noqa: F401
+except ImportError as exc:
+    if os.environ.get("AGT_ZK_REQUIRE_AGENTMESH"):
+        raise RuntimeError(
+            "AGT_ZK_REQUIRE_AGENTMESH is set but agentmesh cannot be "
+            f"imported: {exc}"
+        ) from exc
+    pytest.skip(f"pre-flight tests need agent-mesh: {exc}", allow_module_level=True)
 
 from agentmesh.governance.audit import AuditEntry, AuditLog  # noqa: E402
 
@@ -94,6 +106,70 @@ def test_sub_minute_offset_timestamp_gets_clear_diagnostic() -> None:
     )
     with pytest.raises(ValueError, match="sub-minute UTC offset"):
         derive_public_inputs(chain, policy_version="2.1.0")
+
+
+def test_policy_version_guard_rejects_unrepresentable_spellings() -> None:
+    """Control chars and non-ASCII can never match the escaped canonical form."""
+    from agent_compliance.zk import derive_public_inputs
+
+    log = AuditLog()
+    log.log(
+        "policy_evaluation",
+        "did:agent:a",
+        "tool.exec",
+        policy_decision="allow",
+        policy_version="2.1.0",
+    )
+    for bad in ["2.1\n0", "2.1.0-β", '2.1"0', "2.1\\0"]:
+        with pytest.raises(ValueError, match="printable ASCII"):
+            derive_public_inputs(log, policy_version=bad)
+
+
+def test_empty_log_is_rejected() -> None:
+    from agentmesh.governance.audit import MerkleAuditChain
+
+    from agent_compliance.zk import derive_public_inputs
+
+    with pytest.raises(ValueError, match="nothing to attest"):
+        derive_public_inputs(MerkleAuditChain())
+
+
+def test_mixed_policy_versions_require_an_explicit_choice() -> None:
+    from agent_compliance.zk import derive_public_inputs
+
+    log = AuditLog()
+    for version in ("1.0.0", "2.0.0"):
+        log.log(
+            "policy_evaluation",
+            "did:agent:a",
+            "tool.exec",
+            policy_decision="allow",
+            policy_version=version,
+        )
+    with pytest.raises(ValueError, match="multiple policy versions"):
+        derive_public_inputs(log)
+    # An explicit choice resolves the ambiguity.
+    assert derive_public_inputs(log, policy_version="2.0.0").policy_version == "2.0.0"
+
+
+def test_decision_free_log_cannot_derive_a_version() -> None:
+    from agent_compliance.zk import derive_public_inputs
+
+    log = AuditLog()
+    log.log("tool_invocation", "did:agent:a", "files.read")
+    with pytest.raises(ValueError, match="pass policy_version explicitly"):
+        derive_public_inputs(log)
+
+
+def test_malformed_root_is_rejected_in_python() -> None:
+    from agent_compliance.zk import public_inputs_for
+
+    log = AuditLog()
+    log.log("tool_invocation", "did:agent:a", "files.read")
+    entries = log._chain._entries
+    for bad_root in ("", "abc", "Z" * 64, ("a" * 63) + "G", "A" * 64):
+        with pytest.raises(ValueError, match="64 lowercase hex"):
+            public_inputs_for(entries, bad_root, "2.1.0")
 
 
 def test_preflight_passes_versioned_and_decision_free_logs() -> None:

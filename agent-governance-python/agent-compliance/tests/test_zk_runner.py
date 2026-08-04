@@ -109,3 +109,30 @@ def test_prove_then_verify_live_log(tmp_path: Path) -> None:
     tampered.write_text(json.dumps(doc))
     with pytest.raises(ZkVerificationError):
         run_verifier(tampered, config=config)
+
+
+@e2e
+def test_non_compliant_log_yields_no_bundle(tmp_path: Path) -> None:
+    """A predicate violation panics the guest: ZkProofError, no receipt.
+
+    The violations_missing_approval fixture shape: require_approval with a
+    null approver_did.
+    """
+    pytest.importorskip("agentmesh")
+    from agentmesh.governance.audit import AuditLog
+
+    from agent_compliance.zk import ZkProofError, prove_log
+
+    log = AuditLog()
+    log.log(
+        "policy_evaluation",
+        "did:agent:sloppy",
+        "funds.transfer",
+        policy_decision="require_approval",
+        policy_version="2.1.0",
+    )
+    config = ZkProverConfig(prover_path=str(PROVER), verifier_path=str(VERIFIER))
+    out_path = tmp_path / "never.json"
+    with pytest.raises(ZkProofError):
+        prove_log(log, out_path, config=config)
+    assert not out_path.exists()
