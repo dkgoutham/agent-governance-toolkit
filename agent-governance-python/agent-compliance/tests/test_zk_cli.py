@@ -159,6 +159,28 @@ def _fake_bundle():
     )
 
 
+# ── the group loads with no optional dependency present ──────────────────
+
+
+class TestLazyImports:
+    def test_help_loads_with_agentmesh_unimportable(
+        self, runner: CliRunner, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        # Poison the module cache so any agentmesh import would raise:
+        # both the root CLI and the zk group must still render help.
+        monkeypatch.setitem(sys.modules, "agentmesh", None)
+        monkeypatch.setitem(sys.modules, "agentmesh.governance.audit", None)
+
+        result = runner.invoke(cli, ["--help"])
+        assert result.exit_code == 0, _all_output(result)
+        assert "zk" in result.output
+
+        result = runner.invoke(cli, ["zk", "--help"])
+        assert result.exit_code == 0, _all_output(result)
+        for sub in ("prove", "verify", "inspect"):
+            assert sub in result.output
+
+
 # ── inspect: frozen fixture, no binary, no agentmesh ─────────────────────
 
 
