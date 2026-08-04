@@ -2,6 +2,8 @@ AARM
 AGZJ
 arraydeque
 ATF
+atheris
+ENOEXEC
 AAIF
 abprs
 abspath
