@@ -167,25 +167,20 @@ class AuditEntry(BaseModel):
         if self.compute_driver is None:
             self.compute_driver = os.environ.get("OPENSHELL_COMPUTE_DRIVER") or None
 
-    def compute_hash(self) -> str:
-        """Compute the SHA-256 hash of this entry's canonical fields.
+    def canonical_bytes(self) -> bytes:
+        """Serialize this entry to its canonical v1.1 byte form (spec §4.4).
 
-        Spec v1.1 (AUDIT-COMPLIANCE-1.0.md §4.3.1): the canonical hash binds the decision
-        and approval fields (``policy_decision``, ``matched_rule``,
-        ``arguments_hash``, ``approver_did``, ``policy_version``, ``issued_at``,
-        ``completed_at``) in addition to the original nine. A proof over the
-        Merkle root can only constrain fields this hash binds, so covering them
-        is a prerequisite for attesting policy decisions or approvals.
-
-        This is a breaking change to the byte form: an ``entry_hash`` computed
-        under the v1.0 nine-field schema no longer verifies here, and there is
-        no version selector to fall back on. That is deliberate — an old-schema
-        entry is detected by verification *failure*, never by a version marker
-        an attacker could downgrade to unbind the extra fields. See the v1.0 →
-        v1.1 migration note in the spec.
+        These are the exact bytes ``compute_hash`` digests, exposed so
+        downstream consumers that need the hash *preimage* — the zk witness
+        builder in agent-compliance — reuse this serialization instead of
+        reimplementing it. There must never be a second implementation of
+        this byte form in Python: any byte divergence between an emitted
+        preimage and this method silently breaks hash verification and every
+        proof built over the Merkle root.
 
         Returns:
-            Hex-encoded SHA-256 digest.
+            The canonical JSON serialization, UTF-8 encoded (ASCII by
+            construction, since ``json.dumps`` escapes non-ASCII).
         """
         data = {
             "entry_id": self.entry_id,
@@ -208,8 +203,29 @@ class AuditEntry(BaseModel):
             "issued_at": self.issued_at.isoformat() if self.issued_at is not None else None,
             "completed_at": self.completed_at.isoformat() if self.completed_at is not None else None,
         }
-        canonical = json.dumps(data, sort_keys=True)
-        return hashlib.sha256(canonical.encode()).hexdigest()
+        return json.dumps(data, sort_keys=True).encode()
+
+    def compute_hash(self) -> str:
+        """Compute the SHA-256 hash of this entry's canonical fields.
+
+        Spec v1.1 (AUDIT-COMPLIANCE-1.0.md §4.3.1): the canonical hash binds the decision
+        and approval fields (``policy_decision``, ``matched_rule``,
+        ``arguments_hash``, ``approver_did``, ``policy_version``, ``issued_at``,
+        ``completed_at``) in addition to the original nine. A proof over the
+        Merkle root can only constrain fields this hash binds, so covering them
+        is a prerequisite for attesting policy decisions or approvals.
+
+        This is a breaking change to the byte form: an ``entry_hash`` computed
+        under the v1.0 nine-field schema no longer verifies here, and there is
+        no version selector to fall back on. That is deliberate — an old-schema
+        entry is detected by verification *failure*, never by a version marker
+        an attacker could downgrade to unbind the extra fields. See the v1.0 →
+        v1.1 migration note in the spec.
+
+        Returns:
+            Hex-encoded SHA-256 digest of :meth:`canonical_bytes`.
+        """
+        return hashlib.sha256(self.canonical_bytes()).hexdigest()
 
     def verify_hash(self) -> bool:
         """Verify that this entry's stored hash matches a fresh computation.
