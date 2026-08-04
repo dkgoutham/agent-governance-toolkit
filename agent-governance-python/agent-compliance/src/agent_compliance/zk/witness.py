@@ -221,12 +221,21 @@ def public_inputs_for(
                 "can be derived; pass policy_version explicitly"
             )
         policy_version = versions.pop()
-    if '"' in policy_version or "\\" in policy_version:
-        # zk-core compares the version against the *escaped* canonical bytes;
-        # these characters can byte-collide with escape spellings of other
-        # values, so the verifier CLI rejects them and we fail closed here.
+    if (
+        not policy_version.isascii()
+        or not policy_version.isprintable()
+        or '"' in policy_version
+        or "\\" in policy_version
+    ):
+        # zk-core compares the version byte-wise against the *escaped*
+        # canonical form. Backslashes and quotes can byte-collide with the
+        # escape spellings of other values (the verifier CLI rejects them
+        # too), and control or non-ASCII characters are always escaped in
+        # the canonical bytes, so a raw spelling here could never match —
+        # it would only fail late as an opaque PolicyVersionMismatch.
         raise ValueError(
-            "policy_version must not contain backslashes or double quotes"
+            "policy_version must be printable ASCII without backslashes or "
+            f"double quotes: {policy_version!r}"
         )
     stamps = [timestamp_micros(e.timestamp) for e in entries]
     return PublicInputs(
