@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Zero-knowledge compliance proofs over the audit chain.** A new `agent-governance-zk` workspace (`zk-core`, the RISC Zero prover, and a standalone `zk-verifier`) and an `agt zk` command group (`prove`, `verify`, `inspect`) produce and check a succinct proof that a Merkle-committed audit log satisfies a fixed compliance predicate over a window — chain consistency, the entry count, every timestamp inside the window, a policy version bound on every decision-bearing entry, and approval evidence where a decision requires it — without revealing a single entry. The verifier is standalone (no toolkit dependency), checks the receipt against a guest image id pinned out of band rather than the bundle's own, refuses dev-mode receipts, and trusts only the receipt-committed journal. Specified normatively in spec ZK-COMPLIANCE-PROOF-1.0; it reads the v1.1 canonical hash, so only logs written under that schema can be attested. The feature is opt-in and offline: proving is batched at export time and never on the action path.
+
+  **Non-claim.** A verified proof attests properties of the entries a log recorded, not that recording happened. It cannot show the log is complete, cannot show that an agent behaved, and cannot show that no denied action executed (spec ZK-COMPLIANCE-PROOF-1.0 §3.2). It is tamper evidence for the entries committed under a published root, and nothing wider.
+
 ### Changed
 
 - **BREAKING: Canonical audit entry hash now covers decision and approval fields.** `AuditEntry.compute_hash()` bound nine fields; `policy_decision`, `matched_rule`, `arguments_hash`, `approver_did`, `policy_version`, `issued_at`, and `completed_at` sat outside it, so a proof over the Merkle root — or any verifier trusting `entry_hash` — could not constrain them, and a party could mutate them without invalidating the hash. The hash now binds all sixteen fields (spec AUDIT-COMPLIANCE v1.1 §4.3.1/§4.4). This is a prerequisite for zero-knowledge compliance proofs, which can only constrain fields the root binds.
