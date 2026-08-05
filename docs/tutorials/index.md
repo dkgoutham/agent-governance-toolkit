@@ -106,6 +106,7 @@ Hardening, threat mitigation, and data protection.
 | [MCP Scan CLI](27-mcp-scan-cli.md) | Static analysis for MCP server security |
 | [E2E Encrypted Messaging](32-e2e-encrypted-messaging.md) | End-to-end encrypted agent communication |
 | [Red-Team Testing](47-red-team-testing.md) | Adversarial security testing |
+| [ZK Compliance Proof](56-zk-compliance-proof.md) | Prove an audit log meets a compliance predicate without revealing an entry |
 
 ---
 
