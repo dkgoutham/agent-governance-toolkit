@@ -130,7 +130,7 @@ The verifier stays on stable Rust so verification never inherits that toolchain.
 
 ## Backend decision (spike outcome)
 
-The timeboxed spike (`.claude/zk/SPIKE-FINDINGS.md`) resolves the backend and the
+The timeboxed spike resolves the backend and the
 witness format that this ADR left open. Headline results, measured over **real**
 audit exports (100 / 1k / 10k entries) from `AuditLog` / `MerkleAuditChain` on the
 v1.1 16-field canonical hash, with a minimal RISC Zero guest doing the predicate
