@@ -273,6 +273,77 @@ a rejected bundle is reported as attested.
 
 ---
 
+## Benchmarks: prove and verify time by entry count
+
+Every figure below is the shipped guest (image id `1eadece8…`), measured for
+this release on an Apple M3 Pro (Mac15,6; 12 cores, 18 GB). Proving ran CPU-only
+through the prebuilt `r0vm` 3.0.6 executor — this machine has no Metal or CUDA
+proving build — so each proving time is a CPU number and each GPU number is an
+estimate, marked as one. Cycle counts come from `zk-prover cycles`; proving and
+verification times are wall clock.
+
+### Prove and verify, measured on CPU
+
+Sizes small enough to prove on this laptop:
+
+| entries | prove (CPU wall) | verify (wall) | bundle |
+|--------:|-----------------:|--------------:|-------:|
+| 1 | 24.1 s | 0.01 s | 292 KB |
+| 5 | 20.4 s | 0.01 s | 292 KB |
+| 100 | 185 s (~3.1 min) | 0.01 s | 292 KB |
+
+The table shows two things directly. Verification is constant: the poseidon2
+succinct receipt is a fixed size and takes fixed work to check, so a proof over
+100 entries verifies in the same ~10 ms, from the same ~292 KB bundle, as a
+proof over one. And proving below the first segment boundary is dominated by the
+fixed cost of recursing to that succinct receipt — n=1 and n=5 sit within noise
+of each other, both a single segment dominated by that fixed cost; n=100 spans a
+second segment and runs about eight times longer (185 s against ~20–24 s).
+
+### Cost by entry count, in cycles
+
+For sizes too large to prove on CPU in reasonable time, the honest measure is
+executor cycles: a property of the guest and its input, independent of hardware.
+Reproduce any row with `zk-prover cycles`:
+
+| entries | executor cycles (total) | segments |
+|--------:|------------------------:|---------:|
+| 100 | 1,572,864 | 2 |
+| 1,000 | 14,680,064 | 14 |
+| 10,000 | 160,956,416 | 154 |
+
+Proving 10,000 entries on this CPU was not run to completion: at the 8–12k
+cycles per second a laptop of this class sustains, 160.96M cycles is several
+hours. That is why proving is a batched, offline, GPU-class job, and why the
+cost at scale is quoted in cycles rather than laptop seconds.
+
+### GPU proving time, estimated
+
+Cycles become a time only once you assume a throughput, and this machine could
+not run a GPU prove, so the following is an estimate, not a measurement. At a
+conservative commodity single-GPU rate — from ~250k cycles per second (an
+RTX 4090-class card running RISC Zero's rv32im circuit) up to ~1M cycles per
+second — 10,000 entries at 160.96M cycles is roughly 2.7 to 11 minutes to prove.
+Measure on the actual target GPU before quoting a number.
+
+### Why these differ from the spike
+
+The design spike measured cycles, not seconds: cycles were its go/no-go
+instrument, and it never ran a GPU prove. It reported ~94.9M cycles at 10,000
+entries — a smaller number than the 160.96M above, and the reason is worth
+stating so nobody reads the spike figure as a proving time. The spike's guest
+was a prototype: it read predicate fields from a fixed side record and skipped
+the chain-linkage check, and its witness format added only ~58 cycles per entry
+over a shared SHA-256-and-Merkle baseline. The shipped guest carries no side
+record. It re-derives every predicate field from the exact bytes the Merkle root
+hashes, so no second copy of a field can disagree with the committed one, and it
+runs a canonical scan, a timestamp parse, and a per-entry chain-linkage check on
+top. That extra work is the whole of the 94.9M-to-160.96M difference. The
+spike's ~94.9M is an executor cycle count for a prototype guest, and reading it
+as a proving time would understate what the shipped proof costs.
+
+---
+
 ## Where To Go Next
 
 - Spec [ZK-COMPLIANCE-PROOF-1.0](../specs/ZK-COMPLIANCE-PROOF-1.0.md) — the
