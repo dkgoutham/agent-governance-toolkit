@@ -244,6 +244,36 @@ That is the whole of it.
 
 ---
 
+## What old-schema (v1.0) logs cannot prove
+
+The proof reads the v1.1 canonical entry form — the sixteen-field hash that binds
+the decision and approval fields. Logs written before that change hash a
+different, nine-field form, and the gap cannot be bridged after the fact.
+
+A v1.0 entry's bytes are not the v1.1 canonical bytes, so its `entry_hash`
+differs from what v1.1 computes, and the Merkle root over a v1.0 log is not the
+root v1.1 rebuilds. Two consequences follow, both fail-closed:
+
+- `agt zk prove` refuses a v1.0 export. It rebuilds the chain under the v1.1
+  hash and requires the rebuilt root to equal the export's recorded root; a v1.0
+  log fails that check and is rejected before any proving — the same rejection
+  you saw for an edited entry, because to a v1.1 hash a v1.0 entry and a tampered
+  entry look the same.
+- A v1.1 verifier has no v1.0 path. There is no schema selector in the bundle and
+  no second verification path; the coverage a verified receipt attests is pinned
+  by the guest image id, not read from the artifact. A bundle that claimed v1.1
+  coverage over v1.0-hashed entries fails as if tampered.
+
+So a v1.0 log cannot be attested under the v1.1 predicate without re-hashing it
+under the v1.1 form — which changes every `entry_hash` and the root, that is,
+re-recording the log. There is no version marker to set and no downgrade to
+negotiate: a legacy entry is detected by verification failure, not by a version
+field. Do not hand a v1.0 log to a v1.1 verifier and read the failure as
+tampering; it is a schema mismatch. Policy-version and approval claims are
+available only for logs written under v1.1.
+
+---
+
 ## Tampering Fails Closed
 
 Two demonstrations, both real.
