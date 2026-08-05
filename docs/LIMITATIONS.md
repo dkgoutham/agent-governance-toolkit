@@ -348,6 +348,37 @@ AGT uses two DID (Decentralized Identifier) method prefixes across its SDKs:
 - DID method standardization to `did:agentmesh:*` across all SDKs (planned for v4.0)
 - Migration tooling to update existing identity registries
 
+## 13. Compliance Proofs Attest Recorded Entries, Not Completeness
+
+The zero-knowledge compliance proof (see the [ZK Compliance Proof
+tutorial](tutorials/56-zk-compliance-proof.md) and spec
+[ZK-COMPLIANCE-PROOF-1.0](specs/ZK-COMPLIANCE-PROOF-1.0.md)) proves that a
+Merkle-committed audit log satisfies a fixed predicate over a window: the chain
+is consistent, the entry count is as stated, every timestamp falls in the
+window, every decision-bearing entry records the attested policy version, and
+every entry requiring approval carries an approver. It proves these as properties of
+**the entries the log recorded**.
+
+It does not and cannot attest that recording happened. An operator that omits an
+event produces a valid proof over a log that never mentions it, and no
+zero-knowledge system closes that gap. The proof cannot show that every
+governance-relevant event produced an entry, or that the committed chain is the
+only chain the operator holds — an omitted event is invisible to any proof over
+the entries that exist.
+
+This is the same boundary as section 2, one level up. Section 2 notes that an
+entry records an attempt, not a world outcome; here, the *set* of entries is
+itself only what was recorded, not a guarantee of what occurred. A verified
+proof must never be presented as evidence that an agent behaved, that enforcement
+ran, or that nothing unrecorded occurred. Spec ZK-COMPLIANCE-PROOF-1.0 §3.2
+states this non-claim normatively.
+
+**What it is good for:** tamper evidence for an auditor who trusts the recording
+pipeline but not the log's custodian. Under a published root the custodian cannot
+alter, reorder, drop, backdate, or rewrite committed entries without the proof
+failing. Completeness of the recording is a separate trust assumption the proof
+does not carry.
+
 ---
 
 *This document is maintained alongside the codebase. If you find a limitation
